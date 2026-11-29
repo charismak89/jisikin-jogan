@@ -2298,6 +2298,56 @@
     "perp_asof": "11/26 07:46"
    },
    "source": "2026-11-27 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-11-27",
+   "low": 4690.0,
+   "high": 4740.0,
+   "band_width_pct": 1.06,
+   "prev_close": 4711.21,
+   "actual_open": 4728.8,
+   "gap_pct": 0.37,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": 0.08,
+   "center_err_pct": 0.29,
+   "signals": {
+    "k200n_pct": 0.17,
+    "k200n_close": 728.0,
+    "k200n_asof": "11/27 06:00",
+    "k200f_close": 726.75,
+    "ewy_implied_pct": null,
+    "adr_implied_pct": null,
+    "news_flag": "한국은행 기준금리 3.25% 인상(11/26) — 회차가 한 소스에서만 확인",
+    "night_skipped": [],
+    "us_holiday": true,
+    "es_pct": 0.54,
+    "nq_pct": 0.46,
+    "us_fut_asof": "11/27 02:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": -0.1,
+      "pnight": 0.0,
+      "snap": -0.18
+     },
+     "005930": {
+      "p0500": -0.03,
+      "pnight": 0.05,
+      "snap": -0.02
+     },
+     "000660": {
+      "p0500": -0.12,
+      "pnight": 0.17,
+      "snap": 0.08
+     }
+    },
+    "perp_night_at": "11/27 06:00",
+    "perp_asof": "11/27 07:46"
+   },
+   "source": "2026-11-30 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -3436,6 +3486,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-11-27 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-11-27",
+   "code": "000660",
+   "low": 1038000.0,
+   "high": 1071000.0,
+   "prev_close": 1053000.0,
+   "actual_open": 1040000.0,
+   "gap_pct": -1.23,
+   "in_range": true,
+   "center_pct": 0.12,
+   "center_err_pct": -1.35,
+   "band_width_pct": 3.13,
+   "inputs": {
+    "k200n_pct": 0.17,
+    "perp_pct": 0.08
+   },
+   "half_width_pct": 1.5,
+   "monday_widen_pct": null,
+   "source": "2026-11-30 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-11-27",
+   "code": "005930",
+   "low": 169100.0,
+   "high": 173800.0,
+   "prev_close": 171300.0,
+   "actual_open": 171200.0,
+   "gap_pct": -0.06,
+   "in_range": true,
+   "center_pct": 0.08,
+   "center_err_pct": -0.14,
+   "band_width_pct": 2.74,
+   "inputs": {
+    "k200n_pct": 0.17,
+    "perp_pct": -0.02
+   },
+   "half_width_pct": 1.36,
+   "monday_widen_pct": null,
+   "source": "2026-11-30 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }
