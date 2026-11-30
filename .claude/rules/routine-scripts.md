@@ -25,3 +25,4 @@ paths:
   B=$(git log -1 --format=%h --grep='^brief:') && T=$(mktemp -d) && cp *.py *.json CONTEXT.md template-v5.html $T/ && git show $B~1:state.json > $T/state.json && cp fixtures/last-fill.json $T/fill.json && cp fixtures/last-perp.json $T/perp.json && cp fixtures/last-relay.json $T/relay.json && cd $T && python3 score.py --dry-run && python3 render.py
   ```
   `score.py` 의 `규칙 적용` 줄과 `render.py` 의 `종목 예측` 줄, GATE 를 본다. 규칙이 갈리는 경로(해당 요일, 추종가 없음 = `perp.json` 치우기, 규칙 키 삭제 = 롤백)를 각각 한 번씩 돌린다.
+- 화면 숫자를 바꾸면 회차가 본문에 옮기는 스크립트 출력(score.py 누적, 종목 누적)도 같은 값인지 본다. 누적 적중률은 `render.count_scope()` 한 곳에서 계산한다(2026-11-30 #122, render.py 만 고쳤다가 routine-reviewer 가 잡음).
