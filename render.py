@@ -969,10 +969,13 @@ def main():
             if x:
                 sh = sum(1 for r in x if r['in_range'])
                 sp.append('%s %d/%d (%.0f%%)' % (NAMES[code][0] if code in NAMES else code, sh, len(x), sh / len(x) * 100))
-        if sp: cov_line += '<br>종목 %s %s' % (lead_, ', '.join(sp))
+        more_ = []   # 2026-11-30 사용자 요청: 종목과 이전 기록은 접어 둔다
+        if sp: more_.append('종목 %s %s' % (lead_, ', '.join(sp)))
         if old:
-            cov_line += '<br>이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (
-                md(old[0]['date']), md(old[-1]['date']), sum(1 for r in old if r['in_range']), len(old))
+            more_.append('이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (
+                md(old[0]['date']), md(old[-1]['date']), sum(1 for r in old if r['in_range']), len(old)))
+        if more_:
+            cov_line += '<details><summary>종목, 이전 기록</summary><div class="dbody">%s</div></details>' % '<br>'.join(more_)
         V['COVERAGE'] = cov_line
         last10 = scored[-10:]
         errs = []
