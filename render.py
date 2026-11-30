@@ -1423,7 +1423,7 @@ def main():
     print('전망 %s~%s (%s) · 야간선물 %s · EWY시사 %s · ADR시사 %s' % (
         num(low, 0) if low else '—', num(high, 0) if high else '—', V['OPEN_RANGE'].split('<br>')[-1].strip('()'),
         pct_str(signals['k200n_pct']), pct_str(signals['ewy_implied_pct']), pct_str(signals['adr_implied_pct'])))
-    print(re.sub(r'(\s*/\s*)+', ' / ', re.sub(r'<[^>]+>', ' / ', V['COVERAGE'])).strip(' /'))   # 회차 로그에는 태그 없이
+    print(re.sub(r'(\s*\|\s*)+', ' | ', re.sub(r'<[^>]+>', ' | ', V['COVERAGE'])).strip(' |'))   # 회차 로그에는 태그 없이
     print('종목 예측 — ' + (' · '.join('%s %s~%s (중심 %+.2f%%, 반폭 %.2f%%%s)' % (c, num(v['low'], 0), num(v['high'], 0), v['center_pct'], v['half_width_pct'],
           ' — 월요일 +%.2f' % v['monday_widen_pct'] if 'monday_widen_pct' in v else '') for c, v in stock_fc.items()) or '없음')
           + ' · 추종가 %s' % (signals['perp_asof'] or '미확보'))
