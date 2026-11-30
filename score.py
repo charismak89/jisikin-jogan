@@ -178,12 +178,17 @@ def distorted_open(gap, state, fill, fdate):
 
 def print_summary(cal):
     recs = cal.get('records') or []
-    sc = [r for r in recs if r.get('in_range') is not None]
     if not recs: print('누적 기록 없음'); return
-    cov = sum(1 for r in sc if r['in_range']) / len(sc) if sc else 0
-    bws = [r['band_width_pct'] for r in recs if r.get('band_width_pct') is not None]
-    print('누적 %d회차 — 적중(구간 안) %.1f%% (%d/%d, 목표 80%%) · 평균 구간폭 %.2f%%p' % (
-        len(recs), cov * 100, sum(1 for r in sc if r['in_range']), len(sc), sum(bws) / len(bws) if bws else 0))
+    from render import count_scope   # 화면 COVERAGE 줄과 같은 집계 범위(2026-11-30)
+    cfrom, cs, nx, old, _ = count_scope(cal)
+    lead = ('%s 이후' % cfrom) if cfrom else '누적'
+    h = sum(1 for r in cs if r['in_range'])
+    bws = [r['band_width_pct'] for r in cs if r.get('band_width_pct') is not None]
+    print('%s %d회 — 적중(구간 안) %.1f%% (%d/%d, 목표 80%%), 평균 구간폭 %.2f%%p%s' % (
+        lead, len(cs), (h / len(cs) * 100) if cs else 0, h, len(cs), sum(bws) / len(bws) if bws else 0,
+        (', 개장 왜곡 %d회 제외' % nx) if nx else ''))
+    if old:
+        print('이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (old[0]['date'], old[-1]['date'], sum(1 for r in old if r['in_range']), len(old)))
     gaps = [abs(r['gap_pct']) for r in recs[-10:] if r.get('gap_pct') is not None]
     if gaps:
         print('참고 — 최근 %d회 |갭| 중앙 %.2f%% · 80퍼센타일 %.2f%%' % (len(gaps), pctl(gaps, 0.5), pctl(gaps, 0.8)))
@@ -323,9 +328,11 @@ def score_stocks(dry):
         added.append(rec)
         print('종목 %s %s — 예측 %s~%s / 실제 시초가 %s (갭 %+.2f%%) → 구간 %s' % (code, fdate, '{:,.0f}'.format(low), '{:,.0f}'.format(high),
               '{:,.0f}'.format(op), gap, '안' if rec['in_range'] else '밖'))
+    from render import count_scope   # 화면 COVERAGE 줄과 같은 집계 범위(2026-11-30)
+    cfrom, _, _, _, srs = count_scope(cal)
     for code in sorted({r['code'] for r in recs}):
-        rr = [r for r in recs if r['code'] == code]
-        print('종목 %s 누적 %d회 — 구간 안 %d' % (code, len(rr), sum(1 for r in rr if r['in_range'])))
+        rr = [r for r in srs if r['code'] == code]
+        print('종목 %s %s %d회 — 구간 안 %d' % (code, ('%s 이후' % cfrom) if cfrom else '누적', len(rr), sum(1 for r in rr if r['in_range'])))
     if added and not dry:
         io.open('calibration.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(cal, ensure_ascii=False, indent=1) + '\n')
         print('calibration.json stock_records %d건' % len(recs))
