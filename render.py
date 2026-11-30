@@ -969,10 +969,13 @@ def main():
             if x:
                 sh = sum(1 for r in x if r['in_range'])
                 sp.append('%s %d/%d (%.0f%%)' % (NAMES[code][0] if code in NAMES else code, sh, len(x), sh / len(x) * 100))
-        if sp: cov_line += '<br>종목 %s %s' % (lead_, ', '.join(sp))
+        more_ = []   # 2026-11-30 사용자 요청: 종목과 이전 기록은 접어 둔다
+        if sp: more_.append('종목 %s %s' % (lead_, ', '.join(sp)))
         if old:
-            cov_line += '<br>이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (
-                md(old[0]['date']), md(old[-1]['date']), sum(1 for r in old if r['in_range']), len(old))
+            more_.append('이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (
+                md(old[0]['date']), md(old[-1]['date']), sum(1 for r in old if r['in_range']), len(old)))
+        if more_:
+            cov_line += '<details><summary>종목, 이전 기록</summary><div class="dbody">%s</div></details>' % '<br>'.join(more_)
         V['COVERAGE'] = cov_line
         last10 = scored[-10:]
         errs = []
@@ -1420,7 +1423,7 @@ def main():
     print('전망 %s~%s (%s) · 야간선물 %s · EWY시사 %s · ADR시사 %s' % (
         num(low, 0) if low else '—', num(high, 0) if high else '—', V['OPEN_RANGE'].split('<br>')[-1].strip('()'),
         pct_str(signals['k200n_pct']), pct_str(signals['ewy_implied_pct']), pct_str(signals['adr_implied_pct'])))
-    print(V['COVERAGE'])
+    print(re.sub(r'(\s*\|\s*)+', ' | ', re.sub(r'<[^>]+>', ' | ', re.sub(r'<summary>.*?</summary>', '', V['COVERAGE']))).strip(' |'))   # 회차 로그에는 태그 없이
     print('종목 예측 — ' + (' · '.join('%s %s~%s (중심 %+.2f%%, 반폭 %.2f%%%s)' % (c, num(v['low'], 0), num(v['high'], 0), v['center_pct'], v['half_width_pct'],
           ' — 월요일 +%.2f' % v['monday_widen_pct'] if 'monday_widen_pct' in v else '') for c, v in stock_fc.items()) or '없음')
           + ' · 추종가 %s' % (signals['perp_asof'] or '미확보'))
