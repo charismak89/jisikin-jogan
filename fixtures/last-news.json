@@ -1,82 +1,84 @@
 {
  "schema": 1,
- "issue_date": "2026-11-30",
- "fetched_at": "2026-11-30T07:46:48+09:00",
- "from": "11/27 15:30",
- "to": "11/30 07:45",
+ "issue_date": "2026-12-01",
+ "fetched_at": "2026-12-01T07:46:10+09:00",
+ "from": "11/30 15:30",
+ "to": "12/01 07:45",
  "items": [
   {
-   "at": "11/28 04:10",
-   "ms": 1795806600000,
-   "t": "뉴욕증시, 반도체주 반등에 일제히 상승…나스닥 2.3%↑",
-   "src": "KBS 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBaZGE3LXJwNVpRSHFiOUJvYjBXalpCc2xaRmszNHZXQW9PZEZQeEJCaDdnMS1CLVlLUlIzR0R0TmZXX2p3dVNHaTdOMUttR0lQbEVXT2V6aWhudk0?oc=5"
+   "at": "11/30 17:00",
+   "ms": 1796025634000,
+   "t": "외국인 2.9조 ‘폭풍 매수’에 코스피 6% 급등…SK하이닉스 11%↑ [투자360]",
+   "src": "헤럴드경제",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1sanJLcHpaS1F4WWtCZ3VSZ2lCeDE5LTlLdlNXUXJXMkFidzA1SXVaaUowOFM2eUF2TWxMdHNOMi0yanlTTUw1WnlHQVpaM3U2ZThjWlhB?oc=5"
   },
   {
-   "at": "11/28 04:19",
-   "ms": 1795807140000,
-   "t": "뉴욕 증시, AI·기술주 반등에 상승 마감...필리 반도체 지수 4.69% 급등",
-   "src": "YTN",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1EQ0p2LUc1eS0zc3BmRmkyOTFmOWNVUGdlNk83ZlZudjF4S3FmNnN5aXVKbFhmc0RRMXVzV21WNWtoQ2lmY3hWaVdEaElqbzdERk5QMHVUczBoS0ZJWmc?oc=5"
+   "at": "11/30 18:05",
+   "ms": 1796029558000,
+   "t": "엔비디아 다음은 SK하이닉스?…월가서 나온 뜻밖의 전망",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAzT0MzN2pVWmZmVk9pMVppU21Dd3VBYzUxRHlxU2xqWENWYkc5X0pKdEVmNUJ4MTdXa1c2bjdHWmxYNU5OMTFIdE5IZXB3ZUtyRFVUOUxXaVdCZw?oc=5"
   },
   {
-   "at": "11/28 08:07",
-   "ms": 1795820879000,
-   "t": "AI 반도체 공급권 쥔 男과 고객사 女임원… 엔비디아에 또 무슨 일이...",
-   "src": "문화일보",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9rbnl4WjVpSk9ockxfeXMtTnVPaXJaV3ozNmxtWVhNdHc1MFpTRVRhYzRzb1BQRlItQnE3Z2NzeDhLVFJGcXM5R242QkVTTElN?oc=5"
+   "at": "11/30 20:38",
+   "ms": 1796038680000,
+   "t": "미국의 반도체 추가 규제에…“중국 AI 발전 속도 둔화할 것”",
+   "src": "경향신문",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcE9oRTRVQmN5SEpsdXUxanl1LWxsVk54NmlsTWQtajZTZzlWdndwNm1LMFJZUnNWeDUzQWIzUWtreHE3a3E3MWdrYUZBdjhEOF9iMUlaOU12TGU4TTQ4bTJrRllkU0trNTZkZVlwQVQ3U3pYQ2FncTVxV3dEdEpTbktVZjVUMDlKTjlpWTJvTnRmRVJWOE54cmtwLUI3RUdEblAwVWx5My15UdIBX0FVX3lxTE43QlB1Mnpqb1B1OElGOGdvY3pCZXNXa2w3eFlSNEhzYmFITVJzMjBKeTNOWGhwbG9DWkMxYllHaGFhc3BOZ0lTUEJCNERfVVdiQlJSNkZpdlluQ2RnNGxZ?oc=5"
   },
   {
-   "at": "11/28 10:06",
-   "ms": 1795828002000,
-   "t": "뉴욕증시 AI 기술주 강세에 상승 마감...주간 나스닥 4월 이후 최대 상승",
-   "src": "조선일보",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMktmekZYMldHX2dqZ2lody0tb2VxVmpna3BLZE14U0lLaE9EMTF4WUh3YmdZejhWcTZnVG50SW81eHNyVnJaV09UYXBzN3ExWVp1empjNkRsOW5QZEFmMHFzZllLajZ6VGtwNlMwcjc2ZGk5a0RMdDFmYl9tTjR6TA?oc=5"
+   "at": "11/30 21:40",
+   "ms": 1796042434000,
+   "t": "코스피 9000 간다더니…내년 목표치 7000으로 낮춘 모건스탠리",
+   "src": "중앙일보",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9QX0lyb2lZaTlveTNlZ2l4RlBYNng2ZHlNVVNWb3ZiRWJsNGZCcGZTV0M0cnlDdXpIM3JhaUU3cWh5akpTZFhKUXZsNDJPbDZsR0ZTRFN3?oc=5"
   },
   {
-   "at": "11/29 05:31",
-   "ms": 1795897880000,
-   "t": "반도체 관세 리스크 재부상…삼성·SK 내년 셈법 '안갯속'",
-   "src": "연합뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rN0RxZmowZkRfTzhIVG5MR2VDTmVtdXNRVlljRGs5VmRPY1c4MERJV01qWWdPaUZvV3pTdFpFSWh5bW90UnN5aGFsWWZZWGVvTk1RNGZqWmx3X0HSAWBBVV95cUxQRmFOanJvWFo2UnljZHVib3BrV1VQWHplVVNKLXEyODFHOE0wWXd1OFdFU1JQQm5Yd2tvbUZNcHVCUkNqWWIxRTV6NlE5R2VwcllvZ3NxVDRVY0tobU9JOUg?oc=5"
+   "at": "11/30 23:44",
+   "ms": 1796049864000,
+   "t": "[뉴욕개장] AI주 회복세에 상승 출발…나스닥 0.55%↑",
+   "src": "뉴스1",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9nM1RHZU9TNUlsNkZtbF90OXNBYjhnNUxqaDF3eEFWMUIySE9peG5OQUdWUEswTnF3amNuVVp6Q0ZvY1l1bXZvaXhJblVaWGFFcHNrV3lyaE4?oc=5"
   },
   {
-   "at": "11/29 06:00",
-   "ms": 1795899600000,
-   "t": "삼성전자 '메모리 장인' 황상준 'HBM 역전' 겨냥, 차기 HBM·D램 선제 개발로 판도 바꾸나",
-   "src": "비즈니스포스트",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4WkZyZkJxRlZJN3I0ZmVaMDQ1WWk2S0pYenozSFlKOHB1V1YxSGxibWt2Rl9YV29UN3ZrOEJRajE1dHNHajJnUUpTTjREZlloWE5NcEV5RE8zcVdOWS1lVERyLXhGLU16RVNiQ0l6NloyLUk?oc=5"
+   "at": "12/01 00:45",
+   "ms": 1796053500000,
+   "t": "뉴욕증시, AI 관련주 반등에 상승 출발… 엔비디아는 하락",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNT3F1TXR2TFV1TDJ1dm9tLXRjWjg5Y3JsR1o2RDBvZld3NGdpMEh6Y1pYUGs4ZUNNU1A3ZlhEYVh0a2RScXdRai12al9EdW9lRjdMa0hMVmJkVkh3MXFEUzVBcXh1REJQTG0ycjdnNXVlNDVNdDF4VDBzem92ek9oLVhlVdIBlwFBVV95cUxQTHd5SjVlV3luRkU4UGd2cEdiMkFjM1preVRvdWdQSkdkaE5KeHFGaXdZM0tRS0RFNjhuQlRXczRJby1SME5XVWlEMktmR0FWWlZ2Q25lTWptNG5pc01KZkpNdDdSV29fSGdkemtLb2t4RDZVWS1qWUJqamtWcFh2dUJwaU1YcEZnbVR2ZU9MVmFvNnR4UDdB?oc=5"
   },
   {
-   "at": "11/29 14:13",
-   "ms": 1795929216000,
-   "t": "AI발 메모리 시장 1300조 시대…삼성·SK 역대급 실적 질주",
-   "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1oZVBjR2hYTVVIWmRhUE5ocnJOU3JpUGNvQVNjMU5yM1pweDhwTndFamRwcWI3M1h1VVdsQlpXalJNSFNWRmdUTXlNcW5YbG01cjQ1Z3c2Tk7SAVhBVV95cUxNaGVQY0doWE1VSFpkYVBOaHJyTlNyaVBjb0FTYzFOcjNacHg4cE53RWpkcHFiNzNYdVVXbEJaV2pSTUhTVkZnVE15TXFuWGxtNXI0NWd3Nk5O?oc=5"
+   "at": "12/01 02:41",
+   "ms": 1796060480000,
+   "t": "[SK하이닉스 개편] ①HBM 넘어 ‘맞춤형·차세대 AI 메모리’로…개발체계 손질",
+   "src": "대한경제",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE95cnBwU0NYdWNRcTBCRlZPS29JQXZ6a0NwT1M2WlFVajRPNUpSTmo4ZjJabVB6S3NlRFpUSWJBaWNRSHRPQ00tSW14dk9qZG1hNGRna3BRMnM2UmMtRTlzRllVRnROM0phUEd4bnRIQVBXTHZX?oc=5"
   },
   {
-   "at": "11/29 15:30",
-   "ms": 1795933815000,
-   "t": "반도체 호조-기준금리 인상에 환율 하락세",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XNTZyQ3EzQzVWMldiM3lVZmtEYVBnVE45YzlzX1dzN0ZGMktQcDFxb2ZJMUpRSkdGaWtWVlNNVE1QaVdVSGpmUENobG1RWDNIMzRnb0dERUVCam9WUzVVbg?oc=5"
+   "at": "12/01 02:41",
+   "ms": 1796060480000,
+   "t": "[SK하이닉스 개편] ②HBM4 이후 글로벌 전략…미주 R&D·패키징 힘 싣나",
+   "src": "대한경제",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8yVmM3Qm55ZmVBLXdXWkx0S28yS3RWTDNQT1BCcWZCaVllNG5kT1Y2VWtRSzlsNUV3SlB2NVhwc3FfUzZmc0ZnY0ZocjFNTS1XM3hrSHAyc1lWWDBXUEluSW5xTXVUX1RWeGFUWFF3dWlpZTly?oc=5"
   },
   {
-   "at": "11/30 05:30",
-   "ms": 1795984200000,
-   "t": "\"HBM 넘어 차세대 메모리로\"…SK하이닉스, 조직개편 임박",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA0Z3RkbVE0T3dqSkRWMkZqa2ZJb0tEVTAycURVUjhWR3NFaHRuNF9RRFo0dVgzQTJSbGNsNE05WjZoaUdQSEhWSlpPcnd5eWs3OTE1N3VnNUdSZmlhdk05NdIBeEFVX3lxTE4yaEF2MS1DSWNZc2ZNNmRGY3EtY2FIM3JIOGlMajhOV0l5QnBmYlh5Z3NzR002SVFYRFlHSVhCTHJQaUVORmc2MmVXYVJ0SzNaODgxRnJiOVhJTjJKLWx5WXYtekQ3ZlJZbnh5bVpFVlhjeWdSUnkwRA?oc=5"
+   "at": "12/01 07:20",
+   "ms": 1796077232000,
+   "t": "AI반도체 '훈풍' 불었다…앤트로픽 15%↑·마이크론 6%↑ [뉴욕증시 브리핑]",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JZ3dJRnZxSXU3eWZyREktQVdBak1SS21BWmoweHVDZ0pBcHBWYkl5TlBDSjM0S2JweU0wQzM2UTFEN1pHMEtBOHJLQ0cwQzQ1Sm1YWUFydEphdw?oc=5"
   },
   {
-   "at": "11/30 06:53",
-   "ms": 1795989180000,
-   "t": "“12월 코스피 탈탈 털릴 수도?”…젠슨 황 청문회·연준 금리 인상 주목 [잇슈 머니]",
-   "src": "KBS 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1nUzNCVGJCcUpIYkw3cHU0eGg3bmd0M2FSNTBNbEltYk9GMDctd29mVW5LYVZDcE9UaVVyMHhKd005dEJrcmdta0JHTENKRF9Wd3VpbjlZNkRLaURCczQ5akVxNjJadw?oc=5"
+   "at": "12/01 07:38",
+   "ms": 1796078280000,
+   "t": "뉴욕증시, AI주 반등에 나스닥 1.45%↑… 앤트로픽 상장 후 최고가",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRGNoRV9NdTFYWGZyMm91eFIwcEpRMmxNZFE0Wm5EaS01bE5SQmJWNFI3LW5UcEhZTi0xUVVZMEhvbmF3Q1FwWUw4NTlEc29kOGhtMjNadXBjQ3ExSmdJU3ZFQUtDdG1LeFkzckJ0dVotRWlUUDFSd3VQVzRKS1NoSTNVUjVKS3lfVnp3X2RwU0xJQ0FnMllpSjRqVG10UdIBsgFBVV95cUxQLXBQd3hkN0h5MHdZdFV1TnpjeHZSdktwb2FJd0NfM2c1Y2VtU3B6a3NlQ3V1eGJTc1d2eUdKNlNfMG5SQjlnXzZYY21uSWRYU1lsWTZwTW9RMW50ck1WdURYZDR2aE5HYUxPVks1TS1HNkw5cUZfbnVSdmYtWk40UkNvQjhtQ3FCYWFsX2wyc2RrNEtKcmpuNVlBRVNtMHdyUHRpdE4wOVdoaUo1bVlpdFZR?oc=5"
   }
  ],
- "errors": [],
- "pool": 967,
+ "errors": [
+  "삼성전자 when:1d HTTP Error 429: Too Many Requests"
+ ],
+ "pool": 389,
  "ok": true
 }
