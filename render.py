@@ -940,11 +940,33 @@ def main():
     for x in (sc.get('more') or []): check_len('score.more', x, LIMITS['score.more'])
 
     if scored:
-        cov = sum(1 for r in scored if r['in_range']) / len(scored)
-        bws = [r['band_width_pct'] for r in recs if r.get('band_width_pct') is not None]
-        V['COVERAGE'] = '누적 %d회차 — 적중(구간 안) %.1f%% (%d/%d, 목표 80%%) · 평균 구간폭 %.2f%%p' % (
-            len(recs), cov * 100, sum(1 for r in scored if r['in_range']), len(scored),
-            (sum(bws) / len(bws)) if bws else 0)
+        # 2026-11-30: 화면 누적은 metric.count_from(현행 구간 공식 첫 적용일) 이후, exclude 제외만 센다. 이전 기록은 따로 한 줄.
+        cfrom = (cal.get('metric') or {}).get('count_from') or ''
+        after = lambda r: (r.get('date') or '') >= cfrom
+        cs = [r for r in scored if after(r) and not r.get('exclude')]
+        nx = sum(1 for r in scored if after(r) and r.get('exclude'))
+        old = [r for r in scored if not after(r)]
+        lead_ = ('%s 이후' % md(cfrom)) if cfrom else '누적'
+        if cs:
+            h = sum(1 for r in cs if r['in_range'])
+            bws = [r['band_width_pct'] for r in cs if r.get('band_width_pct') is not None]
+            cov_line = '%s %d회 적중(구간 안) %.1f%% (%d/%d, 목표 80%%), 평균 구간폭 %.2f%%p' % (
+                lead_, len(cs), h / len(cs) * 100, h, len(cs), (sum(bws) / len(bws)) if bws else 0)
+        else:
+            cov_line = '%s 채점 기록 없음' % lead_
+        if nx: cov_line += ', 개장 왜곡 %d회 제외' % nx
+        srs = [r for r in (cal.get('stock_records') or []) if r.get('in_range') is not None and after(r) and not r.get('exclude')]
+        sp = []
+        for code in ('005930', '000660'):
+            x = [r for r in srs if r.get('code') == code]
+            if x:
+                sh = sum(1 for r in x if r['in_range'])
+                sp.append('%s %d/%d (%.0f%%)' % (NAMES[code][0] if code in NAMES else code, sh, len(x), sh / len(x) * 100))
+        if sp: cov_line += '<br>종목 %s %s' % (lead_, ', '.join(sp))
+        if old:
+            cov_line += '<br>이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (
+                md(old[0]['date']), md(old[-1]['date']), sum(1 for r in old if r['in_range']), len(old))
+        V['COVERAGE'] = cov_line
         last10 = scored[-10:]
         errs = []
         for r in last10:
