@@ -202,6 +202,19 @@ def write_market_hours(data):
     with io.open(tmp, 'w', encoding='utf-8', newline='\n') as f: f.write('{\n' + ',\n'.join(lines) + '\n}\n')
     os.replace(tmp, MARKET_HOURS)   # 쓰다 만 파일이 남지 않게
 
+def count_scope(cal):
+    """화면 누적 적중률 집계 범위(2026-11-30 사용자 결정, CALIBRATION.md '화면 적중률 집계 범위').
+    metric.count_from 이후 기록만, exclude(개장 왜곡 등)는 분모에서 뺀다. score.py 출력도 이 함수를 쓴다.
+    반환: (count_from, 코스피 집계 기록, 제외 수, 이전 기록, 종목 집계 기록)"""
+    scored = [r for r in (cal.get('records') or []) if r.get('in_range') is not None]
+    cfrom = (cal.get('metric') or {}).get('count_from') or ''
+    after = lambda r: (r.get('date') or '') >= cfrom
+    cs = [r for r in scored if after(r) and not r.get('exclude')]
+    nx = sum(1 for r in scored if after(r) and r.get('exclude'))
+    old = [r for r in scored if not after(r)]
+    srs = [r for r in (cal.get('stock_records') or []) if r.get('in_range') is not None and after(r) and not r.get('exclude')]
+    return cfrom, cs, nx, old, srs
+
 def sync_market_hours(issue=None, cal=None, verbose=False):
     """예외를 밖으로 내지 않는다(07:45 회차를 막지 않게). verbose 면 토스와 일치한 변경일도 한 줄 낸다(render --today 만)."""
     try:
@@ -940,12 +953,7 @@ def main():
     for x in (sc.get('more') or []): check_len('score.more', x, LIMITS['score.more'])
 
     if scored:
-        # 2026-11-30: 화면 누적은 metric.count_from(현행 구간 공식 첫 적용일) 이후, exclude 제외만 센다. 이전 기록은 따로 한 줄.
-        cfrom = (cal.get('metric') or {}).get('count_from') or ''
-        after = lambda r: (r.get('date') or '') >= cfrom
-        cs = [r for r in scored if after(r) and not r.get('exclude')]
-        nx = sum(1 for r in scored if after(r) and r.get('exclude'))
-        old = [r for r in scored if not after(r)]
+        cfrom, cs, nx, old, srs = count_scope(cal)
         lead_ = ('%s 이후' % md(cfrom)) if cfrom else '누적'
         if cs:
             h = sum(1 for r in cs if r['in_range'])
@@ -955,7 +963,6 @@ def main():
         else:
             cov_line = '%s 채점 기록 없음' % lead_
         if nx: cov_line += ', 개장 왜곡 %d회 제외' % nx
-        srs = [r for r in (cal.get('stock_records') or []) if r.get('in_range') is not None and after(r) and not r.get('exclude')]
         sp = []
         for code in ('005930', '000660'):
             x = [r for r in srs if r.get('code') == code]
