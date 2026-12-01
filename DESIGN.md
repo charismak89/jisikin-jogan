@@ -1,6 +1,6 @@
 # DESIGN — 지식인 조간 화면 규칙
 
-이 저장소는 표준 A(원티드 몽타주, 정보형 화면)로 옮기는 중이다(2026-11-26 시작). 표준 A 의 원본은 `charismak89/mock-invest-bot` 의 `DESIGN.md`, `web/scripts/gen-tokens.mjs`, `web/src/components/ui/` 다.
+이 저장소는 표준 A(원티드 몽타주, 정보형 화면)로 옮기는 중이다(2026-11-26 시작). 표준 A 의 원본은 `charismak89/etf-butler` 의 `design-standard-a/`(`DESIGN.md`, `web/scripts/gen-tokens.mjs`, `web/src/components/ui/`, 2026-12-01 mock-invest-bot 에서 옮김)다.
 - 실험실(`web/src/labs/`, 주소 `/labs/`)은 표준 A 로 그린다. 1절과 2-1을 따른다.
 - 메인 v6(`web/src/App.tsx`, `components/`, 루트 `index.html`, `v6/`)는 아직 옛 토스풍 토큰이다. 2-2를 따른다. 실험실을 메인으로 전환하는 PR 에서 2-2와 옛 코드를 지운다.
 - 한 화면 안에 옛 토큰과 몽타주 토큰을 섞지 않는다. 실험실이 쓰던 공유 컴포넌트는 `web/src/labs/components/` 로 복사해 고쳤다.
@@ -52,10 +52,10 @@
 ### 2-1. 실험실 (표준 A, 2026-11-26, `@montage-ui/theme` 4.4.0)
 
 파일
-- `web/src/styles/montage.css`: `scripts/gen-tokens.mjs` 생성(모의투자 봇 원본과 같은 스크립트, 같은 결과).
+- `web/src/styles/montage.css`: `scripts/gen-tokens.mjs` 생성(표준 A 원본과 같은 스크립트, 같은 결과).
 - `web/src/labs/montage-night.css`: `scripts/gen-night.mjs` 생성. 첫 카드 밤 하늘(`data-sky="night"`)에 몽타주 다크 값을 그 카드 안에서만 덮는다. 몽타주 생성 파일은 다크 값을 `:root` 에만 걸어, 라이트 테마에서도 남색인 밤 카드에 쓸 수 없어서 만들었다.
-- `web/src/labs/labs.css`: 실험실 스타일 입구. `@theme inline` 대응은 모의투자 봇 `web/src/styles/index.css` 와 같은 글이고, 그 뒤에 이 저장소 확장만 더한다.
-- `web/src/labs/components/ui/`: 모의투자 봇 `Button`, `Card`, `Badge`, `Tabs` 그대로. `Card` 에 캡션 `Cap` 만 더했다.
+- `web/src/labs/labs.css`: 실험실 스타일 입구. `@theme inline` 대응은 표준 A 원본 `design-standard-a/web/src/styles/index.css` 와 같은 글이고, 그 뒤에 이 저장소 확장만 더한다.
+- `web/src/labs/components/ui/`: 표준 A 원본 `Button`, `Card`, `Badge`, `Tabs` 그대로. `Card` 에 캡션 `Cap` 만 더했다.
 - `web/src/labs/lib/cn.ts`: tailwind-merge 에 몽타주 글자 크기 이름을 알려 준 `cn`. 원본 `cn` 은 `text-caption1` 과 `text-fg` 가 같이 오면 글자 크기를 지운다(2026-11-26 확인, 원본 저장소에 알릴 일).
 - `web/src/labs/lib/tone.ts`: 등락 색 클래스(`text-up`, `text-down`). 공용 `lib/fmt.ts` 의 `dir()` 는 옛 이름(`text-dn`)이라 실험실은 쓰지 않는다.
 - 테마: `data-theme`(라이트, 다크를 골랐을 때만 적고 시스템이면 비운다). 저장 키는 메인과 같은 `jj-theme`. 글꼴은 npm `pretendard` 를 빌드에 넣는다(외부 요청 없음).

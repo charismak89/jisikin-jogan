@@ -12,7 +12,7 @@ paths:
 
 # 화면을 고칠 때
 
-- 색, 글자, 숫자 표기, 배치 규칙은 루트 `DESIGN.md`. 토큰이나 `fmt.ts` 를 바꾸면 그 표와 대비 값을 같은 PR 에서 고친다. 1절(공통)은 표준 A 글로, 모의투자 봇(원본)과 코인 집사 `DESIGN.md` 1절과 같은 글이다(2026-11-26). 두 저장소는 세션에 기본으로 붙어 있지 않다. 1절을 대조하거나 고칠 일이면 첫 턴에 add_repo 허용을 사용자에게 받는다(2026-10-28, 2026-11-26 모두 첫 시도는 auto mode 가 거부, 사용자가 채팅으로 허용한 뒤 성공).
+- 색, 글자, 숫자 표기, 배치 규칙은 루트 `DESIGN.md`. 토큰이나 `fmt.ts` 를 바꾸면 그 표와 대비 값을 같은 PR 에서 고친다. 1절(공통)은 표준 A 글로, 표준 A 원본(etf-butler `design-standard-a/DESIGN.md`)과 코인 집사 `DESIGN.md` 1절과 같은 글이다(2026-11-26). 두 저장소는 세션에 기본으로 붙어 있지 않다. 1절을 대조하거나 고칠 일이면 첫 턴에 add_repo 허용을 사용자에게 받는다(2026-10-28, 2026-11-26 모두 첫 시도는 auto mode 가 거부, 사용자가 채팅으로 허용한 뒤 성공).
 - 실험실은 표준 A(몽타주)다. 실험실 소스에 옛 토큰 이름(`text-tx*`, `bg-card2`, `text-dn`, `brand-soft`)과 공용 `dir()` 을 쓰지 않는다. 토큰 생성 파일(`web/src/styles/montage.css`, `web/src/labs/montage-night.css`)은 `npm run tokens` 로만 고친다.
 - `v6/` 와 루트 `index.html` 은 `web/` 빌드 산출물이다. 직접 고치지 않는다. `cd web && npm ci && npm run build` 후 `v6/`, `index.html` 을 소스와 같은 커밋에 넣는다. PR 의 `check / web` 잡이 둘이 맞는지 본다.
 - **실험실 먼저(사용자 결정 2026-11-27 '실험실에만 먼저 반영 후 승인하면 메인 전환')**: 메인과 실험실이 같은 `web/src/labs` 를 빌드하므로 새 기능은 `LAB`(`web/src/labs/lab.ts`, 빌드 때 상수라 메인 산출물에서 빠진다) 뒤에 둔다. labs 버전만 올린다(versioncheck 가 web/src/labs 변경에 labs 만 요구한다). 사진은 `python3 uishots.py --page labs/`, 메인이 그대로인지는 같은 명령을 `--page` 없이. 승인 뒤 메인 전환 PR: `LAB` 조건 삭제, versions.json main = labs, HANDOFF 에 전환 기록. 중계기(`relay/`)는 응답에 필드를 더하는 쪽으로만 바꿔 메인이 그대로 돌게 한다.

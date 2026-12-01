@@ -1,6 +1,6 @@
 // 실험실 첫 카드의 밤 하늘(data-sky="night")에 몽타주 다크 값을 그 카드 안에서만 덮는다.
 // 몽타주 생성 파일(montage.css)은 다크 값을 :root 에만 걸어서, 라이트 테마에서도 남색이 되는 밤 카드에 쓸 수 없다.
-// 값은 손으로 적지 않고 gen-tokens.mjs 와 같은 패키지, 같은 규칙으로 만든다(gen-tokens.mjs 는 모의투자 봇 원본 그대로 둔다).
+// 값은 손으로 적지 않고 gen-tokens.mjs 와 같은 패키지, 같은 규칙으로 만든다(gen-tokens.mjs 는 표준 A 원본(etf-butler design-standard-a/) 그대로 둔다).
 //   node scripts/gen-night.mjs           src/labs/montage-night.css 를 다시 쓴다
 //   node scripts/gen-night.mjs --check   파일이 패키지 값과 다르면 exit 1 (build)
 import { readFileSync, writeFileSync } from 'node:fs';
