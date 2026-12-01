@@ -1,95 +1,95 @@
 {
  "schema": 2,
  "note": "회차 간 인수인계 파일. render.py 가 매 회차 통째로 갱신한다. 아카이브 HTML 을 파싱하지 않기 위해 존재한다.",
- "issue_date": "2026-12-01",
+ "issue_date": "2026-12-02",
  "forecast": {
-  "date": "2026-12-01",
-  "low": 5220.0,
-  "high": 5300.0,
-  "prev_close": 5221.17,
-  "made_at": "2026-12-01T07:49+09:00",
+  "date": "2026-12-02",
+  "low": 5300.0,
+  "high": 5460.0,
+  "prev_close": 5284.58,
+  "made_at": "2026-12-02T07:48+09:00",
   "note": "다음 회차가 이 전망을 실제 시초가와 대조해 채점한다"
  },
  "signals": {
-  "k200n_pct": 0.71,
-  "k200n_close": 813.9,
-  "k200n_asof": "12/1 06:00",
-  "k200f_close": 808.2,
-  "ewy_implied_pct": -0.64,
-  "adr_implied_pct": -5.2,
+  "k200n_pct": 2.38,
+  "k200n_close": 840.05,
+  "k200n_asof": "12/2 06:00",
+  "k200f_close": 820.5,
+  "ewy_implied_pct": 1.78,
+  "adr_implied_pct": 3.25,
   "news_flag": null,
   "night_skipped": [],
   "us_holiday": false,
-  "es_pct": 0.68,
-  "nq_pct": 1.2,
-  "us_fut_asof": "12/1 06:59",
+  "es_pct": 0.89,
+  "nq_pct": 1.64,
+  "us_fut_asof": "12/2 06:59",
   "us_fut_basis": "prev_session",
   "base_stale": false,
   "perp": {
    "KOSPI": {
-    "p0500": 1.09,
-    "pnight": 0.86,
-    "snap": 0.82
+    "p0500": 1.91,
+    "pnight": 2.29,
+    "snap": 1.2
    },
    "005930": {
-    "p0500": 1.18,
-    "pnight": 0.75,
-    "snap": 0.8
+    "p0500": 2.48,
+    "pnight": 3.11,
+    "snap": 1.06
    },
    "000660": {
-    "p0500": 2.59,
-    "pnight": 1.99,
-    "snap": 2.19
+    "p0500": 2.49,
+    "pnight": 2.91,
+    "snap": 0.56
    }
   },
-  "perp_night_at": "12/01 06:00",
-  "perp_asof": "12/01 07:46"
+  "perp_night_at": "12/02 06:00",
+  "perp_asof": "12/02 07:46"
  },
  "stock_forecast": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "items": {
    "005930": {
-    "low": 190500,
-    "high": 195800,
-    "prev_close": 191700.0,
-    "center_pct": 0.76,
+    "low": 193800,
+    "high": 199200,
+    "prev_close": 193200.0,
+    "center_pct": 1.72,
     "half_width_pct": 1.36,
     "inputs": {
-     "k200n_pct": 0.71,
-     "perp_pct": 0.8
+     "k200n_pct": 2.38,
+     "perp_pct": 1.06
     }
    },
    "000660": {
-    "low": 1236000,
-    "high": 1274000,
-    "prev_close": 1237000.0,
-    "center_pct": 1.45,
+    "low": 1259000,
+    "high": 1298000,
+    "prev_close": 1260000.0,
+    "center_pct": 1.47,
     "half_width_pct": 1.5,
     "inputs": {
-     "k200n_pct": 0.71,
-     "perp_pct": 2.19
+     "k200n_pct": 2.38,
+     "perp_pct": 0.56
     }
    }
   },
   "note": "다음 회차가 삼전·하닉 실제 시초가로 채점한다 (score.py → calibration.json stock_records)"
  },
  "closes": {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "note": "다음 회차의 등락률 계산 기준이 되는 직전 영업일 종가",
-  "KOSPI": 5221.17,
-  "KOSDAQ": 736.55,
-  "SOX": 9438.8,
-  "NVDA": 152.55,
-  "MU": 690.46,
-  "EWY": 144.75,
-  "SKHY": 127.46,
-  "K200F": 808.2,
-  "USDKRW": 1325.15,
-  "005930": 191700.0,
-  "000660": 1237000.0,
-  "402340": 770000.0,
-  "009150": 915000.0,
-  "0167A0": 12545.0,
-  "442580": 68580.0
+  "KOSPI": 5284.58,
+  "KOSDAQ": 731.72,
+  "SOX": 9883.3,
+  "NVDA": 156.67,
+  "MU": 731.58,
+  "EWY": 149.04,
+  "SKHY": 133.98,
+  "K200F": 820.5,
+  "USDKRW": 1325.85,
+  "005930": 193200.0,
+  "000660": 1260000.0,
+  "402340": 805000.0,
+  "009150": 941000.0,
+  "0167A0": 12860.0,
+  "442580": 69670.0
  }
 }

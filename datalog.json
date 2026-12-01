@@ -501,6 +501,18 @@
     "prices.NVDA.close 회차 152.55 / 중계기 152.31 → 회차 값 유지",
     "prices.SKHY.close 회차 127.46 / 중계기 127.24 → 회차 값 유지"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "relay": "ok",
+   "missing": [],
+   "relay_filled": [
+    "prices.K200N.close",
+    "prices.K200N.asof"
+   ],
+   "mismatch": [
+    "prices.MU.close 회차 731.58 / 중계기 732.11 → 회차 값 유지"
+   ]
   }
  ],
  "note": "render.py 가 회차마다 한 줄 남긴다. 점검은 datacheck.py. 사람이 고치지 않는다."
