@@ -236,13 +236,22 @@ def krx_day(s, d, hrs=None):
     개장, 종가 시각은 토스 달력(kr_hours)을 따른다 — 수능일은 10:01 봉, 16:31 봉(2026-11-19)."""
     hrs = hrs or kr_hours(d)
     t_open, t_last = hm_ms(d, hrs['open']), hm_ms(d, hrs['close'], 1)
-    end = t_last
+    # 종가는 종가 +1분 봉에서 +9분 봉(평소 15:39 봉)까지 중 마지막 봉. 2026-11-30 삼전, 하닉은 종가 단일가 체결이 15:33 봉에 찍혀
+    # 15:31 봉이 장중가였다(원인 [검증 필요]: 단일가 연장 또는 토스 봉 지연). 15:32~15:40 은 거래가 없어 평소에는 15:31 봉과 같다.
+    # NXT 애프터마켓은 15:40 부터라 +9분 봉까지만 본다
+    t_end = t_last + 8 * 60000
+    end = t_end
     if d == datetime.now(KST).date(): end = min(end, int(time.time() * 1000))
-    before = datetime.fromtimestamp((t_last + 60000) / 1000, KST).isoformat()
-    bars = [b for b in candles_1m('/api/v1/candles', {'symbol': s, 'before': before}, t_open, end) if t_open < b[0] <= t_last]   # candles_1m 은 끝 시각 뒤 1분 봉까지 주므로 잘라 낸다
+    before = datetime.fromtimestamp((t_end + 60000) / 1000, KST).isoformat()
+    bars = [b for b in candles_1m('/api/v1/candles', {'symbol': s, 'before': before}, t_open, end) if t_open < b[0] <= t_end]   # candles_1m 은 끝 시각 뒤 1분 봉까지 주므로 잘라 낸다
     if not bars: return None
-    return {'open': bars[0][1], 'close': bars[-1][2], 'src': 'krx-1m',
-            'complete': bars[0][0] == t_open + 60000 and bars[-1][0] == t_last}   # False 면 시가·종가 봉이 비었다 — 쓰기 전에 확인
+    out = {'open': bars[0][1], 'close': bars[-1][2], 'src': 'krx-1m',
+           'complete': bars[0][0] == t_open + 60000 and bars[-1][0] >= t_last}   # False 면 시가·종가 봉이 비었다 — 쓰기 전에 확인
+    b1 = next((b for b in bars if b[0] == t_last), None)
+    if b1 and b1[2] != out['close']:   # 종가 +1분 봉 뒤에 값이 바뀐 날. 회차 data_note 와 대조용
+        out['close_late'] = {'bar': datetime.fromtimestamp(next(b[0] for b in bars if b[0] > t_last and b[2] == out['close']) / 1000, KST).strftime('%H:%M'),
+                             'bar1_close': b1[2]}
+    return out
 
 def daily(d, us_until=None):
     hrs = kr_hours(d)
@@ -251,7 +260,7 @@ def daily(d, us_until=None):
         try:
             c = day_candle('/api/v1/candles', {'symbol': s}, d)   # 통합 일봉: 고가·저가·거래 범위 참고용
             k = krx_day(s, d, hrs)
-            if c and k: c = dict(c, nxt_open=c['open'], nxt_close=c['close'], open=k['open'], close=k['close'], src=k['src'], complete=k['complete'])
+            if c and k: c = dict(c, nxt_open=c['open'], nxt_close=c['close'], open=k['open'], close=k['close'], src=k['src'], complete=k['complete'], **({'close_late': k['close_late']} if 'close_late' in k else {}))
             elif c: c['src'] = 'toss-1d'   # 1분봉이 없는 날(보관 기간 지남) — 시가·종가는 NXT 통합값이라 KRX 공식값과 다를 수 있다
             out['kr'][s] = c
         except Exception as e: out['errors'].append('%s %s' % (s, str(e)[:120]))
