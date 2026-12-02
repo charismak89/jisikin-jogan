@@ -4,6 +4,12 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-26. 2026-12-02 월요일 회차 확인 절차를 스크립트로(사용자 요청 "하네스 교훈 반영", PR #130)
+- 예약 작업 `trig_01966XhBzHkZbYHr2Pg3ecif` 지시문을 clone 또는 pull 뒤 `bash scripts/routine_monday.sh` 실행, 보고 블록 보고 두 줄로 바꿨다(12/2 update_trigger). 절차는 `scripts/routine_monday.sh` 와 `RUNBOOK-monday.md`. RUNBOOK.md 에 넣지 않은 이유: 07:45 회차가 끝까지 읽어 자기 절차로 따를 수 있다(routine-reviewer).
+- 시험: 가짜 원격 저장소에서 8가지 경우, GitHub 새 clone 에서 실제 실행 1회(12/2, 발행됨, 경고 4줄, GATE PASS). 예약 작업 자체의 실행은 확인 안 함.
+- 남은 확인: 12/7(월) 08:15 첫 실행. `get_trigger trig_01966XhBzHkZbYHr2Pg3ecif` 의 `last_run.status` 가 SUCCEEDED, 회차 보고(list_events kinds=["assistant"] limit 20) 첫 부분에 `=== 보고 ===` 블록 내용이 있으면 정상. "[경고] 루틴 스크립트 비정상 종료"가 있으면 출력 끝 5줄로 원인을 찾는다.
+- 지시문을 다시 고칠 일이 생기면 스크립트와 RUNBOOK-monday.md 만 고친다(지시문은 그대로).
+
 ## 0-25. 2026-12-01 중계기 KRX 종가 봉 선택 수정, KRX(pykrx) 검토
 - 12/1 회차에서 11/30 삼전, 하닉 종가가 중계기 값(15:31 봉 187,800, 1,201,000)과 실제(191,700, 1,237,000)가 달라 회차가 손으로 고쳤다(relay.json `fix`). 토스 1분봉에 종가 체결이 15:33 봉으로 찍혔다. 코스피 지수 봉은 15:30 에 종가가 들어와 원인(단일가 연장인지 봉 지연인지)은 [검증 필요].
 - `krx_day` 종가 = 종가 +1분 봉 ~ +9분 봉 중 마지막 봉. 늦게 찍힌 날은 `/v1/daily` 종목에 `close_late` 가 붙는다. `fetch_relay.py` 는 이 필드를 relay.json 에 옮기지 않는다(회차 경로라 따로 PR, routine-reviewer).
