@@ -244,7 +244,7 @@
 | 구버전 | `trig_016XYcHaC8zkUPzByGAm4Eq7` 비활성. 이력 보존용, 삭제 금지 |
 | BTC·ENA | `trig_01HPT262n5YqbxF94hEcZ2N7` 2026-09-01부터 비활성 |
 | 주간 점검 | `trig_011hXXTLEZSpsDUtgUncyTng` 토 07:45 KST · 매번 새 세션 · 휴대폰 알림 · 커넥터 없음(2절) |
-| 월요일 회차 확인 | `trig_01966XhBzHkZbYHr2Pg3ecif` 월 08:15 KST · 매번 새 세션 · 휴대폰 알림 · 2026-10-31 생성. 커넥터·저장소 부착 없음 — 공개 저장소를 clone 하고 저장소·웹만 본다(보고만, 파일 수정 없음). 주말에 회차 파일이 안 바뀌었으면 한 줄로 끝난다. 11/2 는 관리 세션 예약(`trig_01BrMkVaa9PXcd4Tcdb9FocM`)이 보고 이 작업은 건너뛴다 |
+| 월요일 회차 확인 | `trig_01966XhBzHkZbYHr2Pg3ecif` 월 08:15 KST · 매번 새 세션 · 휴대폰 알림 · 2026-10-31 생성. 커넥터·저장소 부착 없음 — 공개 저장소를 clone 하고 저장소·웹만 본다(보고만, 파일 수정 없음). 주말에 회차 파일이 안 바뀌었으면 한 줄로 끝난다. 2026-12-02 부터 지시문은 clone, pull 뒤 `bash scripts/routine_monday.sh` 실행과 보고 블록 보고만 남기고 절차는 `RUNBOOK-monday.md` 로 옮겼다. 11/2 는 관리 세션 예약(`trig_01BrMkVaa9PXcd4Tcdb9FocM`)이 보고 이 작업은 건너뛴다 |
 
 결과물은 `out/index.html` · `out/state.json` · `out/calibration.json`. `GATE PASS` 면 `publish.py --push`(main, 거부 시 `claude/publish-<날짜>`), HOLD 면 `claude/hold-<날짜>`. 하니스가 붙인 `claude/<이름>-<접미사>` 브랜치에도 같은 커밋이 올라간다(머지 뒤 삭제 가능).
 발행 주소: https://charismak89.github.io/jisikin-jogan/
