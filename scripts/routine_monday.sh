@@ -2,7 +2,7 @@
 # routine_monday.sh — 월요일 08:15 KST 「지식인 조간」 회차 확인 (예약 작업 trig_01966XhBzHkZbYHr2Pg3ecif)
 #
 # 토요일 주간 점검이 바꾼 회차 파일이 월요일 07:45 회차에서 처음 돈다. 그 결과를 저장소만으로 기계적으로 모은다.
-# 웹 원값 대조처럼 판단이 필요한 일은 끝의 "다음:" 줄로 넘긴다(RUNBOOK.md 부록 A).
+# 웹 원값 대조처럼 판단이 필요한 일은 끝의 "다음:" 줄로 넘긴다(RUNBOOK-monday.md).
 # 파일 수정, 커밋, push 는 하지 않는다. 실패해도 마지막에 "=== 보고 ===" 블록을 찍고 exit 0.
 #
 #   bash scripts/routine_monday.sh                 실제 실행(git fetch 후 origin/main 기준)
@@ -50,11 +50,8 @@ MAIN=$(git rev-parse --short origin/main 2>/dev/null)
 [ -z "$TODAY" ] && TODAY=$(TZ=Asia/Seoul date +%F)
 add "기준: $TODAY(KST), origin/main $MAIN"
 if [ "$TODAY" = "2026-11-02" ]; then R_RESULT="11/2 는 관리 세션이 확인 — 건너뜀"; exit 0; fi
-if [ "$TODAY" = "$(TZ=Asia/Seoul date +%F)" ]; then
-  HOL=$(python3 render.py --today 2>&1 | head -1)
-else
-  HOL=$(python3 -c "import datetime,render;d=datetime.date.fromisoformat('$TODAY');h=render.holiday_of(d);print(('HOLIDAY %s'%h) if h else 'OPEN')" 2>&1 | tail -1)
-fi
+# render.py --today 는 중계기 키가 있으면 holidays.json, market_hours.json 을 고쳐 쓴다. 보고 전용이라 holiday_of 만 부른다
+HOL=$(python3 -c "import datetime,render;d=datetime.date.fromisoformat('$TODAY');h=render.holiday_of(d);print(('HOLIDAY %s'%h) if h else 'OPEN')" 2>&1 | tail -1)
 case "$HOL" in
   HOLIDAY*) R_RESULT="오늘 휴장($HOL) — 주말 변경은 다음 영업일 회차에서 처음 돈다. 그 회차 확인은 관리 세션에서 건다"; exit 0 ;;
   OPEN*) ;;
@@ -109,4 +106,4 @@ if [ -n "$LOGDIR" ] && [ -f "$LOGDIR/new.log" ]; then
 else
   add "regress 실패(종료 코드 $RC): $(echo "$RG" | tail -2 | tr '\n' ' ' | cut180)"
 fi
-next "주말 변경 항목마다 오늘 회차에 실제로 나타났는지 1줄씩 쓰고, 1건 이상을 웹 원값과 대조한다(RUNBOOK.md 부록 A 2~3)"
+next "주말 변경 항목마다 오늘 회차에 실제로 나타났는지 1줄씩 쓰고, 1건 이상을 웹 원값과 대조한다(RUNBOOK-monday.md 2~3)"
