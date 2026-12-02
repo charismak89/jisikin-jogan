@@ -1,82 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-02",
- "fetched_at": "2026-12-02T07:46:13+09:00",
- "from": "12/01 15:30",
- "to": "12/02 07:45",
+ "issue_date": "2026-12-03",
+ "fetched_at": "2026-12-03T07:46:12+09:00",
+ "from": "12/02 15:30",
+ "to": "12/03 07:45",
  "items": [
   {
-   "at": "12/01 15:52",
-   "ms": 1796107920000,
-   "t": "\"엔비디아 사태에 美 대중국 반도체 규제 강화…AI 연산능력까지 통제\"",
-   "src": "연합인포맥스",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93TzhKVWVUTnBRRWVlbHV0bzlEbXJXRVpnOVNUcEZja1I0aUluTXo1MTA2bURlQWdNZ0JKVnhNSVVUM2NXSkhKY3k3cUlpVE5LMGpyUWctckZ5SEg1Ti1aSm14cDZKWVNyRzVLWklvQ3c?oc=5"
-  },
-  {
-   "at": "12/01 17:57",
-   "ms": 1796115427000,
-   "t": "\"외국인 들어오는데 왜 이래\"…코스피 '불변의 공식' 깨졌다",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9STHFSck54TUdSU1dyV05Tbzh5RkdOdFpmTXhBZXlBaXJtNnJRY2N5cTMxa0J3T0NVUlNIRURZYzlmNng0VGltdlFyVDJLTjR1MHFtYTEyd2tHZw?oc=5"
-  },
-  {
-   "at": "12/01 20:50",
-   "ms": 1796125800000,
-   "t": "엔비디아, 'AI 반도체 경쟁사' 세레브라스와 손잡았다…추론 시장 공략",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sdU9PZ2gwcUppNlNCTzZTNXNEajNBOWRIdWhHblBnSV9PdUE5VEZBSnVhOUx6NjNPYlVMNWh3SUw4VkZaVmdqSFo4dTgxMHA1bHZjZFdnYlRMTmxB?oc=5"
-  },
-  {
-   "at": "12/01 21:31",
-   "ms": 1796128260000,
-   "t": "로이터 \"메가스피드, 엔비디아 AI 반도체 관련 133억달러 계약\"",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5hODltblowTElHbG9yV2pxNFJ2ZWRPZmNsNzVtc25KSVpBZHpZdm0xdzA1N2V1Y1FwRmQtOG81WUZYbHJjSW4zdWF2cGtmNDh2T3l4V29nNEJvMmVN?oc=5"
-  },
-  {
-   "at": "12/02 00:03",
-   "ms": 1796137380000,
-   "t": "뉴욕증시, AI 관련주 반등에 상승 출발… 엔비디아 3%↑",
-   "src": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR3VXNFFzdUVCRWRETFVJakFhdEFIWG9BNXZncU5mb2g5ZWpnTmNPbjNmNWs4WlJzME5ZYmd4UWhSc3RxOWdSdzU4SEtSWTZPZGJwR09TSmt1RDlzVVJfYzE4U3NrNFh6aUhsVXpJYUxLNkRVTmlQTWU5SEp4eUpTMVFsSloxX3VYcTc4UERxUi10c01NeXZlR1BQUUNvUdIBsgFBVV95cUxQUE51Y0hUaXdoRWxRY0FNNlFVa2M0N0pfUFdXREZ2d1U5VF9lT2ZUbWRUQ2NCdHBoX0RCcFJ0YUVQZ3BOUUpaR1RpbFZHY2FUR1ZocFJvZmJHaWVjWmpwckRvVFotYjFETUFNemxEVXp5czY4Y3dRUWJpeXRNSFE2bFJwZ3ZLNUdZU1oyNGNCc2h3R2lMWm9WUTZZWFdJbGZjZzlDUmUwX3o1eG1EQnFQV3FR?oc=5"
-  },
-  {
-   "at": "12/02 00:23",
-   "ms": 1796138585000,
-   "t": "[속보]뉴욕증시, AI주 반등에 상승 출발…엔비디아도 장중 약 3%↑",
+   "at": "12/02 17:56",
+   "ms": 1796201784000,
+   "t": "엔비디아·세레브라스 동맹…삼성전자·SK하이닉스 'HBM 독주'에 제동 걸리나",
    "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJZUxnUmh0aXhhOGRoSkdxdUQtYzdmU3JpR205Q2dJZ1dXRUo3Njd6WVluS2tFTlZvdDBBeEoxMnE0NW1IY1JVMU9XY25Ka2dYNFBxS2dLN2lFR0ktQXg4ddIBeEFVX3lxTFAzbl9Za3dLRFM5M2o0ZG9pRzF4SUpJUHgwNDRGMllwYVZpNHFFMW10aG5lU0lvN1FwYzZNb19CT3VocUVxd1hBa0FNYlJJeFVnbU9LUWJzUWZsaDNtem1VOFlnWGVWZXFXcUR4QTR2TUgybHFBUlJZbA?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5HWWk2a1FIM2dzVXlNbWRhS3VMQ3c5VnZyM2lXLU1qX3FyT3RaRjlNLVo4SmFXak9TSkJMVVlCUExPU1NLRFVCSDREeEJOUi1DRHZJaXBTb3JOdEVHd3dUSNIBeEFVX3lxTE1rS1pfUkxpTzdBN3NxRDhqd3BaRnFNdlhtSm1NMFg1N3gxMlZQanFLaWtJMEJWa05DMERXcExwTnNxZGUzR3FNZXBnWXN0Q0hvcEJWNE1MT1d0d3E5MXFNRTdXVE5Sb3dHRFBZTDV4OW9UczFlWXNWYQ?oc=5"
   },
   {
-   "at": "12/02 03:26",
-   "ms": 1796149560000,
-   "t": "AI가 밀고, 반도체가 당기고… 코스피 5300 문턱에",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8tendvc2tlSUJiS0c0UzlIQ0lzdUZWUGluRk9JWFlCRzRkdndlV0lIT0NCOFk0UkVoOFYzcS1VS1Z2WWVVX1ZLS1FGYjhNXzN4ZlZBZWd2VG1PWTMzbHBLWEprLTJGMS1i0gFuQVVfeXFMT3hLR1gxeXJvZWlEdTR4SFROYzZ5M3J6eWhqSHhXVGt0dGxqdkZ4ZEk2TUtiQ0pkZ1R4Q3JSUzZya3NvR0l5R3h6Tk5obk5ZX19pbHBuZXlYMmdEaXBlQ05qX09lSDhPUHFBaW1OdWc?oc=5"
+   "at": "12/02 18:40",
+   "ms": 1796204400000,
+   "t": "“코스피 올랐다는데 내 주식 왜 이래?” 반도체주만 신났다…10개 중 8개는 지지부진 [투자360]",
+   "src": "헤럴드경제",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zSHp5ZUJyR3A5T1ozdkQ3SThoYU96S0F3TElySXdpNndWbzFpTzU3T3B2TjhVWkRsc3BRUzdQTnJ6OE5adEFIaGRzVkFwRnJFbk1fR0Nn?oc=5"
   },
   {
-   "at": "12/02 04:26",
-   "ms": 1796153160000,
-   "t": "엔비디아, 차세대 AI 모델 공개...中 '오픈웨이트' 홍수 견제",
-   "src": "SBS Biz",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAwWjlkQVMwMVgweUlCUjVSaloyTE1xLWY1NGFtMzVvRTdtajV1TEdnQ2dqNlRUX2RQM0h2RkVSeXRFbFdpOE5FdVhTaVpRQ0lDS1FF0gFYQVVfeXFMTm0ySkM1NEtxRUV3bXg0TW9Wa2YzNU0xa2VfVHROdS1JMXlVNllWbDN6Vk9iQXJFZ095TVU4OUxjNDBaMkZfb3RLbFFaZUFTTGlyQm5sS0xIdA?oc=5"
+   "at": "12/02 21:09",
+   "ms": 1796213340000,
+   "t": "코스피, 외국인 ’사자’에 5거래일 연속 상승",
+   "src": "연합뉴스TV",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41RTV0YzNaenpsVDZuWE4yck9qU3BDUVpCUjlSTG9Mak5RS3A4dnhpVTgtN1NqZjJiZzVONnFXYkVyY2RSRDR0R21sVGs4S3hoYlk0LS1zNEFQOXF0QjV6Vmx4cDRSbkU?oc=5"
   },
   {
-   "at": "12/02 07:13",
-   "ms": 1796163195000,
-   "t": "AI 기술주 투심 회복에 3일째 상승…나스닥 1.3%↑ [뉴욕증시 브리핑]",
+   "at": "12/02 21:39",
+   "ms": 1796215149000,
+   "t": "반도체발 AI 네트워크주 충격…아스테라랩스 10% 급락 [월가 업&다운]",
    "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5VSU1nb1dKcy12TzBOa0lVTGUwVk9BcndWa0lnZlhEa2diRjBiOFRRYTE4WklSeEpTa3BfNHV1X0I5Y0Q4WEtkUG15UDdOV0hlTHJXUEhVVktydw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xamhndVJxeHlZWGFhSVA5eGR3bF9NX0VISmRVUGV4ZXlpaDRlUW5UUmc5ZnIwMWstRkxPZktzNDM0RnVsS3dLWjhwQjY5WE9BSzV1TnU4OEVTUQ?oc=5"
   },
   {
-   "at": "12/02 07:20",
-   "ms": 1796163648000,
-   "t": "[뉴욕증시 마감] 반도체주 강세에 3일째 상승…나스닥 1.3%↑",
-   "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9NZmNoal9XLVdnVFlFOVdJV0o0T0daR0Jac3lyWWJzOThodlQ2Q2pSSi1TRVF1LUxEcjNSRDFCVnVNT2dZTGszRW43dl9qVUJENXU1THp2aUdTd9IBWEFVX3lxTFBETml0b2lZOTZxdy1NcGtwWnlhWTd1QmoyNVgxUGF6Vnc3dGNRMEdVUUtBSVNSUGs2M0twWGdEOS1JQ29uZ195YUU3c2pjNTZScHNKaXBsaF8?oc=5"
+   "at": "12/02 23:28",
+   "ms": 1796221680000,
+   "t": "뉴욕증시 프리뷰, AI주 랠리 힘빠지며 혼조…엔비디아·마벨·AMD↓",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ubXVRN3RYUmI3MjhHZWpUdFdwLWdFN21MenAtelo1cXJzelAwUk9CWVFPdmw5dV8waGg1eXpvOTRLTllycHQ4VjRsV1lsTnRWX0REekRuT2pIaG9Q?oc=5"
+  },
+  {
+   "at": "12/03 00:57",
+   "ms": 1796227020000,
+   "t": "뉴욕증시, 반도체주 약세에 혼조 출발… 다우 오르고 나스닥 하락",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTjlhc1J0Z01LbHF1b0hTbWlWaE9ZSndlT2FacTBjMnZYcm1YTmQ0Z3Rkci10LWlNcnZuSVg2SEJNMjl0SzFaS3Bmdk12WWVzNzI2TnZvRU5VdW9FaFNHNlZBNmwyT1M0SFVKTlIyazJfTFhFY0lTVHAwXzgyOEhQUW9uYWNrV1Z2NXl3eF9tczNVMVhrMTdKWVgzU0U5dw?oc=5"
+  },
+  {
+   "at": "12/03 04:09",
+   "ms": 1796238558000,
+   "t": "美법무 \"반도체 불법 판매 여러 건 수사…엔비디아는 포함 안 돼\"",
+   "src": "연합인포맥스",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ZcUZkMnM5SHR5Wm56TGwzNVd2dHVnS2trcFl1alJadzF6YmdMM0lZM05tazVoMmlOalZNVy1KYzQ1dDIzNmFjbDZPNW9WSHhLLUN2UUlqRVVXdUJZUWdwbW5xYzZaNlNSX1JLTDZrZzk?oc=5"
+  },
+  {
+   "at": "12/03 04:30",
+   "ms": 1796239800000,
+   "t": "‘반도체 기술유출 가담 혐의’ 로펌 대표변호사 구속",
+   "src": "동아일보",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0NDhYNEhMcGJVdmItNXhQcU9sb050ZVY5ZHJvd0laSTRzeldZU092RHp4S2tfYTRXMlpuMVhhckFuTWJ1b21rZy1PRjFtLWRsVGhRX0F5ZUdGOUdmRzNuNVFjSGZwOG5XM1UyZHJQTVVPMG1BamfSAWZBVV95cUxQanIyejYyOElRWkRZeGUwMzkxNjhlaThCVFRQdl91cVN3TmZVZlA3aEVLbG9aN2s4bnowbW9MclBiOTBBZm5vaWtCZnFjbUdaa2sxWUdacEd4Mm1aWVp1NHJYWWlOVEE?oc=5"
+  },
+  {
+   "at": "12/03 07:11",
+   "ms": 1796249480000,
+   "t": "[마켓무버]뉴욕증시, AI·반도체주 매도 압력에 혼조…금융·헬스케어 강세",
+   "src": "이데일리",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNHNWNXJyaVNrV3pTM0hRQTRRNGtjQUVRUjZVdDN3X2JMcURRQVo4YTh5MVFpek4tWUZnTGlVcGljM0ItS3Nac0RVWmJLZjczajRvX0l3NzZZVm9RcVFBQmtjMVA1ZDBKYlkwMzdLdmpmeEpxNkxvQ196SEIwUHpqLQ?oc=5"
+  },
+  {
+   "at": "12/03 07:35",
+   "ms": 1796250900000,
+   "t": "뉴욕증시, AI주 약세 속 ’혼조’…엔비디아는 3%↓",
+   "src": "연합뉴스TV",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5KMXUyNEdSUWt3NFQtZGZud0laVjFZTzRiWVhLbzlTeVhoZTZ2dnNKNkozaDZWV2ZTQmMwajI1T2kzdUNtV1dTUVA3M3JYcjNDcVQ1UE01bVFrTVpiUjZ3ejFYWnFqOXc?oc=5"
   }
  ],
  "errors": [],
- "pool": 407,
+ "pool": 395,
  "ok": true
 }

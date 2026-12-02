@@ -1,165 +1,165 @@
 {
  "schema": 1,
  "ok": true,
- "issue_date": "2026-12-02",
- "date": "2026-12-01",
- "fetched_at": "2026-12-02T07:46:12+09:00",
+ "issue_date": "2026-12-03",
+ "date": "2026-12-02",
+ "fetched_at": "2026-12-03T07:46:11+09:00",
  "prices": {
   "KOSPI": {
-   "close": 5284.58,
-   "open": 5275.4,
-   "open_date": "2026-12-01",
-   "high": 5393.06,
-   "low": 5220.55,
+   "close": 5348.86,
+   "open": 5383.17,
+   "open_date": "2026-12-02",
+   "high": 5461.1,
+   "low": 5307.91,
    "src": "toss-index"
   },
   "KOSDAQ": {
-   "close": 731.72,
-   "open": 736.12,
-   "open_date": "2026-12-01",
-   "high": 747.55,
-   "low": 730.91,
+   "close": 732.2,
+   "open": 740.56,
+   "open_date": "2026-12-02",
+   "high": 749.84,
+   "low": 729.75,
    "src": "toss-index"
   },
   "005930": {
-   "close": 193200.0,
-   "open": 194100.0,
-   "open_date": "2026-12-01",
-   "high": 198700.0,
-   "low": 189200.0,
+   "close": 195500.0,
+   "open": 197300.0,
+   "open_date": "2026-12-02",
+   "high": 202500.0,
+   "low": 191600.0,
    "src": "krx-1m",
    "complete": true
   },
   "000660": {
-   "close": 1260000.0,
-   "open": 1275000.0,
-   "open_date": "2026-12-01",
-   "high": 1329000.0,
-   "low": 1236000.0,
+   "close": 1291000.0,
+   "open": 1304000.0,
+   "open_date": "2026-12-02",
+   "high": 1332000.0,
+   "low": 1260000.0,
    "src": "krx-1m",
    "complete": true
   },
   "402340": {
-   "close": 805000.0,
-   "open": 786000.0,
-   "open_date": "2026-12-01",
-   "high": 823000.0,
-   "low": 770000.0,
+   "close": 836000.0,
+   "open": 845000.0,
+   "open_date": "2026-12-02",
+   "high": 866000.0,
+   "low": 813000.0,
    "src": "krx-1m",
    "complete": true
   },
   "009150": {
-   "close": 941000.0,
-   "open": 929000.0,
-   "open_date": "2026-12-01",
-   "high": 975000.0,
-   "low": 902000.0,
+   "close": 995000.0,
+   "open": 980000.0,
+   "open_date": "2026-12-02",
+   "high": 1035500.0,
+   "low": 954000.0,
    "src": "krx-1m",
    "complete": true
   },
   "0167A0": {
-   "close": 12860.0,
-   "open": 12810.0,
-   "open_date": "2026-12-01",
-   "high": 13370.0,
-   "low": 12550.0,
+   "close": 13185.0,
+   "open": 13240.0,
+   "open_date": "2026-12-02",
+   "high": 13700.0,
+   "low": 13130.0,
    "src": "krx-1m",
    "complete": false
   },
   "442580": {
-   "close": 69670.0,
-   "open": 70080.0,
-   "open_date": "2026-12-01",
-   "high": 72400.0,
-   "low": 68915.0,
+   "close": 71080.0,
+   "open": 72255.0,
+   "open_date": "2026-12-02",
+   "high": 73400.0,
+   "low": 70635.0,
    "src": "krx-1m",
    "complete": false
   },
   "NVDA": {
-   "close": 156.67,
-   "date": "2026-12-01",
+   "close": 151.84,
+   "date": "2026-12-02",
    "src": "toss-1d"
   },
   "MU": {
-   "close": 732.11,
-   "date": "2026-12-01",
+   "close": 719.51,
+   "date": "2026-12-02",
    "src": "toss-1d"
   },
   "EWY": {
-   "close": 149.04,
-   "date": "2026-12-01",
+   "close": 148.3,
+   "date": "2026-12-02",
    "src": "toss-1d"
   },
   "SKHY": {
-   "close": 133.95,
-   "date": "2026-12-01",
+   "close": 131.38,
+   "date": "2026-12-02",
    "src": "toss-1d"
   },
   "USDKRW": {
-   "close": 1325.85,
-   "asof": "2026-12-01T15:30",
+   "close": 1326.2,
+   "asof": "2026-12-02T15:30",
    "src": "toss-fx-1530",
    "approx": true
   },
   "K200N": {
-   "close": 840.05,
-   "pct_screen": 2.38,
-   "asof": "12/2 06:00",
+   "close": 834.0,
+   "pct_screen": 0.39,
+   "asof": "12/3 06:00",
    "src": "kis-night",
    "code": "A01612",
    "name": "F 202612"
   },
   "K200F": {
-   "close": 820.5,
+   "close": 830.8,
    "src": "kis-day"
   }
  },
  "errors": [],
  "ref": {
   "TSM": {
-   "close": 378.32,
-   "date": "2026-12-01",
-   "prev_close": 365.37,
-   "pct": 3.54,
+   "close": 370.61,
+   "date": "2026-12-02",
+   "prev_close": 378.32,
+   "pct": -2.04,
    "src": "toss-1d"
   },
   "DRAM": {
-   "close": 42.86,
-   "date": "2026-12-01",
-   "prev_close": 40.93,
-   "pct": 4.72,
+   "close": 42.04,
+   "date": "2026-12-02",
+   "prev_close": 42.88,
+   "pct": -1.96,
    "src": "toss-1d"
   },
   "ANT": {
-   "close": 110.75,
-   "date": "2026-12-01",
-   "prev_close": 106.45,
-   "pct": 4.04,
+   "close": 111.93,
+   "date": "2026-12-02",
+   "prev_close": 110.76,
+   "pct": 1.06,
    "src": "toss-1d"
   }
  },
  "flow": {
-  "foreign": 10700,
-  "inst": -6213,
-  "retail": -13174,
-  "other": 8688,
-  "updatedAt": "2026-12-01T20:06:03.000+09:00",
+  "foreign": 8064,
+  "inst": -8768,
+  "retail": -7985,
+  "other": 8690,
+  "updatedAt": "2026-12-02T20:06:03.000+09:00",
   "final": true
  },
  "stock_flow": {
   "005930": {
-   "foreign": 3194658,
-   "inst": -259984,
-   "retail": -2788603,
-   "other": -134875,
-   "updatedAt": "2026-12-02T06:50:04.000+09:00"
+   "foreign": 1058446,
+   "inst": 505683,
+   "retail": -1497907,
+   "other": -78465,
+   "updatedAt": "2026-12-03T06:50:04.000+09:00"
   },
   "000660": {
-   "foreign": 291279,
-   "inst": -598950,
-   "retail": -359987,
-   "other": 669985,
-   "updatedAt": "2026-12-02T06:50:12.000+09:00"
+   "foreign": 190848,
+   "inst": -585596,
+   "retail": -279743,
+   "other": 675803,
+   "updatedAt": "2026-12-03T06:50:12.000+09:00"
   }
  },
  "hours": {
@@ -170,20 +170,10 @@
   "src": "toss-calendar"
  },
  "calendar": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "errors": [],
   "kr": {
    "previousBusinessDay": {
-    "date": "2026-12-01",
-    "open": true,
-    "hours": {
-     "open": "09:00",
-     "close": "15:30",
-     "auction": "15:20",
-     "pre": true
-    }
-   },
-   "today": {
     "date": "2026-12-02",
     "open": true,
     "hours": {
@@ -193,8 +183,18 @@
      "pre": true
     }
    },
-   "nextBusinessDay": {
+   "today": {
     "date": "2026-12-03",
+    "open": true,
+    "hours": {
+     "open": "09:00",
+     "close": "15:30",
+     "auction": "15:20",
+     "pre": true
+    }
+   },
+   "nextBusinessDay": {
+    "date": "2026-12-04",
     "open": true,
     "hours": {
      "open": "09:00",
@@ -206,15 +206,15 @@
   },
   "us": {
    "previousBusinessDay": {
-    "date": "2026-12-01",
-    "open": true
-   },
-   "today": {
     "date": "2026-12-02",
     "open": true
    },
-   "nextBusinessDay": {
+   "today": {
     "date": "2026-12-03",
+    "open": true
+   },
+   "nextBusinessDay": {
+    "date": "2026-12-04",
     "open": true
    }
   }
