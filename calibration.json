@@ -2508,6 +2508,56 @@
     "perp_asof": "12/02 07:46"
    },
    "source": "2026-12-03 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-03",
+   "low": 5330.0,
+   "high": 5400.0,
+   "band_width_pct": 1.31,
+   "prev_close": 5348.86,
+   "actual_open": 5355.54,
+   "gap_pct": 0.12,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": 0.3,
+   "center_err_pct": -0.18,
+   "signals": {
+    "k200n_pct": 0.39,
+    "k200n_close": 834.0,
+    "k200n_asof": "12/3 06:00",
+    "k200f_close": 830.8,
+    "ewy_implied_pct": -1.67,
+    "adr_implied_pct": -4.27,
+    "news_flag": "젠슨 황 CEO 칩 중국 우회 반출 인정 보도(12/3 07:08 한국경제), 엔비디아 −3.00%",
+    "night_skipped": [],
+    "us_holiday": false,
+    "es_pct": -0.14,
+    "nq_pct": -0.68,
+    "us_fut_asof": "12/3 06:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": 0.7,
+      "pnight": 0.16,
+      "snap": -0.06
+     },
+     "005930": {
+      "p0500": 0.54,
+      "pnight": -0.2,
+      "snap": -0.66
+     },
+     "000660": {
+      "p0500": 1.03,
+      "pnight": -0.07,
+      "snap": -0.26
+     }
+    },
+    "perp_night_at": "12/03 06:00",
+    "perp_asof": "12/03 07:46"
+   },
+   "source": "2026-12-04 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -3806,6 +3856,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-03 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-03",
+   "code": "000660",
+   "low": 1272000.0,
+   "high": 1312000.0,
+   "prev_close": 1291000.0,
+   "actual_open": 1286000.0,
+   "gap_pct": -0.39,
+   "in_range": true,
+   "center_pct": 0.06,
+   "center_err_pct": -0.45,
+   "band_width_pct": 3.1,
+   "inputs": {
+    "k200n_pct": 0.39,
+    "perp_pct": -0.26
+   },
+   "half_width_pct": 1.5,
+   "monday_widen_pct": null,
+   "source": "2026-12-04 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-03",
+   "code": "005930",
+   "low": 192500.0,
+   "high": 197900.0,
+   "prev_close": 195500.0,
+   "actual_open": 195500.0,
+   "gap_pct": 0.0,
+   "in_range": true,
+   "center_pct": -0.13,
+   "center_err_pct": 0.13,
+   "band_width_pct": 2.76,
+   "inputs": {
+    "k200n_pct": 0.39,
+    "perp_pct": -0.66
+   },
+   "half_width_pct": 1.36,
+   "monday_widen_pct": null,
+   "source": "2026-12-04 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }

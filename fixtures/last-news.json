@@ -1,82 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-03",
- "fetched_at": "2026-12-03T07:46:12+09:00",
- "from": "12/02 15:30",
- "to": "12/03 07:45",
+ "issue_date": "2026-12-04",
+ "fetched_at": "2026-12-04T07:45:59+09:00",
+ "from": "12/03 15:30",
+ "to": "12/04 07:45",
  "items": [
   {
-   "at": "12/02 17:56",
-   "ms": 1796201784000,
-   "t": "엔비디아·세레브라스 동맹…삼성전자·SK하이닉스 'HBM 독주'에 제동 걸리나",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5HWWk2a1FIM2dzVXlNbWRhS3VMQ3c5VnZyM2lXLU1qX3FyT3RaRjlNLVo4SmFXak9TSkJMVVlCUExPU1NLRFVCSDREeEJOUi1DRHZJaXBTb3JOdEVHd3dUSNIBeEFVX3lxTE1rS1pfUkxpTzdBN3NxRDhqd3BaRnFNdlhtSm1NMFg1N3gxMlZQanFLaWtJMEJWa05DMERXcExwTnNxZGUzR3FNZXBnWXN0Q0hvcEJWNE1MT1d0d3E5MXFNRTdXVE5Sb3dHRFBZTDV4OW9UczFlWXNWYQ?oc=5"
-  },
-  {
-   "at": "12/02 18:40",
-   "ms": 1796204400000,
-   "t": "“코스피 올랐다는데 내 주식 왜 이래?” 반도체주만 신났다…10개 중 8개는 지지부진 [투자360]",
-   "src": "헤럴드경제",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zSHp5ZUJyR3A5T1ozdkQ3SThoYU96S0F3TElySXdpNndWbzFpTzU3T3B2TjhVWkRsc3BRUzdQTnJ6OE5adEFIaGRzVkFwRnJFbk1fR0Nn?oc=5"
-  },
-  {
-   "at": "12/02 21:09",
-   "ms": 1796213340000,
-   "t": "코스피, 외국인 ’사자’에 5거래일 연속 상승",
-   "src": "연합뉴스TV",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41RTV0YzNaenpsVDZuWE4yck9qU3BDUVpCUjlSTG9Mak5RS3A4dnhpVTgtN1NqZjJiZzVONnFXYkVyY2RSRDR0R21sVGs4S3hoYlk0LS1zNEFQOXF0QjV6Vmx4cDRSbkU?oc=5"
-  },
-  {
-   "at": "12/02 21:39",
-   "ms": 1796215149000,
-   "t": "반도체발 AI 네트워크주 충격…아스테라랩스 10% 급락 [월가 업&다운]",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xamhndVJxeHlZWGFhSVA5eGR3bF9NX0VISmRVUGV4ZXlpaDRlUW5UUmc5ZnIwMWstRkxPZktzNDM0RnVsS3dLWjhwQjY5WE9BSzV1TnU4OEVTUQ?oc=5"
-  },
-  {
-   "at": "12/02 23:28",
-   "ms": 1796221680000,
-   "t": "뉴욕증시 프리뷰, AI주 랠리 힘빠지며 혼조…엔비디아·마벨·AMD↓",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ubXVRN3RYUmI3MjhHZWpUdFdwLWdFN21MenAtelo1cXJzelAwUk9CWVFPdmw5dV8waGg1eXpvOTRLTllycHQ4VjRsV1lsTnRWX0REekRuT2pIaG9Q?oc=5"
-  },
-  {
-   "at": "12/03 00:57",
-   "ms": 1796227020000,
-   "t": "뉴욕증시, 반도체주 약세에 혼조 출발… 다우 오르고 나스닥 하락",
-   "src": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTjlhc1J0Z01LbHF1b0hTbWlWaE9ZSndlT2FacTBjMnZYcm1YTmQ0Z3Rkci10LWlNcnZuSVg2SEJNMjl0SzFaS3Bmdk12WWVzNzI2TnZvRU5VdW9FaFNHNlZBNmwyT1M0SFVKTlIyazJfTFhFY0lTVHAwXzgyOEhQUW9uYWNrV1Z2NXl3eF9tczNVMVhrMTdKWVgzU0U5dw?oc=5"
-  },
-  {
-   "at": "12/03 04:09",
-   "ms": 1796238558000,
-   "t": "美법무 \"반도체 불법 판매 여러 건 수사…엔비디아는 포함 안 돼\"",
-   "src": "연합인포맥스",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ZcUZkMnM5SHR5Wm56TGwzNVd2dHVnS2trcFl1alJadzF6YmdMM0lZM05tazVoMmlOalZNVy1KYzQ1dDIzNmFjbDZPNW9WSHhLLUN2UUlqRVVXdUJZUWdwbW5xYzZaNlNSX1JLTDZrZzk?oc=5"
-  },
-  {
-   "at": "12/03 04:30",
-   "ms": 1796239800000,
-   "t": "‘반도체 기술유출 가담 혐의’ 로펌 대표변호사 구속",
+   "at": "12/03 16:14",
+   "ms": 1796282040000,
+   "t": "외국인 매수세에 코스피 5500선 회복…환율 장중 1310원대 하락",
    "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0NDhYNEhMcGJVdmItNXhQcU9sb050ZVY5ZHJvd0laSTRzeldZU092RHp4S2tfYTRXMlpuMVhhckFuTWJ1b21rZy1PRjFtLWRsVGhRX0F5ZUdGOUdmRzNuNVFjSGZwOG5XM1UyZHJQTVVPMG1BamfSAWZBVV95cUxQanIyejYyOElRWkRZeGUwMzkxNjhlaThCVFRQdl91cVN3TmZVZlA3aEVLbG9aN2s4bnowbW9MclBiOTBBZm5vaWtCZnFjbUdaa2sxWUdacEd4Mm1aWVp1NHJYWWlOVEE?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ObkcxNmpQcExsLVVPOTQ0RHVRMkpFNmxzbjMtVGhVN29QT1F6TjNZdTFaU2JSWkpkRExjaFIxZlVEeUI4UUFaWGpoU2pLdngyWWpuTjZ2ZmJUWXVTejN6aHN2R0JOSmJsanBYQjg2NERQZ19KeWfSAWZBVV95cUxPSEhfWGQzTzhZbFhEbFNMdTdUcnBqeHUwMzJvZnVrNXFPREZfSTR0TnBnZWJ4YjluMng2cTZ1VE9ueUhIVGlPajFncHdBdXVTZmVEMUJ5U3B5Tmh2UEU5REpQTlRhb0E?oc=5"
   },
   {
-   "at": "12/03 07:11",
-   "ms": 1796249480000,
-   "t": "[마켓무버]뉴욕증시, AI·반도체주 매도 압력에 혼조…금융·헬스케어 강세",
-   "src": "이데일리",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNHNWNXJyaVNrV3pTM0hRQTRRNGtjQUVRUjZVdDN3X2JMcURRQVo4YTh5MVFpek4tWUZnTGlVcGljM0ItS3Nac0RVWmJLZjczajRvX0l3NzZZVm9RcVFBQmtjMVA1ZDBKYlkwMzdLdmpmeEpxNkxvQ196SEIwUHpqLQ?oc=5"
+   "at": "12/03 17:06",
+   "ms": 1796285191000,
+   "t": "AI 때문에…메모리·시스템 반도체 설계 장벽 허물어진다",
+   "src": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVHcyTWtLQ1FnZHVVVUtHdUM5dmpzQ3FMenRTOFVpYjQzU2ZZaE5XTzVIZ0dveVhJVkJPeTl4U09PREtKVWQwX1IzNGlHZF9GLTZCZE1fMU84TzdlS2NFNkdjRGZsaVNBMVVaZHpLX0VUTWlpY215R3lpZHE1M2tIN05zWQ?oc=5"
   },
   {
-   "at": "12/03 07:35",
-   "ms": 1796250900000,
-   "t": "뉴욕증시, AI주 약세 속 ’혼조’…엔비디아는 3%↓",
-   "src": "연합뉴스TV",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5KMXUyNEdSUWt3NFQtZGZud0laVjFZTzRiWVhLbzlTeVhoZTZ2dnNKNkozaDZWV2ZTQmMwajI1T2kzdUNtV1dTUVA3M3JYcjNDcVQ1UE01bVFrTVpiUjZ3ejFYWnFqOXc?oc=5"
+   "at": "12/03 20:13",
+   "ms": 1796296380000,
+   "t": "SK하이닉스, 미·일·대만에 ‘AI 메모리 대응’ R&D 거점 마련",
+   "src": "경향신문",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jMW9iN2ZmUjVHelJONHV5Z2ZINmVxVkhaNVlORkJ1MGt0OE9tRWxCUjVZamJQN2dCTnFXUHZZSjREV2FiUS01SGZ6U0lvTVJYdGxJd1Y2OXhZQdIBX0FVX3lxTE90MW55WGhPS3NUSUpHcWhXUDhEbVA4NjBRTEd5UmdnRDNFSm92QUVnNExrWjZnSGs2bHJWZlo0UWwybE9kU0pIZGpxVVE4SXJpdzlsY3RrQWI4T1YzTF9V?oc=5"
+  },
+  {
+   "at": "12/03 20:15",
+   "ms": 1796296500000,
+   "t": "‘반도체 달러’에 외국인들 코스피 귀환…달러 환율 1321원, 26개월 만에 최저",
+   "src": "경향신문",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqYkgwSzVUQ0djX0I1WGJUd1NsSXJKMWFwem1qRFVDd3M0ZnhuMkZ5TzlTUlA5SmxnenZNb2NMbUNzdW9BTHV6aUlHcHcwSjBRaElKQ3FGX3Fvd9IBX0FVX3lxTE5kV0NqbVhib0hyZkdKSGUzVGtkc1hQTzlXeE1lZExnT3lYdGNBeUMybUJldEUxdWprbjF1NElvTnpYWmU3QjVkY2Y0cjhSclJFaElOeXF5Q2tBZ0VJeUhz?oc=5"
+  },
+  {
+   "at": "12/03 23:50",
+   "ms": 1796309449000,
+   "t": "뉴욕증시, 엔비디아 약세·AI발 보안 우려에 하락 출발…다우 0.9% ↓",
+   "src": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yNUNFYm5hNHU4VlNxMzZJeHJhS0F0bnZaRWFoby16TVZNaWFZOTF2UTJlczJtdFRZaGlpUEtVc2RKT0lkRmRRQ1pkdjRyekVqb2xDc3RGWVRPMGFnbzJPUdIBeEFVX3lxTE5yZ1RXd0JVaG5sV1k1d21Kb09QaDI1dGlaWXJCNTNvdXVkbTJhUXVxTEdxdkJjb0w0YzR5SmFEWnhHa1dsQV9XMlk2TU1yd2IzWV9TdU9ZZ0FzMm40eUhJSjlGRmR1Y0ZZWXRVdWlMTjBYVDZmaEphTw?oc=5"
+  },
+  {
+   "at": "12/04 01:07",
+   "ms": 1796314021000,
+   "t": "AI주 팔고 헬스케어 매수…S&P·나스닥 나흘만에 하락[뉴욕마감]",
+   "src": "머니투데이",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE14Ql9mNnBBZ1YzOHFCeS1XYWVMZzFvZ1NFTzBZUVVTdS11QXA3YktmWFhmMzM4ZEJPZWlZU0lycmxxRUMxY29CTGc5c2FobU90TlRmTEdabnhSLTFmMzVjT3pEUjZNMDhq0gFuQVVfeXFMUEY5b3FZdXY0WDZVNkcwSVFlWTdRa2J4UmdUcTg4Wk1aYnRNRE05ckxzWVVGenNBWl96ZmJkbFBuMW4zdEQ3VlZvZFhkRF9MVUVLMTNWTmtlWldNbS1heU1KT2pFTFFBTUUxTGlaa2c?oc=5"
+  },
+  {
+   "at": "12/04 01:55",
+   "ms": 1796316900000,
+   "t": "“엔비디아 반도체 中 밀수 실태 유감”… 젠슨 황, 공개 청문회서 첫 인정",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMHR3V2w2TkJvTnBIdTI2OS1ZSktQckJxbm1ORmF1bVFwQTJDNHZsbDZvYzdqczF4MnBLMGRFWWZadHAyVzZ0bXJvUWFXQmdlb21PME1FZVRDQ1V4MUh0RHdLbUY2MzhjaExiY2VNNWtNcDFZNEl4MktKTlNiRWo1NUp0blRObHlKM05xMllwdTRLZ2JqM0hhVFBIcFl4UdIBsgFBVV95cUxNOVdFdUdyd29DSTJ2TkU0MWlReXpuTktPZUZqYm5oU1lzUGJRcS1oSHoySDc3X3JORXpJTVFWZXZ1N01zWmswQk9TcVh4QTktRVVGalBfMnp4aldndWozU1JDVHRXZTZmckRiUC1kQ1gwQkhFVThwOTNuZ2MySWZwUk5Rb2xXdUl3TFRVT0lRWmlkanFVN0c2d01XTVFRTzgwODZqRzlJMVdSbl9EZTIwdU1n?oc=5"
+  },
+  {
+   "at": "12/04 03:39",
+   "ms": 1796323153000,
+   "t": "AI가 설계하는 AI 반도체…AWS '트레이니움' 최적화 속도",
+   "src": "지디넷코리아",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ES2x3S1ZVTGU4c2Y1SFJhVm1RVTNWUVVRcElHazQyOTcxNXhWTVpocnZMMF92eWJwODFOLXlMU2tYeGFPcGdoWHN0THBUZFhyWko4ZzB3?oc=5"
+  },
+  {
+   "at": "12/04 07:09",
+   "ms": 1796335749000,
+   "t": "AI 암호해독 공포에도 美반도체지수 4% 상승…AMD·마이크론 급등",
+   "src": "뉴스1",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8tb2tjVFhLUDZuM3NxUEFWVFJEUkIxMnJQWFNrQVRITUtMOFl4WVNjVDQ3dl82MXpXSmxRQlcxTGxPOTBhTmt2NFI3RnM3bGYyTVlUTVBySEJzSFJWNVdKU2lYbE9sck0?oc=5"
+  },
+  {
+   "at": "12/04 07:18",
+   "ms": 1796336302000,
+   "t": "[뉴욕증시 마감] AI發 보안 우려에 혼조세…나스닥 0.34%↑",
+   "src": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1weVhPYTVnR3p5Z200RVNzc2J4WUZpbEtKLTNMZGJwNl8zNDJUTnhuTm1qV3FBbldGdDU5QVpENThmdzFWWTllUDZpWWhZWl9ULVU0RmctUnlqQdIBWEFVX3lxTE5RNkpCZjhndS0ydTF6SzhCQ09iVUdncm92YXdjYk9yWlc1bGpralhWQVg0NE1PX0VOTUJ4U2tSNzdieGpua213ZXdVQWowTnFHWkJSYkwtMXk?oc=5"
   }
  ],
  "errors": [],
- "pool": 395,
+ "pool": 384,
  "ok": true
 }
