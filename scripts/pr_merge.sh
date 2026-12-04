@@ -125,13 +125,13 @@ for i in $(seq 1 120); do
   # 워크플로가 있는 저장소는 CI 가 아직 안 붙었을 수 있어 처음 60초는 0개를 믿지 않는다
   if [ "$HAS_CI" = 1 ] && [ "${RUNS:-0}" = 0 ] && [ "$i" -le 12 ]; then sleep 5; continue; fi
   # 빈 값(일시적인 API 오류)과 null(GitHub 계산 중)은 다시 본다
-  { [ "$M" = true ] || [ "$M" = false ]; } && [ "${PENDING:-0}" = 0 ] && break
+  { [ "$M" = true ] || [ "$M" = false ]; } && [ "$PENDING" = 0 ] && break
   sleep 5
 done
 # check.yml 은 모든 PR 에서 돈다. CI 가 하나도 안 붙었으면 이상 상태로 보고 멈춘다
 [ "$HAS_CI" = 0 ] || [ "${RUNS:-0}" != 0 ] || die "CI(check-run)가 붙지 않았다. Actions 상태를 확인한 뒤 다시 실행"
 [ "$M" = "true" ] || die "머지 가능 상태가 아니다(mergeable=$M). 충돌이면 git merge origin/$BASE 뒤 다시 실행"
-[ "${PENDING:-0}" = 0 ] || die "CI 가 10분 안에 끝나지 않았다. 나중에 다시 실행"
+[ "$PENDING" = 0 ] || die "CI 가 10분 안에 끝나지 않았다. 나중에 다시 실행"
 FAILED=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
   --jq '[.check_runs[] | select(.conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped") | .name] | join(", ")')
 [ -z "$FAILED" ] || die "CI 실패: $FAILED"
