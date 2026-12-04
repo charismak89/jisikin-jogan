@@ -124,7 +124,8 @@ for i in $(seq 1 120); do
   PENDING=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.status != "completed")] | length')
   # 워크플로가 있는 저장소는 CI 가 아직 안 붙었을 수 있어 처음 60초는 0개를 믿지 않는다
   if [ "$HAS_CI" = 1 ] && [ "${RUNS:-0}" = 0 ] && [ "$i" -le 12 ]; then sleep 5; continue; fi
-  [ "$M" != "null" ] && [ "${PENDING:-0}" = 0 ] && break
+  # 빈 값(일시적인 API 오류)과 null(GitHub 계산 중)은 다시 본다
+  { [ "$M" = true ] || [ "$M" = false ]; } && [ "${PENDING:-0}" = 0 ] && break
   sleep 5
 done
 # check.yml 은 모든 PR 에서 돈다. CI 가 하나도 안 붙었으면 이상 상태로 보고 멈춘다
