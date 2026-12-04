@@ -4,6 +4,11 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-27. 2026-12-04 발행 목록 일치 검사와 실제 환경변수 시험(사용자 요청 "하네스 교훈 반영", 출처 etf-butler 2026-12-04, PR #137)
+- `pathcheck.py`: publish.py `PUBLISH_PATHS`, RUNBOOK.md 8절 '발행 대상:' 줄, .gitignore 를 대조한다. CI check / render 와 pr_merge.sh 기본 테스트가 돌린다. 발행 파일을 더하거나 빼면 두 곳을 같이 고친다.
+- RUNBOOK.md 끝 '부록. 관리 세션 시험' 절: mktemp 복제본에서 마지막 회차 입력과 실제 JJ_RELAY_* 로 `publish.py --dry-run` 까지 가고 토큰 값이 바뀐 파일에 없는지 본다. reviewer.md 9번이 이 보고를 요구한다.
+- 남은 확인: 12/7(월) 08:15 send_later(`trig_01XtyfmeAE8R8YfqTcbQwb29`). 회차 응답에 부록 시험 출력('비밀값 검사', '바뀐 파일:')이 없고 brief 커밋이 발행 대상 12개만 담았으면 정상. 회차가 부록을 따라 돌렸으면 부록을 `.claude/rules/routine-scripts.md` 로 옮긴다.
+
 ## 0-26. 2026-12-02 월요일 회차 확인 절차를 스크립트로(사용자 요청 "하네스 교훈 반영", PR #130)
 - 예약 작업 `trig_01966XhBzHkZbYHr2Pg3ecif` 지시문을 clone 또는 pull 뒤 `bash scripts/routine_monday.sh` 실행, 보고 블록 보고 두 줄로 바꿨다(12/2 update_trigger). 절차는 `scripts/routine_monday.sh` 와 `RUNBOOK-monday.md`. RUNBOOK.md 에 넣지 않은 이유: 07:45 회차가 끝까지 읽어 자기 절차로 따를 수 있다(routine-reviewer).
 - 시험: 가짜 원격 저장소에서 8가지 경우, GitHub 새 clone 에서 실제 실행 1회(12/2, 발행됨, 경고 4줄, GATE PASS). 예약 작업 자체의 실행은 확인 안 함.
