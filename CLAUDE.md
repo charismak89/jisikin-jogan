@@ -35,6 +35,7 @@
 - PR 머지는 Claude가 직접 한다. CI가 모두 통과하고 충돌, 미해결 리뷰가 없으면 머지 여부를 묻지 않고 바로 머지한다(merge commit). 머지 도구의 `expectedHeadSha` 에는 `git rev-parse HEAD` 의 40자 SHA 를 넣는다(짧은 SHA 는 거부된다).
 - CI가 없는 저장소는 그 저장소의 테스트, 빌드를 직접 돌려 통과한 뒤 머지한다.
 - 머지 전에 확인받는 예외는 이 파일에 "머지 예외:"로 시작하는 줄로 적는다. 그런 줄에 해당하지 않는 PR은 확인 없이 머지한다.
+- 커밋을 끝낸 뒤 `bash scripts/pr_merge.sh "<제목>" <본문파일>` 로 머지한다. 테스트, `reviewer:` 줄, 머지 예외, 충돌과 CI 를 검사하고, 머지 뒤 브랜치 재시작과 push 까지 한다. 머지 예외면 PR 만 열고 멈춘다(확인 뒤 `--confirmed`). 손으로 gh api 를 조립하지 않는다.
 
 ### 되돌리기 어려운 작업
 - 삭제, force push, 방화벽, 서버 설정 변경, 서명 키, 실주문 경로는 실행 전에 무엇이 바뀌는지 한 줄로 알리고 확인받는다. PR 머지는 위 "PR 머지"를 따른다.
@@ -60,7 +61,7 @@
 - 화면 개발은 실험실에 먼저 낸다(사용자 결정 2026-11-27). 새 기능은 `web/src/labs/lab.ts` 의 `LAB` 뒤에 두고 versions.json 의 labs 만 올린다. 사용자가 `/labs/` 를 보고 승인하면 '메인 전환 PR'에서 `LAB` 조건을 지우고 main 을 labs 와 같게 올린다. 브리핑 본문(render.py, template-v5.html)과 day.json 공용 필드는 메인과 같이 바뀌니 구현 전에 사용자에게 묻는다.
 - 화면(`template-v5.html`, `web/`, `style*.css`)을 바꾼 PR 은 머지 전에 `python3 uicheck.py` 를 돌린다. 경로 규칙(web.md)은 Bash 로 고칠 때 늦게 읽힐 수 있다.
 - 세션 브랜치 PR 이 머지된 뒤 `origin/main` 에서 다시 시작한 브랜치는 일반 push 로 올라간다(머지 커밋이 이전 head 를 포함). `-f` 를 쓰지 않는다. `git push -f`, `--force` 는 `.claude/settings.json` 의 `ask` 규칙이 확인 창을 띄운다.
-- 머지 예외: `claude/hold-<날짜>` 회차 브랜치. 게이트가 막은 회차라 HOLD 사유와 diff 요약을 한 줄로 알리고 내 판단을 받는다. `claude/publish-<날짜>`(게이트 통과, main push 만 거부된 회차)는 바로 머지한다.
+- 머지 예외: `branch:claude/hold-*` 회차 브랜치(claude/hold-<날짜>). 게이트가 막은 회차라 HOLD 사유와 diff 요약을 한 줄로 알리고 내 판단을 받는다. claude/publish-<날짜>(게이트 통과, main push 만 거부된 회차)는 바로 머지한다. 파일 경로 예외는 없다. 이 줄의 백틱 항목은 scripts/pr_merge.sh 가 읽으니 백틱에는 예외 항목만 넣는다(branch: 로 시작하면 브랜치 glob, 그 밖은 파일 경로).
 - `relay/` 를 바꾼 PR 은 머지해도 VM 에 반영되지 않는다. 머지 뒤 VM 에서 돌릴 명령과 정상 응답을 준다(`.claude/rules/relay.md`). 확인 `curl` 은 `-w '\n%{http_code}\n'` 로 상태 코드가 보이게 한다.
 
 ## 설치 교훈
