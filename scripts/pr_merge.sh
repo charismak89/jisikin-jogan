@@ -39,6 +39,7 @@ push_retry() {
   local out w
   for w in 2 4 8 16 0; do
     out=$(git push -u origin "$1" 2>&1) && return 0
+    echo "$out" | grep -qE 'rejected|non-fast-forward|denied|403' && break   # 다시 해도 안 되는 실패는 바로 멈춘다
     [ "$w" = 0 ] && break
     sleep "$w"
   done
@@ -155,6 +156,9 @@ gh api -X PUT "repos/$REPO/pulls/$NUM/merge" -f merge_method=merge -f sha="$SHA"
 git fetch -q origin "$BASE" || die "머지 뒤 fetch 실패"
 git checkout -q -B "$BRANCH" "origin/$BASE" || die "브랜치 재시작 실패"
 push_retry "$BRANCH" || die "재시작한 브랜치 push 실패(-f 는 쓰지 않는다)"
+# 자동 삭제가 push 뒤에 늦게 돌 수 있어 원격 브랜치가 남았는지 한 번 더 본다
+sleep 5
+[ -n "$(git ls-remote --heads origin "$BRANCH")" ] || push_retry "$BRANCH" || die "재시작한 브랜치가 원격에서 지워졌고 다시 push 도 실패했다"
 say "완료: PR $NUM 머지, $BRANCH 를 origin/$BASE 에서 다시 시작해 push 했다"
 if echo "$CHANGED" | grep -q '^relay/'; then
   echo "[남은 일] relay/ 는 머지해도 VM 에 반영되지 않는다. 사용자에게 VM 명령과 정상 응답을 준다(.claude/rules/relay.md)"
