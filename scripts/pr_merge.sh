@@ -12,11 +12,12 @@
 #   그 밖의 항목은 파일 경로다. 슬래시로 끝나면 그 폴더 아래 전부, 중간에 슬래시가 있으면 그 경로와
 #   정확히 같은 파일, 슬래시가 없으면 같은 파일 이름 전부(넓게 잡는다). 이름 변경은 옛 경로와 새 경로를 둘 다 본다.
 #   그 줄이 없거나 항목을 하나도 못 읽으면 멈춘다(fail-closed).
-# .github/workflows 가 있으면 CI 가 붙을 때까지 최소 60초 기다린다(경로 조건으로 CI 가 없는 PR 은 그 뒤 진행).
+# .github/workflows 가 있으면 CI 가 붙을 때까지 기다리고, 끝까지 하나도 안 붙으면 멈춘다(이 저장소 check.yml 은 모든 PR 에서 돈다).
 # 테스트 명령은 PR_TEST_CMD 로 바꿀 수 있다(bash -c 로 돈다). 기본은 CI(check.yml)와 같은
 #   py_compile, regress.py, versioncheck.py 이고, 화면 파일을 바꿨으면 uicheck.py 를 더 돈다(CLAUDE.md 작업 규칙).
 #   web/ 의 npm 빌드 검사는 CI(check / web)에 맡긴다.
 set -u
+set -f   # 머지 예외 항목의 * 가 파일 이름으로 펼쳐지지 않게(glob 은 [[ ]] 와 case 안에서만 쓴다)
 cd "$(dirname "$0")/.." || exit 1
 
 USAGE='사용법: bash scripts/pr_merge.sh "<제목>" <본문파일> [--confirmed|--dry-run]'
@@ -126,6 +127,8 @@ for i in $(seq 1 120); do
   [ "$M" != "null" ] && [ "${PENDING:-0}" = 0 ] && break
   sleep 5
 done
+# check.yml 은 모든 PR 에서 돈다. CI 가 하나도 안 붙었으면 이상 상태로 보고 멈춘다
+[ "$HAS_CI" = 0 ] || [ "${RUNS:-0}" != 0 ] || die "CI(check-run)가 붙지 않았다. Actions 상태를 확인한 뒤 다시 실행"
 [ "$M" = "true" ] || die "머지 가능 상태가 아니다(mergeable=$M). 충돌이면 git merge origin/$BASE 뒤 다시 실행"
 [ "${PENDING:-0}" = 0 ] || die "CI 가 10분 안에 끝나지 않았다. 나중에 다시 실행"
 FAILED=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
