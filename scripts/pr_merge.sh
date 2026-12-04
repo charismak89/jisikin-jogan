@@ -34,6 +34,17 @@ done
 [ -n "$TITLE" ] && [ -f "$BODY" ] || { echo "$USAGE"; exit 1; }
 
 die() { echo "[중단] $*"; exit "${2:-1}"; }
+# push 는 네트워크 오류와 머지 직후 원격 브랜치 자동 삭제와의 경합으로 실패할 수 있어 4번까지 다시 한다(2, 4, 8, 16초)
+push_retry() {
+  local out w
+  for w in 2 4 8 16 0; do
+    out=$(git push -u origin "$1" 2>&1) && return 0
+    [ "$w" = 0 ] && break
+    sleep "$w"
+  done
+  echo "$out" | tail -5
+  return 1
+}
 say() { echo "== $*"; }
 
 BRANCH=$(git rev-parse --abbrev-ref HEAD)
@@ -98,7 +109,7 @@ if [ "$DRY" = 1 ]; then
 fi
 
 # 6. push, PR 생성 또는 갱신
-git push -u origin "$BRANCH" >/dev/null 2>&1 || die "push 실패(원격에 없는 커밋이 있으면 git fetch origin $BRANCH 뒤 merge)"
+push_retry "$BRANCH" || die "push 실패(원격에 없는 커밋이 있으면 git fetch origin $BRANCH 뒤 merge)"
 NUM=$(gh api "repos/$REPO/pulls?head=$OWNER:$BRANCH&state=open" --jq '.[0].number // empty') || die "PR 조회 실패"
 if [ -z "$NUM" ]; then
   NUM=$(gh api -X POST "repos/$REPO/pulls" -f title="$TITLE" -F body=@"$BODY" -f head="$BRANCH" -f base="$BASE" --jq .number) \
@@ -143,7 +154,7 @@ CR=$(gh api "repos/$REPO/pulls/$NUM/reviews?per_page=100" --jq '[.[] | select(.s
 gh api -X PUT "repos/$REPO/pulls/$NUM/merge" -f merge_method=merge -f sha="$SHA" --jq .message || die "머지 실패"
 git fetch -q origin "$BASE" || die "머지 뒤 fetch 실패"
 git checkout -q -B "$BRANCH" "origin/$BASE" || die "브랜치 재시작 실패"
-git push -u origin "$BRANCH" >/dev/null 2>&1 || die "재시작한 브랜치 push 실패(-f 는 쓰지 않는다)"
+push_retry "$BRANCH" || die "재시작한 브랜치 push 실패(-f 는 쓰지 않는다)"
 say "완료: PR $NUM 머지, $BRANCH 를 origin/$BASE 에서 다시 시작해 push 했다"
 if echo "$CHANGED" | grep -q '^relay/'; then
   echo "[남은 일] relay/ 는 머지해도 VM 에 반영되지 않는다. 사용자에게 VM 명령과 정상 응답을 준다(.claude/rules/relay.md)"
