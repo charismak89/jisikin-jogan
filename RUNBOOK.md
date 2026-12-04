@@ -171,10 +171,6 @@ python3 render.py     # fill.json → out/index.html · out/state.json · out/ca
 - SendUserFile 도구가 있는 환경(코워크)에서는 자동 발행에 성공해도 세 파일을 함께 보낸다(백업). 루틴 환경에는 이 도구가 없을 수 있다 — 그때는 생략한다.
 - `<routine-fire-payload>` 또는 추가 메시지에 "테스트" 가 있으면 push 하지 않고 `python3 publish.py --dry-run` 결과만 보고한다.
 - 발행 대상: `calibration.json` `state.json` `day.json` `datalog.json` `archive/index.html` `archive/<발행일>.html` `fixtures/last-fill.json` `fixtures/last-perp.json` `fixtures/last-relay.json` `fixtures/last-news.json` `market_hours.json` `holidays.json` (publish.py 의 `PUBLISH_PATHS` 와 같아야 한다. 한쪽만 고치면 `python3 pathcheck.py` 와 CI 가 실패한다)
-- 관리 세션 시험(회차는 하지 않는다): `publish.py`, `render.py`, `score.py` 를 바꿨거나 커밋되는 새 데이터 파일을 쓰는 변경은 커밋한 뒤 PR 전에 아래를 저장소 루트에서 한 번 돌린다. 작업 폴더는 건드리지 않고 mktemp 복제본에서 마지막 회차 입력과 실제 환경변수(`JJ_RELAY_URL`, `JJ_RELAY_TOKEN`)로 `publish.py --dry-run` 까지 간다. 마지막 줄이 `비밀값 검사 통과` 이고 그 위에 `GATE PASS` 가 보이면 정상이다. 결과 줄을 위임 메시지나 PR 본문에 옮긴다.
-  ```bash
-  T=$(mktemp -d) && git clone -q . "$T/r" && cd "$T/r" && B=$(git log -1 --format=%h --grep='^brief:') && git show "$B~1:state.json" > state.json && for f in fill perp relay news; do cp fixtures/last-$f.json $f.json; done && python3 score.py --dry-run | tail -3 && python3 render.py | tail -3 && python3 publish.py --dry-run --allow-date | tail -15 && L=$(git status --porcelain | cut -c4-) && echo "바뀐 파일: $L" | tr '\n' ' ' && echo && if [ -z "$JJ_RELAY_TOKEN" ]; then echo "[확인 못 함] JJ_RELAY_TOKEN 없음"; elif grep -rlF -- "$JJ_RELAY_TOKEN" $L; then echo "[실패] 비밀값이 발행 파일에 들어감"; else echo "비밀값 검사 통과"; fi; cd - >/dev/null
-  ```
 
 ## 9. 세션 응답 — 아래만. 인사말·서론·총평 금지
 - 시초가 전망 + 예상 구간 한 줄 · 야간선물 값과 시각 · EWY/ADR 시사 갭 · `score.py` 의 야간선물 마감 뒤 추종가 줄
@@ -187,3 +183,10 @@ python3 render.py     # fill.json → out/index.html · out/state.json · out/ca
 - render.py 출력 요약(접힘 글자수·경고 건수·경고 제목) / 두 폭 가로 스크롤·높이
 - 못 구한 데이터·못 받은 파일 — render.py `데이터 누락` 줄, 연속 누락으로 더 시도한 경로와 결과
 - 발행 결과 — 자동 발행(커밋 SHA) 또는 "push 실패 — 루틴 저장소 부착을 확인한 뒤 Run now" (publish.py 가 HTML 화면은 `archive/<발행일>.html`, 데이터는 루트 `day.json` 에 쓴다. 메인 `index.html` 은 v6 앱이라 건드리지 않는다. `/v5/` 는 2026-10-22 삭제)
+
+## 부록. 관리 세션 시험 — 회차는 이 절을 건너뛴다(돌리지 않는다)
+`publish.py`, `render.py`, `score.py` 를 바꿨거나 커밋되는 새 데이터 파일을 쓰는 변경은, 커밋한 뒤 PR 전에 아래를 저장소 루트에서 한 번 돌린다. mktemp 복제본에서 마지막 회차 입력과 실제 환경변수(`JJ_RELAY_URL`, `JJ_RELAY_TOKEN`)로 `publish.py --dry-run` 까지 가고, 바뀐 파일에 토큰 값이 없는지 본다. 작업 폴더는 건드리지 않는다(커밋한 상태만 복제된다).
+```bash
+( set -o pipefail; T=$(mktemp -d) && git clone -q . "$T/r" && cd "$T/r" && B=$(git log -1 --format=%h --grep='^brief:') && git show "$B~1:state.json" > state.json && for f in fill perp relay news; do cp fixtures/last-$f.json $f.json; done && python3 score.py --dry-run | tail -3 && python3 render.py | tail -3 && python3 publish.py --dry-run --allow-date | tail -15 && L=$(git status --porcelain | cut -c4-) && [ -n "$L" ] && echo "바뀐 파일: $(echo $L)" && if [ -z "$JJ_RELAY_TOKEN" ]; then echo "[확인 못 함] JJ_RELAY_TOKEN 없음"; elif grep -rlF -- "$JJ_RELAY_TOKEN" $L; then echo "[실패] 비밀값이 발행 파일에 들어감"; else echo "비밀값 검사 통과"; fi ) || echo "[실패] 시험 중단 — 위 출력의 마지막 단계를 본다"
+```
+정상: `GATE PASS`(또는 HOLD 사유), `바뀐 파일:` 줄, 마지막 줄 `비밀값 검사 통과`. 결과 줄을 위임 메시지나 PR 본문에 옮긴다. fetch_*.py 는 돌리지 않으니 fetch 스크립트가 쓰는 파일(holidays.json, market_hours.json)을 바꿨으면 그 스크립트를 따로 돌려 같은 grep 을 한다.
