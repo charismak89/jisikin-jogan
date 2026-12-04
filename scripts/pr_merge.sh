@@ -14,7 +14,7 @@
 #   그 줄이 없거나 항목을 하나도 못 읽으면 멈춘다(fail-closed).
 # .github/workflows 가 있으면 CI 가 붙을 때까지 기다리고, 끝까지 하나도 안 붙으면 멈춘다(이 저장소 check.yml 은 모든 PR 에서 돈다).
 # 테스트 명령은 PR_TEST_CMD 로 바꿀 수 있다(bash -c 로 돈다). 기본은 CI(check.yml)와 같은
-#   py_compile, regress.py, versioncheck.py 이고, 화면 파일을 바꿨으면 uicheck.py 를 더 돈다(CLAUDE.md 작업 규칙).
+#   py_compile, pathcheck.py, regress.py, versioncheck.py 이고, 화면 파일을 바꿨으면 uicheck.py 를 더 돈다(CLAUDE.md 작업 규칙).
 #   web/ 의 npm 빌드 검사는 CI(check / web)에 맡긴다.
 set -u
 set -f   # 머지 예외 항목의 * 가 파일 이름으로 펼쳐지지 않게(glob 은 [[ ]] 와 case 안에서만 쓴다)
@@ -73,7 +73,7 @@ if [ -n "$ROUTINE" ]; then
 fi
 
 # 4. 테스트
-DEFAULT_TEST='python3 -m py_compile *.py relay/*.py && python3 regress.py && python3 versioncheck.py'
+DEFAULT_TEST='python3 -m py_compile *.py relay/*.py && python3 pathcheck.py && python3 regress.py && python3 versioncheck.py'
 if echo "$CHANGED" | grep -qE '^(template-v5\.html|web/|style[^/]*\.css$)'; then
   DEFAULT_TEST="$DEFAULT_TEST && python3 uicheck.py"
 fi
