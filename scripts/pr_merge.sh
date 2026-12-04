@@ -39,7 +39,7 @@ push_retry() {
   local out w
   for w in 2 4 8 16 0; do
     out=$(git push -u origin "$1" 2>&1) && return 0
-    echo "$out" | grep -qE 'rejected|non-fast-forward|denied|403' && break   # 다시 해도 안 되는 실패는 바로 멈춘다
+    echo "$out" | grep -qE 'non-fast-forward|fetch first|denied|403' && break   # 다시 해도 안 되는 실패는 바로 멈춘다('cannot lock ref' 는 삭제 경합이라 다시 한다)
     [ "$w" = 0 ] && break
     sleep "$w"
   done
@@ -155,6 +155,7 @@ CR=$(gh api "repos/$REPO/pulls/$NUM/reviews?per_page=100" --jq '[.[] | select(.s
 gh api -X PUT "repos/$REPO/pulls/$NUM/merge" -f merge_method=merge -f sha="$SHA" --jq .message || die "머지 실패"
 git fetch -q origin "$BASE" || die "머지 뒤 fetch 실패"
 git checkout -q -B "$BRANCH" "origin/$BASE" || die "브랜치 재시작 실패"
+sleep 5   # GitHub 가 머지된 head 브랜치를 지우는 중에 push 하면 'cannot lock ref' 로 거부된다(PR #133)
 push_retry "$BRANCH" || die "재시작한 브랜치 push 실패(-f 는 쓰지 않는다)"
 # 자동 삭제가 push 뒤에 늦게 돌 수 있어 원격 브랜치가 남았는지 한 번 더 본다
 sleep 5
