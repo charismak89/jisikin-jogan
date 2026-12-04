@@ -163,13 +163,18 @@ python3 render.py     # fill.json → out/index.html · out/state.json · out/ca
 
 ## 8. 발행
 게이트 — `render.py` 마지막 줄이 `GATE PASS` 일 때만 자동 발행한다. (조건: FAIL 없음 · 금지 표현·글자 초과 경고 0 · 야간선물 확보(휴장 다음 회차는 면제, `signals.night_skipped`) · 야간선물 대조 통과(기준 시각이 직전 야간 세션 마감일, 같은 시각 추종가와 차이 1.5%p 또는 야간선물 크기의 20% 안 — 2026-11-10) · `data_note.diverged` ≤ 2). `GATE HOLD` 면 수동 경로다.
-커밋·push 는 `publish.py` 로만 한다. `git add`·`git commit`·`git push` 를 직접 치지 않는다. `publish.py` 는 회차 산출물(archive·day.json·state.json·calibration.json·datalog.json·fixtures)만 커밋하고, 그 밖에 바뀐 파일이 있으면 `[주의] 발행 대상이 아닌 변경` 줄을 낸다(2026-11-10) — 그 줄을 응답에 그대로 옮긴다.
+커밋·push 는 `publish.py` 로만 한다. `git add`·`git commit`·`git push` 를 직접 치지 않는다. `publish.py` 는 회차 산출물만 커밋하고, 그 밖에 바뀐 파일이 있으면 `[주의] 발행 대상이 아닌 변경` 줄을 낸다(2026-11-10) — 그 줄을 응답에 그대로 옮긴다.
 자격증명 — 토큰을 찾거나 넣지 않는다. 루틴에 저장소 `charismak89/jisikin-jogan` 이 붙어 있으면 git 프록시가 push 에 자격증명을 넣어 준다(클라우드 세션은 PAT 를 통과시키지 않는다).
 - 게이트 통과: `python3 publish.py --push`. `main` 에 올라가면 커밋 SHA 를 응답에 적는다. main 이 거부돼 `claude/publish-<날짜>` 브랜치로 올라갔으면 응답 첫 줄에 **"브랜치 claude/publish-<날짜> — GitHub 에서 main 으로 merge 필요"** 라고 적는다.
 - GATE HOLD: `python3 publish.py --push --branch claude/hold-<날짜>` 로 브랜치에만 올린다(사이트에는 반영되지 않는다). 응답 첫 줄에 HOLD 사유와 브랜치 이름을 적는다. 사람이 세션 diff 를 보고 merge 여부를 정한다.
 - push 가 전부 실패하면: 실패 메시지 첫 줄을 응답에 그대로 옮긴다(저장소 미부착·권한 문제를 사람이 알아볼 수 있게). SendUserFile 도구가 있으면 `out/` 의 파일(index.html·calibration.json·state.json·day.json)을 보낸다. 없으면 `out/` 이 세션 diff 에 보이도록 그대로 둔다. publish.bat 은 안내하지 않는다(2026-10-19 메인 전환 뒤 멈춤) — 사람이 루틴 저장소 부착을 고친 뒤 다시 돌린다.
 - SendUserFile 도구가 있는 환경(코워크)에서는 자동 발행에 성공해도 세 파일을 함께 보낸다(백업). 루틴 환경에는 이 도구가 없을 수 있다 — 그때는 생략한다.
 - `<routine-fire-payload>` 또는 추가 메시지에 "테스트" 가 있으면 push 하지 않고 `python3 publish.py --dry-run` 결과만 보고한다.
+- 발행 대상: `calibration.json` `state.json` `day.json` `datalog.json` `archive/index.html` `archive/<발행일>.html` `fixtures/last-fill.json` `fixtures/last-perp.json` `fixtures/last-relay.json` `fixtures/last-news.json` `market_hours.json` `holidays.json` (publish.py 의 `PUBLISH_PATHS` 와 같아야 한다. 한쪽만 고치면 `python3 pathcheck.py` 와 CI 가 실패한다)
+- 관리 세션 시험(회차는 하지 않는다): `publish.py`, `render.py`, `score.py` 를 바꿨거나 커밋되는 새 데이터 파일을 쓰는 변경은 커밋한 뒤 PR 전에 아래를 저장소 루트에서 한 번 돌린다. 작업 폴더는 건드리지 않고 mktemp 복제본에서 마지막 회차 입력과 실제 환경변수(`JJ_RELAY_URL`, `JJ_RELAY_TOKEN`)로 `publish.py --dry-run` 까지 간다. 마지막 줄이 `비밀값 검사 통과` 이고 그 위에 `GATE PASS` 가 보이면 정상이다. 결과 줄을 위임 메시지나 PR 본문에 옮긴다.
+  ```bash
+  T=$(mktemp -d) && git clone -q . "$T/r" && cd "$T/r" && B=$(git log -1 --format=%h --grep='^brief:') && git show "$B~1:state.json" > state.json && for f in fill perp relay news; do cp fixtures/last-$f.json $f.json; done && python3 score.py --dry-run | tail -3 && python3 render.py | tail -3 && python3 publish.py --dry-run --allow-date | tail -15 && L=$(git status --porcelain | cut -c4-) && echo "바뀐 파일: $L" | tr '\n' ' ' && echo && if [ -z "$JJ_RELAY_TOKEN" ]; then echo "[확인 못 함] JJ_RELAY_TOKEN 없음"; elif grep -rlF -- "$JJ_RELAY_TOKEN" $L; then echo "[실패] 비밀값이 발행 파일에 들어감"; else echo "비밀값 검사 통과"; fi; cd - >/dev/null
+  ```
 
 ## 9. 세션 응답 — 아래만. 인사말·서론·총평 금지
 - 시초가 전망 + 예상 구간 한 줄 · 야간선물 값과 시각 · EWY/ADR 시사 갭 · `score.py` 의 야간선물 마감 뒤 추종가 줄
