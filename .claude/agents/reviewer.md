@@ -21,6 +21,7 @@ model: sonnet
 5. 화면(`template-v5.html`, `web/`, `style*.css`)이 바뀌었으면 `python3 uicheck.py` 를 돌려 결과를 적는다(사진은 임시 폴더에 저장된다). playwright 가 없으면 `python3 -m pip install playwright` 가 필요하다고만 적는다
 6. `web/src/` 가 바뀌었으면 `LAB`(`web/src/labs/lab.ts`) 밖에서 메인 화면이 달라지는지 본다. 메인 전환 PR(main 버전을 labs 와 같게 올린 PR)이 아닌데 달라지면 [반드시 수정]이다(사용자 승인 전 메인 반영, 2026-11-27 결정). 버그 수정처럼 사용자가 메인에 바로 내라고 한 것은 위임 메시지에 적힌 대로 본다
 7. 회차 경로(`fetch_*.py`, `score.py`, `render.py`, `datacheck.py`, `analyze.py`, `sources.json`, `calibration.json`, `RUNBOOK.md`, `WEEKLY.md`)가 바뀌었으면 [반드시 수정]에 "routine-reviewer 검토 필요"를 적는다
+8. 셸 스크립트(`scripts/`, `*.sh`)가 바뀌었으면, 실패할 수 있는 명령(push, gh api, 네트워크)의 stderr 를 버리지 않는지 본다. 재시도나 즉시 중단 조건이 실제로 본 오류 문구에 근거하는지도 본다. 근거가 없으면 [권장]에 적는다(2026-12-04 pr_merge.sh 가 push 오류를 숨겨 같은 단계가 두 번 실패)
 
 결과는 [반드시 수정], [권장], [문제 없음]으로 나눠 보고하고, 항목마다 파일 경로와 줄 번호를 붙인다.
 맨 끝에 "사용한 diff 명령: ..."과 "테스트 결과: ..."를 한 줄씩 적는다.
