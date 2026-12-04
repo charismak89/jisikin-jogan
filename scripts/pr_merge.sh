@@ -39,7 +39,10 @@ push_retry() {
   local out w
   for w in 2 4 8 16 0; do
     out=$(git push -u origin "$1" 2>&1) && return 0
-    echo "$out" | grep -qE 'non-fast-forward|fetch first|denied|403' && break   # 다시 해도 안 되는 실패는 바로 멈춘다('cannot lock ref' 는 삭제 경합이라 다시 한다)
+    echo "push 실패: $(echo "$out" | grep -E 'error|rejected|fatal' | tail -1)" >&2
+    # 다시 해도 안 되는 실패는 바로 멈춘다. 실제로 본 문구는 'cannot lock ref'(다시 하면 됨) 하나다.
+    # 아래 중단 문구는 일반 git 오류 문구다. 403 은 SHA 안의 숫자와 섞이지 않게 HTTP 문맥으로만 본다
+    echo "$out" | grep -qE 'non-fast-forward|fetch first|Permission denied|HTTP 403|error: 403|returned error: 403' && break
     [ "$w" = 0 ] && break
     sleep "$w"
   done
