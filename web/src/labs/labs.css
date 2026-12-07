@@ -28,6 +28,8 @@
   --color-line: var(--mt-line-neutral-primary);
   --color-line-2: var(--mt-line-neutral-secondary);
   --color-focus: var(--mt-line-brand-focus);
+  /* 포커스 테두리. 몽타주 line-brand-strong(43% 파랑)은 흰 바탕 1.92:1 이라 WCAG 1.4.11(3:1)에 못 미친다. 불투명 brand 글자색을 쓴다(2026-12-07) */
+  --color-focus-ring: var(--mt-foreground-brand-primary);
 
   --color-brand: var(--mt-surface-brand-primary);
   --color-brand-strong: var(--mt-surface-brand-strong);
@@ -54,6 +56,9 @@
   --radius-lg: var(--mt-radius-16);
   --radius-xl: var(--mt-radius-20);
   --radius-2xl: var(--mt-radius-24);
+
+  /* 휴대폰 주 조작의 누르는 영역 하한(Apple 44pt). min-h-touch, min-w-touch 로 쓴다. 단추 모양이 32px 이어도 영역은 44px 로 넓힌다 */
+  --spacing-touch: 44px;
 
   --shadow-xs: var(--mt-elevation-shadow-normal-xsmall);
   --shadow-sm: var(--mt-elevation-shadow-normal-small);
@@ -121,6 +126,25 @@
   :focus-visible {
     outline: 3px solid var(--mt-line-brand-strong);
     outline-offset: 2px;
+  }
+}
+
+/* 실험실 리디자인 시범(2026-12-07, 7.9-beta.1). labs.html 의 <html data-lab> 에만 걸어 메인 화면은 그대로 둔다(메인 CSS 에도 규칙은 들어가지만 data-lab 이 없어 효과가 없다).
+   표준 A 원본 index.css 의 포커스 테두리(불투명 brand 2px)와 움직임 줄이기를 옮겼다. 메인 전환 PR 에서 위 옛 :focus-visible 을 지우고 [data-lab] 을 뗀다 */
+@layer base {
+  :root[data-lab] :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-lab] *,
+    :root[data-lab] ::before,
+    :root[data-lab] ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

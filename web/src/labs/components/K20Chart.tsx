@@ -5,6 +5,7 @@ import { Card, CardHeader, Cap } from './ui/card'
 import { tone } from '../lib/tone'
 import { ChartSheet } from './ChartSheet'
 import { ZoomButton } from './ui/zoom-button'
+import { LAB } from '../lab'
 
 /** 코스피 일봉(중계기 /v1/kospi-daily, 2026-11-27, 같은 날 메인 전환). 오늘 봉이 장중에 바뀌니 화면이 보일 때 1분마다 다시 받는다 */
 function useKospiDaily(relay: string | null) {
@@ -89,7 +90,28 @@ export function K20Chart({ data }: { data: DayData }) {
           </div>
         )}
       </div>
-      <Cap>{useC ? '봉 일봉' : '선 종가'} · 막대 아침 전망(노랑 오늘) · 점 시초가(속 찬 점 적중) · {data.k20.cap}</Cap>
+      {LAB ? <Legend candle={useC} cap={data.k20.cap} /> : <Cap>{useC ? '봉 일봉' : '선 종가'} · 막대 아침 전망(노랑 오늘) · 점 시초가(속 찬 점 적중) · {data.k20.cap}</Cap>}
     </Card>
   )
 }
+
+/** 실험실 시범(2026-12-07): 한 줄 설명(봉 일봉 · 막대 … · 점 …)을 차트와 같은 모양의 견본으로 바꿨다. 적중 집계는 따로 앞에 둔다 */
+function Legend({ candle, cap }: { candle: boolean; cap: string }) {
+  const item = (sw: React.ReactNode, t: string) => <li className="inline-flex items-center gap-1.5"><svg aria-hidden width="14" height="14" viewBox="0 0 14 14">{sw}</svg>{t}</li>
+  return (
+    <div className="mt-3">
+      {cap && <p className="text-label2 font-semibold text-fg">{hitText(cap)}</p>}
+      <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-caption1 text-fg-2" aria-label="범례">
+        {candle ? item(<><line x1="7" x2="7" y1="1" y2="13" stroke="var(--mt-fin-up)" /><rect x="4.5" y="4" width="5" height="6" fill="var(--mt-fin-up)" /></>, '일봉')
+          : item(<line x1="1" x2="13" y1="7" y2="7" stroke="var(--mt-foreground-neutral-primary)" strokeWidth="1.8" />, '종가')}
+        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-line" />, '아침 전망 구간')}
+        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-band stroke-band-line" />, '오늘 전망')}
+        {item(<circle cx="7" cy="7" r="4" fill="var(--mt-foreground-positive-primary)" />, '시초가 구간 안')}
+        {item(<circle cx="7" cy="7" r="4" fill="var(--mt-surface-elevated-primary)" stroke="var(--mt-foreground-neutral-secondary)" strokeWidth="1.8" />, '구간 밖')}
+      </ul>
+    </div>
+  )
+}
+
+// render.py 의 '최근 10회 구간 안 9' 를 '최근 10회 중 9회 시초가가 전망 구간 안' 으로 읽기 쉽게. 모양이 다르면 그대로 둔다
+const hitText = (cap: string) => { const m = /^최근 (\d+)회 구간 안 (\d+)$/.exec(cap.trim()); return m ? `최근 ${m[1]}회 중 ${m[2]}회 시초가가 전망 구간 안` : cap }

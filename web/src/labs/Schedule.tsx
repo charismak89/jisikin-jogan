@@ -3,6 +3,7 @@
 //  - 시장 일정: 휴장(holidays.json), 장 시간 변경(market_hours.json), 코스피200 만기(둘째 목요일, 휴장이면 앞 영업일). 회차가 이미 쓰는 파일이다.
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
 //  - 경제지표 발표 일정은 아직 없다(무료 소스 미정, 2단계).
+import { LAB } from './lab'
 import { useEffect, useMemo, useState } from 'react'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
@@ -182,7 +183,7 @@ export function Schedule({ data }: { data: DayData }) {
             <h3 className="mb-2 flex items-center gap-2 text-label1 font-bold text-fg-2">
               {+d.slice(5, 7)}/{+d.slice(8)} {DOW[dow(d)]}{d === today && <span className="rounded bg-fill px-1.5 py-px text-caption1 font-semibold">오늘</span>}
             </h3>
-            {!evs.length ? <p className="text-body2 text-fg-2">일정이 없어요</p> : (
+            {!evs.length ? <p className="text-body2 text-fg-2">{LAB ? '일정이 없습니다' : '일정이 없어요'}</p> : (
               <ul className="space-y-2.5">
                 {evs.map((e, i) => (
                   <li key={i} className="flex gap-2.5">
@@ -197,9 +198,11 @@ export function Schedule({ data }: { data: DayData }) {
             )}
           </section>
         ))}
-        {!isMonth && !shown.length && !byDay.some((x) => x.d === today) && <p className="border-t border-line py-4 text-body2 text-fg-2">이번 주 일정이 없어요</p>}
+        {!isMonth && !shown.length && !byDay.some((x) => x.d === today) && <p className="border-t border-line py-4 text-body2 text-fg-2">{LAB ? '이번 주 일정이 없습니다' : '이번 주 일정이 없어요'}</p>}
         {dart == null && <p className="py-2 text-caption1 text-fg-2">종목 일정 받는 중…</p>}
-        {dartErr && <p className="py-2 text-caption1 text-negative">{dartErr}</p>}
+        {/* 실험실 시범: 12px 빨강 글자는 AA 미달(3.44:1)이라 글자는 text-fg, 빨강은 점으로만 */}
+        {dartErr && (LAB ? <p className="flex items-center gap-1.5 py-2 text-caption1 text-fg"><span aria-hidden className="size-1.5 shrink-0 rounded-full bg-negative" />{dartErr}</p>
+          : <p className="py-2 text-caption1 text-negative">{dartErr}</p>)}
         <Cap>종목 일정 날짜는 DART 공시에서 자동으로 읽어 원문 확인이 필요합니다</Cap>
       </div>
     </Card>
