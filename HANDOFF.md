@@ -6,6 +6,7 @@
 
 ## 0-35. 2026-12-07 메인 전환 7.11(사용자 "메인 반영해줘", 0-34 를 메인에)
 - 0-34 의 `LAB` 조건을 지웠다. versions.json main = labs = 7.11.
+- 확인: 메인 390px 일정탭에 '경제' 칩과 12/10 FOMC 04:00, CPI 22:30 표시(uishots), uicheck PASS. 종목 일정(DART)은 로컬에서 중계기를 못 불러 '받지 못했습니다'가 나오는 것이 정상이다.
 
 ## 0-34. 2026-12-07 일정탭 경제 일정(실험실 7.11-beta.1, 사용자 결정 "CPI, 고용지표까지 한 번에")
 - `macro_events.json`: FOMC 금리 결정, 금통위 기준금리 결정, 미국 CPI, 고용지표 44건(2026-12 ~ 2028-01 FOMC). 미국 일정은 공식 동부시간(et)을 적고 `macrocheck.py --write` 가 한국시간(kst)을 채운다(서머타임은 zoneinfo). CI check / render 가 `macrocheck.py --test`, `macrocheck.py` 를 돌린다.
