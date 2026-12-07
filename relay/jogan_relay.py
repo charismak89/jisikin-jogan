@@ -208,19 +208,41 @@ def candles_1m(path, params, start_ms, end_ms):
         before = res['nextBefore']
     return [out[k] for k in sorted(out)]
 
+# 오늘 장중 1분봉은 받은 것을 기억하고 새 봉만 읽는다(2026-12-07). 전에는 1분마다 08시부터 종목당 약 4쪽, 세 종목을 차례로 읽었다.
+# 끝 봉은 아직 만들어지는 중일 수 있어 마지막 INTRA_REREAD 분은 다시 읽어 덮어쓴다. 날짜가 바뀌면 지난 날 기억은 버린다.
+_intra, _ilk = {}, threading.Lock()
+INTRA_REREAD = 3
+
+def bars_today(key, path, params, start_ms, end_ms, d):
+    if d != datetime.now(KST).date(): return candles_1m(path, params, start_ms, end_ms)
+    with _ilk:
+        for k in [k for k in _intra if k[-1] != d]: _intra.pop(k, None)
+        have = dict(_intra.get(key + (d,), {}))
+    s = max(start_ms, max(have) - INTRA_REREAD * 60000) if have else start_ms
+    new = candles_1m(path, params, s, end_ms)
+    m = {t: b for t, b in have.items() if t <= s}
+    m.update((b[0], b) for b in new)
+    with _ilk: _intra[key + (d,)] = m
+    return [m[t] for t in sorted(m) if start_ms < t <= end_ms + 60000]
+
 def intraday(d):
+    t0 = time.time()
     end = ms(d, 20, 0)
     if d == datetime.now(KST).date(): end = min(end, int(time.time() * 1000))
     before = (datetime(d.year, d.month, d.day, 20, 0, tzinfo=KST)).isoformat()
     hrs = kr_hours(d)
     t_open, t_close = hm_ms(d, hrs['open']), hm_ms(d, hrs['close'])
-    items = {}
-    for s in STOCKS:
-        bars = candles_1m('/api/v1/candles', {'symbol': s, 'before': before}, ms(d, 8, 0), end)
-        items[s] = {'bars': [[b[0], b[2]] for b in bars], 'ohlc': [[b[0], b[1], b[3], b[4], b[2]] for b in bars],
-                    'open': next((b[1] for b in bars if b[0] > t_open), None)}
-    bars = candles_1m('/api/v1/market-indicators/%s/candles' % INDEX, {'before': before}, t_open - 60000, min(end, t_close + 60000))   # 개장 1분 전부터 — 명세대로 개장 시각 봉이 와도 첫 봉을 잃지 않게
-    items[INDEX] = {'bars': [[b[0], b[2]] for b in bars], 'ohlc': [[b[0], b[1], b[3], b[4], b[2]] for b in bars], 'open': bars[0][1] if bars else None}
+    def stock(s):
+        bars = bars_today(('s', s), '/api/v1/candles', {'symbol': s, 'before': before}, ms(d, 8, 0), end, d)
+        return s, {'bars': [[b[0], b[2]] for b in bars], 'ohlc': [[b[0], b[1], b[3], b[4], b[2]] for b in bars],
+                   'open': next((b[1] for b in bars if b[0] > t_open), None)}
+    def index(_):
+        bars = bars_today(('i', INDEX), '/api/v1/market-indicators/%s/candles' % INDEX, {'before': before}, t_open - 60000, min(end, t_close + 60000), d)   # 개장 1분 전부터 — 명세대로 개장 시각 봉이 와도 첫 봉을 잃지 않게
+        return INDEX, {'bars': [[b[0], b[2]] for b in bars], 'ohlc': [[b[0], b[1], b[3], b[4], b[2]] for b in bars], 'open': bars[0][1] if bars else None}
+    with ThreadPoolExecutor(max_workers=len(STOCKS) + 1) as ex:   # 세 종목을 동시에(2026-12-07)
+        futs = [ex.submit(stock, s) for s in STOCKS] + [ex.submit(index, None)]
+        items = dict(f.result() for f in futs)
+    log.info('intraday 계산 %s %.2fs', d.isoformat(), time.time() - t0)
     return {'date': d.isoformat(), 'asof': datetime.now(KST).isoformat(timespec='seconds'), 'hours': hrs, 'items': items}
 
 def day_candle(path, params, d):
