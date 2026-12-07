@@ -89,7 +89,7 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
       </ol>
       <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-3 text-caption1 text-fg-2">
         {/* 7.9-beta.2: 표준 A ValueChip(라벨과 값 한 쌍) */}
-        {LAB ? <div className="flex w-full flex-wrap gap-1.5">{chips.map(([l, v]) => <ValueChip key={l} label={l} value={v == null ? '미확보' : sg(v)} valueClassName={tone(v)} />)}</div>
+        {LAB ? <div className="flex w-full flex-wrap gap-1.5">{chips.map(([l, v]) => <ValueChip key={l} label={l} value={v == null ? '미확보' : sg(v)} />)}</div>
           : chips.map(([l, v]) => <span key={l}>{l} <b className={`num ${tone(v)}`}>{v == null ? '미확보' : sg(v)}</b></span>)}
         <span>시사 = 미국에 상장된 한국 상품 등락을 코스피로 옮긴 값</span>
       </div>

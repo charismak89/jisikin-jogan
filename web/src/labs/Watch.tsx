@@ -277,7 +277,7 @@ export function Watch({ data }: { data: DayData }) {
         </div>
       </Card>
 
-      {adding && <AddBox onClose={closeAdd}>
+      {(LAB || adding) && <AddBox open={adding} onClose={closeAdd}>
         <label className="sr-only" htmlFor="watch-q">종목 이름이나 코드</label>
         <AddInput id="watch-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" inputMode="search"
           placeholder={stocksErr ? '종목 목록을 받지 못했습니다' : stocks ? '종목 이름, 6자리 코드, 미국 티커' : '종목 목록 받는 중…'} disabled={!stocks}
@@ -307,9 +307,10 @@ export function Watch({ data }: { data: DayData }) {
 }
 
 // 실험실 7.9-beta.2: 시트와 입력칸을 표준 A Sheet, Input 으로(Radix Dialog, 등장 240ms, 퇴장 150ms). 메인 전환 PR 에서 옛 AddSheet 를 지운다
-function AddSheetLab({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+// open 을 넘겨 닫을 때도 150ms 퇴장 움직임이 나오게 한다(실험실에서는 늘 그려 두고 Radix 가 열고 닫는다)
+function AddSheetLab({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
   return (
-    <Sheet open onOpenChange={(o) => { if (!o) onClose() }}>
+    <Sheet open={open} onOpenChange={(o) => { if (!o) onClose() }}>
       <SheetContent title="관심종목 추가">{children}</SheetContent>
     </Sheet>
   )
@@ -318,7 +319,7 @@ const AddBox = LAB ? AddSheetLab : AddSheet
 const AddInput = LAB ? Input : 'input'
 
 /** 종목 추가 창: 모바일은 아래에서 올라오는 시트, 넓은 화면은 가운데 창. Esc, 바깥 누르기, 닫기 단추로 닫는다 */
-function AddSheet({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+function AddSheet({ onClose, children }: { open?: boolean; onClose: () => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null

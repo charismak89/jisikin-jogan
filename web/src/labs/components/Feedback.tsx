@@ -33,7 +33,8 @@ export function Feedback({ live, tab }: { live: Live; tab: string }) {
       if (r.ok) {
         setText('')
         // 7.9-beta.2: 보내면 창을 바로 닫고 결과는 토스트로(1.6초 기다리지 않는다). 실패는 지금처럼 창 안 글로 남긴다
-        if (LAB) { setOpen(false); toast('받았습니다. 토요일 점검 때 읽겠습니다.'); return }
+        // 토스트는 창이 닫힌 뒤(퇴장 150ms) 띄운다. 창이 열려 있는 동안은 화면 읽기가 창 밖 토스트를 읽지 않는다
+        if (LAB) { setOpen(false); setTimeout(() => toast('받았습니다. 토요일 점검 때 읽겠습니다.'), 200); return }
         setMsg('받았습니다. 토요일 점검 때 읽겠습니다.'); setTimeout(() => setOpen(false), 1600); return
       }
       setMsg(r.status === 429 ? '지금은 더 보낼 수 없어요. 잠시 뒤나 내일 다시 보내 주세요.' : `보내지 못했어요 (오류 ${r.status}). 잠시 뒤 다시 시도해 주세요.`)
