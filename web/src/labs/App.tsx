@@ -3,7 +3,6 @@
 //  - 첫 카드(NowCard)는 시간대마다 바뀐다. 기존 전망 카드는 '오늘 브리핑 요약'으로 줄여 아래에 둔다.
 //  - '예측 → 실시간' 카드(LiveChart)는 뺐다. 종목 선택과 종목별 전망 구간, 시가 채점은 첫 카드로 옮겼다(2026-11-26)
 import { useEffect, useMemo, useState } from 'react'
-import { tone } from './lib/tone'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs'
 import { Button } from './components/ui/button'
 import type { DayData } from '../types'
@@ -16,7 +15,6 @@ import { Card } from './components/ui/card'
 import { site, versions, vlabel } from '../lib/site'
 import { Watch } from './Watch'
 import { Schedule } from './Schedule'
-import { LAB } from './lab'
 import { IconButton } from './components/ui/icon-button'
 import { Loading } from './components/ui/skeleton'
 import { Disclosure } from './components/ui/disclosure'
@@ -46,14 +44,10 @@ function ThemeButton() {
   const [m, setM] = useState<Mode>(readMode)
   const next = () => { const v = MODES[(MODES.indexOf(m) + 1) % 3]; setM(v); try { localStorage.setItem('jj-theme', v) } catch { /* 저장 불가 */ } applyTheme(v) }
   // 실험실 시범(2026-12-07): '테마 시스템' 글자 단추는 상태 이름이 행동처럼 읽혀 아이콘 단추로 줄였다. 누르는 영역 44px
-  // 7.9-beta.2: 표준 A IconButton(누름 반응 94%)
-  if (LAB) return (
+  return (
     <IconButton onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`} title={`테마 ${MODE_L[m]}`}>
       <ThemeIcon m={m} />
     </IconButton>
-  )
-  return (
-    <Button variant="assistive" size="small" onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`}>테마 {MODE_L[m]}</Button>
   )
 }
 
@@ -89,13 +83,11 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
       </ol>
       <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-3 text-caption1 text-fg-2">
         {/* 7.9-beta.2: 표준 A ValueChip(라벨과 값 한 쌍) */}
-        {LAB ? <div className="flex w-full flex-wrap gap-1.5">{chips.map(([l, v]) => <ValueChip key={l} label={l} value={v == null ? '미확보' : sg(v)} />)}</div>
-          : chips.map(([l, v]) => <span key={l}>{l} <b className={`num ${tone(v)}`}>{v == null ? '미확보' : sg(v)}</b></span>)}
+        <div className="flex w-full flex-wrap gap-1.5">{chips.map(([l, v]) => <ValueChip key={l} label={l} value={v == null ? '미확보' : sg(v)} />)}</div>
         <span>시사 = 미국에 상장된 한국 상품 등락을 코스피로 옮긴 값</span>
       </div>
       {/* 실험실 시범: 첫 카드의 '브리핑 보기'와 겹쳐 브리핑으로 가는 길을 여기 하나로 모았다. 글자 링크(13px)를 44px 단추로 */}
-      {LAB ? <Button variant="secondary" onClick={onBrief} className="mt-4 min-h-touch w-full">근거와 시나리오 보기 ›</Button>
-        : <button type="button" onClick={onBrief} className="mt-3 text-label2 font-bold text-brand-fg">근거와 시나리오는 브리핑에서 →</button>}
+      <Button variant="secondary" onClick={onBrief} className="mt-4 min-h-touch w-full">근거와 시나리오 보기 ›</Button>
     </Card>
   )
 }
@@ -132,7 +124,7 @@ export default function App() {
       {IS_LABS && <div role="note" className="bg-inverse px-4 py-1 text-center text-caption1 font-semibold text-fg-inverse">
         실험실 {vlabel(versions.labs)} · {versions.labs === versions.main ? '메인과 같은 화면입니다' : `메인(${vlabel(versions.main)})과 다른 개발 중 화면`}
         {/* 실험실 시범: '메인으로'를 탭 줄에서 이 띠로 옮겨 탭 줄에는 탭만 둔다 */}
-        {LAB && <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>}
+        <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>
       </div>}
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-3 sm:px-6">
         <header className="mb-3 flex items-center justify-between gap-2">
@@ -147,33 +139,29 @@ export default function App() {
         </header>
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
-          LAB && !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
+          !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
           : <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
         ) : (
           <Tabs value={tab} onValueChange={go}>
             {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px) */}
-            <div className={LAB ? 'sticky top-0 z-20 -mx-4 mb-3 bg-bg-2/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6' : 'mb-3 flex items-center gap-2'}>
-              <TabsList aria-label="보기 전환" className={LAB ? 'grid w-full grid-cols-4' : undefined}>
+            <div className="sticky top-0 z-20 -mx-4 mb-3 bg-bg-2/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+              <TabsList aria-label="보기 전환" className="grid w-full grid-cols-4">
                 {/* 탭이 넷이라 360px 에 맞게 '브리핑 전문'을 '브리핑'으로 줄였다(2026-11-27) */}
                 {[['dash', '대시보드'], ['watch', '관심'], ['schedule', '일정'], ['brief', '브리핑']].map(([v, l]) => (
-                  <TabsTrigger key={v} value={v} className={LAB ? 'h-touch' : undefined}>{l}</TabsTrigger>
+                  <TabsTrigger key={v} value={v} className="h-touch">{l}</TabsTrigger>
                 ))}
               </TabsList>
-              {LAB ? null : IS_LABS
-                ? <Button asChild variant="assistive" size="small" className="ml-auto shrink-0"><a href={site('')}>메인으로</a></Button>
-                : <Button asChild variant="assistive" size="small" className="ml-auto shrink-0"><a href={site('labs/')}>실험실<span className="ml-1 hidden rounded bg-inverse px-1 py-px text-caption1 font-bold leading-none text-fg-inverse sm:inline">BETA</span></a></Button>}
             </div>
             <TabsContent value="dash">
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
-                  {live && <NowCard data={data} live={live} feed={feed} onBrief={() => go('brief')} />}
+                  {live && <NowCard data={data} live={live} feed={feed} />}
                   <Summary data={data} onBrief={() => go('brief')} />
                 </div>
                 <div className="space-y-4">
                   <K20Chart data={data} />
                   <Market data={data} />
-                  {data.stock_note && (LAB ? <Disclosure summary="종목 전망 구간 기준" className="px-2">{data.stock_note}</Disclosure>
-                    : <details className="px-2 text-caption1 leading-relaxed text-fg-2"><summary className="cursor-pointer font-semibold">종목 전망 구간 기준</summary><p className="mt-1">{data.stock_note}</p></details>)}
+                  {data.stock_note && <Disclosure summary="종목 전망 구간 기준" className="px-2">{data.stock_note}</Disclosure>}
                 </div>
               </div>
             </TabsContent>
@@ -181,12 +169,12 @@ export default function App() {
             <TabsContent value="schedule"><Schedule data={data} /></TabsContent>
             <TabsContent value="brief"><BriefTab data={data} /></TabsContent>
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
-            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}</p>
+            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>
           </Tabs>
         )}
       </div>
     </>
   )
   // 7.9-beta.2: 토스트(의견 보내기 결과 등)는 화면에 하나만 뜬다
-  return LAB ? <ToastProvider>{page}</ToastProvider> : page
+  return <ToastProvider>{page}</ToastProvider>
 }

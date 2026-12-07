@@ -8,7 +8,6 @@ import { arrow, hm, kstDay, md, nf, sg, tk } from '../lib/fmt'
 import { dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
-import { LAB } from './lab'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
@@ -158,7 +157,7 @@ function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed:
   }
 }
 
-export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Live; feed: NightFeed | null; onBrief: () => void }) {
+export function NowCard({ data, live, feed }: { data: DayData; live: Live; feed: NightFeed | null }) {
   const now = useNow(15e3)
   useVer(live); useVer(feed)
   const F = frame(data.day, now), ph = F.phase
@@ -197,7 +196,7 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
         <span className={`num text-title1 font-bold leading-tight tracking-tight ${M.bigDir == null ? 'text-fg' : tone(M.bigDir)}`}>
           {M.bigDir != null && view !== 'overnight' && <span className="text-headline1">{arrow(M.bigDir)}</span>}
           {/* 7.9-beta.2: 값이 바뀐 순간 옅은 등락색으로 400ms 깜빡인다(표준 A Tick). 보기나 지표가 바뀌면 key 로 새로 시작해 칠하지 않는다 */}
-          {LAB ? <Tick key={view + M.label} value={typeof M.bigDir === 'number' ? M.bigDir : null}>{M.big}</Tick> : M.big}
+          <Tick key={view + M.label} value={typeof M.bigDir === 'number' ? M.bigDir : null}>{M.big}</Tick>
         </span>
         {M.level && <span className="num text-body2 font-bold text-fg-2">{M.level}</span>}
         {M.badge && <span className="rounded-full border border-line px-2 py-0.5 text-caption1 font-bold text-fg-2">{M.badge}</span>}
@@ -212,7 +211,7 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
       <div role="group" aria-label="차트 종목 고르기" className="mt-3 grid grid-cols-3 gap-1.5">
         {M.tiles.map((t) => (
           <button key={t.key} type="button" aria-pressed={t.key === E.key} onClick={() => setSel(t.key)}
-            className={`min-w-0 rounded-md bg-card px-2.5 py-2 text-left ${t.key === E.key ? (LAB ? 'ring-2 ring-brand' : 'ring-2 ring-fg') : 'ring-1 ring-line-2'}`}>
+            className={`min-w-0 rounded-md bg-card px-2.5 py-2 text-left ${t.key === E.key ? 'ring-2 ring-brand' : 'ring-1 ring-line-2'}`}>
             <div className="flex items-center justify-between gap-1 text-caption1"><span className="truncate font-semibold text-fg-2">{t.name}</span>{t.tag && <span className="shrink-0 text-caption1 text-fg-2">{t.tag}</span>}</div>
             <b className={`num block text-body1 ${tone(t.p)}`}>{t.p == null ? '—' : sg(t.p)}</b>
           </button>
@@ -222,12 +221,7 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
       <FlowRow relay={data.day.relay} issue={data.issue} live={ph === 'live'} show={now >= data.day.t_open} />
       {M.foot && <p className="mt-2 text-caption1 leading-snug text-fg-2">{M.foot}</p>}
       {/* 실험실 시범: '브리핑 보기'는 바로 아래 요약 카드의 단추와 겹쳐 뺐다. 갱신 시각만 남긴다 */}
-      {LAB ? (M.fresh && <p className="mt-3 text-caption1 text-fg-2">{M.fresh}</p>) : (
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="text-caption1 text-fg-2">{M.fresh ?? ''}</span>
-          <Button variant="assistive" size="small" onClick={onBrief}>브리핑 보기 ›</Button>
-        </div>
-      )}
+      {M.fresh && <p className="mt-3 text-caption1 text-fg-2">{M.fresh}</p>}
     </section>
   )
 }
@@ -263,7 +257,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
   const lbl = (v: number) => sg(v)
   // 실험실 시범: '기준 0%' 글자가 최고, 최저 글자와 오른쪽 끝에서 겹치면(2026-12-07 사진) 왼쪽으로 옮긴다
   const hit = (q: [number, number] | null, dy: number) => !!q && Math.abs(Y(q[1]) + dy - (Y(0) - 4)) < 14 && X(q[0]) > W - 140
-  const zeroLeft = LAB && !!M.band?.to && !!mx && !!mn && mx !== mn && (hit(mx, -5) || hit(mn, 13))
+  const zeroLeft = !!M.band?.to && !!mx && !!mn && mx !== mn && (hit(mx, -5) || hit(mn, 13))
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>
