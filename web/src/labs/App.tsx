@@ -20,6 +20,7 @@ import { Loading } from './components/ui/skeleton'
 import { Disclosure } from './components/ui/disclosure'
 import { ValueChip } from './components/ui/chip'
 import { ToastProvider } from './components/ui/toast'
+import { LAB } from './lab'
 
 // 2026-11-27 메인 전환 뒤 메인(vite 기본 모드)과 실험실(--mode labs)이 이 앱을 같이 쓴다. 실험실에서만 띠와 '메인으로'를 보인다
 const IS_LABS = import.meta.env.MODE === 'labs'
@@ -27,6 +28,14 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
+
+// 탭 이름과 아래 탭바 아이콘(7.10-beta.1, LAB). 아이콘은 1024px 미만에서만 보인다
+const NAV: [string, string, React.ReactNode][] = [
+  ['dash', '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
+  ['watch', '관심', <path d="m10 2.8 2.2 4.5 4.9.7-3.6 3.5.9 4.9L10 14.1l-4.4 2.3.9-4.9L2.9 8l4.9-.7z" />],
+  ['schedule', '일정', <><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></>],
+  ['brief', '브리핑', <><path d="M5 2.5h7l3 3v12H5z" /><path d="M8 9h5M8 12h5M8 15h3" /></>],
+]
 
 type Mode = 'system' | 'light' | 'dark'
 const MODES: Mode[] = ['system', 'light', 'dark']
@@ -126,7 +135,7 @@ export default function App() {
         {/* 실험실 시범: '메인으로'를 탭 줄에서 이 띠로 옮겨 탭 줄에는 탭만 둔다 */}
         <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>
       </div>}
-      <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-3 sm:px-6">
+      <div className={'mx-auto w-full max-w-[1120px] px-4 pt-3 sm:px-6 ' + (LAB ? 'pb-28 lg:pb-16' : 'pb-16')}>
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">지식인 조간</div>
@@ -143,12 +152,19 @@ export default function App() {
           : <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
         ) : (
           <Tabs value={tab} onValueChange={go}>
-            {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px) */}
-            <div className="sticky top-0 z-20 -mx-4 mb-3 bg-bg-2/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
-              <TabsList aria-label="보기 전환" className="grid w-full grid-cols-4">
+            {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px)
+                7.10-beta.1(LAB, 2026-12-07 사용자 결정 "아래 탭바로 옮기기 진행"): 1024px 미만은 화면 아래에 붙이고 아이콘을 단다.
+                1024px 부터는 지금처럼 위에 붙는다. 포커스가 탭줄에 가리지 않게 labs.css 의 [data-nav] 가 scroll-padding 을 준다(WCAG 2.4.11) */}
+            <div className={LAB
+              ? 'fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-2/95 px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:sticky lg:top-0 lg:bottom-auto lg:-mx-6 lg:mb-3 lg:border-0 lg:bg-bg-2/90 lg:px-6 lg:py-2'
+              : 'sticky top-0 z-20 -mx-4 mb-3 bg-bg-2/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6'}>
+              <TabsList aria-label="보기 전환" className={LAB ? 'mx-auto grid w-full max-w-[560px] grid-cols-4 lg:max-w-none' : 'grid w-full grid-cols-4'}>
                 {/* 탭이 넷이라 360px 에 맞게 '브리핑 전문'을 '브리핑'으로 줄였다(2026-11-27) */}
-                {[['dash', '대시보드'], ['watch', '관심'], ['schedule', '일정'], ['brief', '브리핑']].map(([v, l]) => (
-                  <TabsTrigger key={v} value={v} className="h-touch">{l}</TabsTrigger>
+                {NAV.map(([v, l, icon]) => (
+                  <TabsTrigger key={v} value={v} className={LAB ? 'flex h-13 flex-col items-center justify-center gap-0.5 px-1 text-label2 lg:h-touch lg:flex-row lg:text-label1' : 'h-touch'}>
+                    {LAB && <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="lg:hidden">{icon}</svg>}
+                    {l}
+                  </TabsTrigger>
                 ))}
               </TabsList>
             </div>
@@ -169,7 +185,9 @@ export default function App() {
             <TabsContent value="schedule"><Schedule data={data} /></TabsContent>
             <TabsContent value="brief"><BriefTab data={data} /></TabsContent>
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
-            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>
+            {/* R2(7.10-beta.1, LAB): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
+            {LAB && <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">전망과 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>}
+            <p className={(LAB ? 'mt-1' : 'mt-6') + ' px-2 text-center text-caption1 leading-relaxed text-fg-2'}>개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>
           </Tabs>
         )}
       </div>
