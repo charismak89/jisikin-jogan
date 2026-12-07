@@ -212,17 +212,21 @@ def candles_1m(path, params, start_ms, end_ms):
 # 끝 봉은 아직 만들어지는 중일 수 있어 마지막 INTRA_REREAD 분은 다시 읽어 덮어쓴다. 날짜가 바뀌면 지난 날 기억은 버린다.
 _intra, _ilk = {}, threading.Lock()
 INTRA_REREAD = 3
+INTRA_FULL = 600   # 10분마다 한 번은 처음부터 다시 읽는다 — 토스가 지난 봉을 늦게 고친 것도 반영되게(검수)
 
 def bars_today(key, path, params, start_ms, end_ms, d):
     if d != datetime.now(KST).date(): return candles_1m(path, params, start_ms, end_ms)
     with _ilk:
         for k in [k for k in _intra if k[-1] != d]: _intra.pop(k, None)
-        have = dict(_intra.get(key + (d,), {}))
-    s = max(start_ms, max(have) - INTRA_REREAD * 60000) if have else start_ms
+        st0, full_at, have = _intra.get(key + (d,), (None, 0, {}))
+    if not have or st0 is None or start_ms < st0 or time.time() - full_at > INTRA_FULL:   # 장 시간이 바뀌어 시작이 당겨졌거나 오래되면 처음부터
+        have, s, full_at = {}, start_ms, time.time()
+    else:
+        s = max(start_ms, max(have) - INTRA_REREAD * 60000)
     new = candles_1m(path, params, s, end_ms)
     m = {t: b for t, b in have.items() if t <= s}
     m.update((b[0], b) for b in new)
-    with _ilk: _intra[key + (d,)] = m
+    with _ilk: _intra[key + (d,)] = (start_ms if s == start_ms else st0, full_at, m)
     return [m[t] for t in sorted(m) if start_ms < t <= end_ms + 60000]
 
 def intraday(d):
