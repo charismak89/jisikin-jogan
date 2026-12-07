@@ -112,6 +112,7 @@ export class Live {
           const k = this.S[e.key].krx || (this.S[e.key].krx = { pts: [], open: null })
           k.last = (it.last / e.prev - 1) * 100
         })
+        this.emit()   // 현재가는 장중 그래프(/v1/intraday)를 기다리지 않고 먼저 그린다(2026-12-07 성능)
       }))
     }
     return Promise.all(jobs).then(() => { this.krxOK = true }, () => { this.krxOK = false })
