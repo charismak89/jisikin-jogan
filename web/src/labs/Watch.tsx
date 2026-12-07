@@ -4,6 +4,7 @@
 //  - 시세는 중계기 /v1/quotes 를 10초마다(이 탭을 보고 있고 창이 보일 때만). 최대 20종목.
 //  - 목록은 로그인 없이 이 브라우저에 저장한다(localStorage jj-watch2, 그룹 여러 개). 다른 브라우저로는 '링크 복사'(#w=코드,코드)로 지금 그룹을 옮긴다.
 //  - 2026-11-27 사용자 요청: 그룹 여러 개(최대 10), 미국 종목(NYSE, NASDAQ, AMEX — 검색 창을 열 때 목록을 받는다).
+import { LAB } from './lab'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -188,7 +189,7 @@ export function Watch({ data }: { data: DayData }) {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
           <h2 className="text-headline1 font-bold text-fg">관심종목</h2>
           <span className="flex shrink-0 gap-1.5">
-            <Button variant="assistive" size="small" onClick={() => { setAdding(true); setEdit(false); setMsg('') }}>+ 추가</Button>
+            <Button variant={LAB ? 'primary' : 'assistive'} size="small" onClick={() => { setAdding(true); setEdit(false); setMsg('') }}>+ 추가</Button>
             <Button variant="assistive" size="small" onClick={() => setEdit((e) => !e)} aria-pressed={edit}>{edit ? '완료' : '편집'}</Button>
             {items.length > 0 && <Button variant="assistive" size="small" onClick={copy}>링크 복사</Button>}
           </span>
@@ -197,7 +198,9 @@ export function Watch({ data }: { data: DayData }) {
           {store.g.map((g, i) => (
             <button key={i} type="button" aria-pressed={i === store.cur} onClick={() => pick(i)}
               className={cn('min-h-9 shrink-0 rounded-full px-3 text-label2 font-semibold', i === store.cur ? 'bg-inverse text-fg-inverse' : 'bg-fill text-fg-2')}>
-              {g.n} <span className="num">{g.items.length}</span>
+              {/* 실험실 시범: '관심 1 9' 처럼 이름 끝 숫자와 종목 수가 붙어 읽혀 종목 수를 작은 알약으로 뗐다 */}
+              {LAB ? <>{g.n}<span className={cn('num ml-1.5 rounded-full px-1.5 text-caption1', i === store.cur ? 'bg-fg-inverse/20' : 'bg-fill-strong')}>{g.items.length}</span></>
+                : <>{g.n} <span className="num">{g.items.length}</span></>}
             </button>
           ))}
           {store.g.length < GROUP_MAX && <button type="button" onClick={addGroup} className="min-h-9 shrink-0 rounded-full bg-fill px-3 text-label2 font-semibold text-fg-2" aria-label="그룹 추가">+ 그룹</button>}
@@ -238,7 +241,7 @@ export function Watch({ data }: { data: DayData }) {
                         <span className="inline-flex gap-1.5">
                           <button type="button" aria-label={`${n} 위로`} disabled={i === 0} onClick={() => move(i, -1)} className="size-9 rounded-sm bg-fill text-fg disabled:opacity-40">↑</button>
                           <button type="button" aria-label={`${n} 아래로`} disabled={i === items.length - 1} onClick={() => move(i, 1)} className="size-9 rounded-sm bg-fill text-fg disabled:opacity-40">↓</button>
-                          <button type="button" aria-label={`${n} 삭제`} onClick={() => del(c)} className="size-9 rounded-sm bg-fill font-bold text-negative">×</button>
+                          <button type="button" aria-label={`${n} 삭제`} onClick={() => del(c)} className={cn('size-9 rounded-sm bg-fill font-bold', LAB ? 'text-fg' : 'text-negative')}>×</button>
                         </span>
                       ) : (() => { const a = amtOf(k); return a ? money(a.v, kr) : '—' })()}
                     </td>
@@ -253,7 +256,10 @@ export function Watch({ data }: { data: DayData }) {
           </div>
         )}
         <div className="border-t border-line px-4 sm:px-6">
-          {items.length > 0 && <p className={cn('mt-3 text-caption1 font-semibold', fail ? 'text-negative' : 'text-fg-2')}>{status}</p>}
+          {/* 실험실 시범: 12px 빨강 글자(text-negative 3.44:1)는 AA 미달이라 글자는 text-fg, 빨강은 점으로만(DESIGN.md 1절) */}
+          {items.length > 0 && (LAB
+            ? <p className={cn('mt-3 flex items-center gap-1.5 text-caption1 font-semibold', fail ? 'text-fg' : 'text-fg-2')}>{fail && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-negative" />}{status}</p>
+            : <p className={cn('mt-3 text-caption1 font-semibold', fail ? 'text-negative' : 'text-fg-2')}>{status}</p>)}
           <Cap>KRX+NXT 통합 · 등락은 전일 KRX 종가 대비{Object.values(quotes).some((x) => x.base_src === 'nxt-1d') ? '(일부 통합 종가)' : ''}{anyApprox ? ' · * 거래량×현재가 어림' : ''}</Cap>
         </div>
       </Card>

@@ -8,6 +8,7 @@ import { arrow, hm, kstDay, md, nf, sg, tk } from '../lib/fmt'
 import { dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
+import { LAB } from './lab'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
@@ -208,7 +209,7 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
       <div role="group" aria-label="차트 종목 고르기" className="mt-3 grid grid-cols-3 gap-1.5">
         {M.tiles.map((t) => (
           <button key={t.key} type="button" aria-pressed={t.key === E.key} onClick={() => setSel(t.key)}
-            className={`min-w-0 rounded-md bg-card px-2.5 py-2 text-left ${t.key === E.key ? 'ring-2 ring-fg' : 'ring-1 ring-line-2'}`}>
+            className={`min-w-0 rounded-md bg-card px-2.5 py-2 text-left ${t.key === E.key ? (LAB ? 'ring-2 ring-brand' : 'ring-2 ring-fg') : 'ring-1 ring-line-2'}`}>
             <div className="flex items-center justify-between gap-1 text-caption1"><span className="truncate font-semibold text-fg-2">{t.name}</span>{t.tag && <span className="shrink-0 text-caption1 text-fg-2">{t.tag}</span>}</div>
             <b className={`num block text-body1 ${tone(t.p)}`}>{t.p == null ? '—' : sg(t.p)}</b>
           </button>
@@ -217,10 +218,13 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
 
       <FlowRow relay={data.day.relay} issue={data.issue} live={ph === 'live'} show={now >= data.day.t_open} />
       {M.foot && <p className="mt-2 text-caption1 leading-snug text-fg-2">{M.foot}</p>}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="text-caption1 text-fg-2">{M.fresh ?? ''}</span>
-        <Button variant="assistive" size="small" onClick={onBrief}>브리핑 보기 ›</Button>
-      </div>
+      {/* 실험실 시범: '브리핑 보기'는 바로 아래 요약 카드의 단추와 겹쳐 뺐다. 갱신 시각만 남긴다 */}
+      {LAB ? (M.fresh && <p className="mt-3 text-caption1 text-fg-2">{M.fresh}</p>) : (
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <span className="text-caption1 text-fg-2">{M.fresh ?? ''}</span>
+          <Button variant="assistive" size="small" onClick={onBrief}>브리핑 보기 ›</Button>
+        </div>
+      )}
     </section>
   )
 }
@@ -254,6 +258,9 @@ function Chart({ M, now }: { M: Model; now: number }) {
   const shown: typeof ticks = []
   ticks.forEach((t, i) => { const prev = shown[shown.length - 1]; if (!prev || t.x - prev.x >= 64) shown.push(t); else if (i === ticks.length - 1) { shown.pop(); shown.push(t) } })
   const lbl = (v: number) => sg(v)
+  // 실험실 시범: '기준 0%' 글자가 최고, 최저 글자와 오른쪽 끝에서 겹치면(2026-12-07 사진) 왼쪽으로 옮긴다
+  const hit = (q: [number, number] | null, dy: number) => !!q && Math.abs(Y(q[1]) + dy - (Y(0) - 4)) < 14 && X(q[0]) > W - 140
+  const zeroLeft = LAB && !!M.band?.to && (hit(mx, -5) || hit(mn, 13))
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>
@@ -264,7 +271,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
         {M.band && M.band.to && (() => { const above = Y(M.band.hi) - 5 >= 11; return <text x={X(M.band.from)} y={above ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 전망 구간</text> })()}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
         {/* 기준선 글자: 전망 구간이 오른쪽 끝까지 닿으면(개장 전) 왼쪽에 둔다 */}
-        {M.band && !M.band.to ? <text x={2} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
+        {(M.band && !M.band.to) || zeroLeft ? <text x={zeroLeft ? Math.min(W - 60, X(M.band!.to!) + 6) : 2} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
           : <text x={W - 10} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="end" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>}
         {ticks.slice(1, -1).map((t, i) => <line key={i} x1={t.x} x2={t.x} y1={T} y2={H - B} stroke="var(--mt-line-neutral-primary)" />)}
         {path && <path d={path + `L${X(last[0]).toFixed(1)} ${Y(lo)}L${X(pts[0][0]).toFixed(1)} ${Y(lo)}Z`} fill={col} opacity={0.08} />}

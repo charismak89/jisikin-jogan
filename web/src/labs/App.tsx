@@ -16,6 +16,7 @@ import { Card } from './components/ui/card'
 import { site, versions, vlabel } from '../lib/site'
 import { Watch } from './Watch'
 import { Schedule } from './Schedule'
+import { LAB } from './lab'
 
 // 2026-11-27 메인 전환 뒤 메인(vite 기본 모드)과 실험실(--mode labs)이 이 앱을 같이 쓴다. 실험실에서만 띠와 '메인으로'를 보인다
 const IS_LABS = import.meta.env.MODE === 'labs'
@@ -39,8 +40,26 @@ const applyTheme = (m: Mode) => {
 function ThemeButton() {
   const [m, setM] = useState<Mode>(readMode)
   const next = () => { const v = MODES[(MODES.indexOf(m) + 1) % 3]; setM(v); try { localStorage.setItem('jj-theme', v) } catch { /* 저장 불가 */ } applyTheme(v) }
+  // 실험실 시범(2026-12-07): '테마 시스템' 글자 단추는 상태 이름이 행동처럼 읽혀 아이콘 단추로 줄였다. 누르는 영역 44px
+  if (LAB) return (
+    <button type="button" onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`} title={`테마 ${MODE_L[m]}`}
+      className="inline-flex size-touch shrink-0 items-center justify-center rounded-full text-fg-2 hover:bg-fill hover:text-fg">
+      <ThemeIcon m={m} />
+    </button>
+  )
   return (
     <Button variant="assistive" size="small" onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`}>테마 {MODE_L[m]}</Button>
+  )
+}
+
+/** 테마 아이콘: 시스템(반쪽 원), 라이트(해), 다크(달). 선 굵기 1.8, currentColor */
+function ThemeIcon({ m }: { m: Mode }) {
+  return (
+    <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {m === 'light' ? <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></>
+        : m === 'dark' ? <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+        : <><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor" /></>}
+    </svg>
   )
 }
 
@@ -67,7 +86,9 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
         {chips.map(([l, v]) => <span key={l}>{l} <b className={`num ${tone(v)}`}>{v == null ? '미확보' : sg(v)}</b></span>)}
         <span>시사 = 미국에 상장된 한국 상품 등락을 코스피로 옮긴 값</span>
       </div>
-      <button type="button" onClick={onBrief} className="mt-3 text-label2 font-bold text-brand-fg">근거와 시나리오는 브리핑에서 →</button>
+      {/* 실험실 시범: 첫 카드의 '브리핑 보기'와 겹쳐 브리핑으로 가는 길을 여기 하나로 모았다. 글자 링크(13px)를 44px 단추로 */}
+      {LAB ? <Button variant="secondary" onClick={onBrief} className="mt-4 min-h-touch w-full">근거와 시나리오 보기 ›</Button>
+        : <button type="button" onClick={onBrief} className="mt-3 text-label2 font-bold text-brand-fg">근거와 시나리오는 브리핑에서 →</button>}
     </Card>
   )
 }
@@ -102,7 +123,9 @@ export default function App() {
     <>
       {/* 실험실 띠: 버전과 메인과의 관계. 두 버전이 같으면 메인과 같은 화면이다(web/versions.json) */}
       {IS_LABS && <div role="note" className="bg-inverse px-4 py-1 text-center text-caption1 font-semibold text-fg-inverse">
-        실험실 {vlabel(versions.labs)} · {versions.labs === versions.main ? '메인과 같은 화면입니다' : `개발 중인 화면이라 메인(${vlabel(versions.main)})과 다릅니다`}
+        실험실 {vlabel(versions.labs)} · {versions.labs === versions.main ? '메인과 같은 화면입니다' : `메인(${vlabel(versions.main)})과 다른 개발 중 화면`}
+        {/* 실험실 시범: '메인으로'를 탭 줄에서 이 띠로 옮겨 탭 줄에는 탭만 둔다 */}
+        {LAB && <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>}
       </div>}
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-3 sm:px-6">
         <header className="mb-3 flex items-center justify-between gap-2">
@@ -119,14 +142,15 @@ export default function App() {
           <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
         ) : (
           <Tabs value={tab} onValueChange={go}>
-            <div className="mb-3 flex items-center gap-2">
-              <TabsList aria-label="보기 전환">
+            {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px) */}
+            <div className={LAB ? 'sticky top-0 z-20 -mx-4 mb-3 bg-bg-2/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6' : 'mb-3 flex items-center gap-2'}>
+              <TabsList aria-label="보기 전환" className={LAB ? 'grid w-full grid-cols-4' : undefined}>
                 {/* 탭이 넷이라 360px 에 맞게 '브리핑 전문'을 '브리핑'으로 줄였다(2026-11-27) */}
                 {[['dash', '대시보드'], ['watch', '관심'], ['schedule', '일정'], ['brief', '브리핑']].map(([v, l]) => (
-                  <TabsTrigger key={v} value={v}>{l}</TabsTrigger>
+                  <TabsTrigger key={v} value={v} className={LAB ? 'h-touch' : undefined}>{l}</TabsTrigger>
                 ))}
               </TabsList>
-              {IS_LABS
+              {LAB ? null : IS_LABS
                 ? <Button asChild variant="assistive" size="small" className="ml-auto shrink-0"><a href={site('')}>메인으로</a></Button>
                 : <Button asChild variant="assistive" size="small" className="ml-auto shrink-0"><a href={site('labs/')}>실험실<span className="ml-1 hidden rounded bg-inverse px-1 py-px text-caption1 font-bold leading-none text-fg-inverse sm:inline">BETA</span></a></Button>}
             </div>
