@@ -12,6 +12,7 @@ import { LAB } from './lab'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
+import { Tick } from './components/ui/tick'
 
 type View = 'session' | 'overnight' | 'proxy'
 type Sky = 'dawn' | 'day' | 'dusk' | 'night'
@@ -194,7 +195,9 @@ export function NowCard({ data, live, feed, onBrief }: { data: DayData; live: Li
       </div>
       <div className="flex flex-wrap items-baseline gap-x-2">
         <span className={`num text-title1 font-bold leading-tight tracking-tight ${M.bigDir == null ? 'text-fg' : tone(M.bigDir)}`}>
-          {M.bigDir != null && view !== 'overnight' && <span className="text-headline1">{arrow(M.bigDir)}</span>}{M.big}
+          {M.bigDir != null && view !== 'overnight' && <span className="text-headline1">{arrow(M.bigDir)}</span>}
+          {/* 7.9-beta.2: 값이 바뀐 순간 옅은 등락색으로 400ms 깜빡인다(표준 A Tick). 시간대가 바뀌어 다른 지표로 넘어갈 때도 한 번 칠해질 수 있다 */}
+          {LAB ? <Tick value={typeof M.bigDir === 'number' ? M.bigDir : null}>{M.big}</Tick> : M.big}
         </span>
         {M.level && <span className="num text-body2 font-bold text-fg-2">{M.level}</span>}
         {M.badge && <span className="rounded-full border border-line px-2 py-0.5 text-caption1 font-bold text-fg-2">{M.badge}</span>}

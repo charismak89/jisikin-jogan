@@ -46,10 +46,30 @@
 - 카드: 모서리 16px(`rounded-lg`), 안쪽 여백 20px(640px 부터 24px), 그림자 `shadow-xs`. 단추: 48 / 40 / 32px 높이, 모서리 12 / 10 / 8px(몽타주 Button 규격).
 - 그리드는 `grid-cols-1`(minmax(0,1fr))부터 쓴다. 390px 폭에서 가로 스크롤 0.
 - 휴대폰의 주 조작은 누르는 영역을 44px(`min-h-touch`, `min-w-touch`) 이상으로 둔다. 32px small 단추는 모양을 두고 바깥 여백이나 가상 요소로 영역만 넓힌다. 기존 화면은 고칠 때, 새 화면은 처음부터 적용한다.
-- `prefers-reduced-motion` 이면 움직임을 끈다(`index.css` 에 전역 한 덩어리). 로딩 회전 표시도 멈추니 로딩은 글자("불러오는 중")를 같이 쓴다.
+
+움직임 (2026-12-07)
+- 움직임은 상태가 바뀐 것을 알릴 때만 쓴다. 지워도 정보를 잃지 않는 움직임은 넣지 않는다.
+- 길이는 모션 토큰 넷만 쓴다. `--motion-fast` 110ms(누름, 색 바뀜), `--motion-moderate` 150ms(펼침, 사라짐), `--motion-enter` 240ms(시트, 토스트 등장), `--motion-slow` 400ms(시세 깜빡임). 값은 IBM Carbon productive 모션을 따른다.
+- 곡선은 셋이다. `ease-standard`(보이는 채로 바뀜), `ease-enter`(들어옴), `ease-exit`(나감). 나갈 때는 들어올 때보다 짧게 한다(240ms 와 150ms).
+- 정해 둔 움직임은 `animate-sheet-up`/`sheet-down`, `pop-in`/`pop-out`, `fade-in`/`fade-out`, `tick-up`/`tick-down`, `pulse-soft` 다. 앱에서 keyframes 를 따로 만들지 않는다.
+- 마이크로인터랙션은 세 가지다. 단추와 칩은 누르면 97~98% 로 줄었다 돌아온다. 시세 칸은 값이 바뀐 순간 옅은 등락색(`up-subtle`, `down-subtle`)으로 400ms 칠한다(`Tick`). 실시간 상태 점은 천천히 밝기가 바뀐다(`StatusDot live`).
+- 쓰지 않는 것: 숫자가 굴러가는 카운터(바뀌는 동안 값을 읽을 수 없다), 넓은 면을 쓸고 지나가는 반짝임(shimmer), 유리 질감과 3D 장식, 화면 전체가 움직이는 전환, 한 화면에서 여러 곳이 동시에 움직이는 것.
+- `prefers-reduced-motion` 이면 움직임을 끈다(`index.css` 에 전역 한 덩어리). 로딩 표시도 멈추니 로딩은 글자("불러오는 중")를 같이 둔다(`Loading` 이 화면 읽기용 글자를 넣는다).
 
 컴포넌트 (`web/src/components/ui/`)
 - 있는 것: `Button`(primary, secondary, assistive), `Card`, `CardHeader`, `Badge`, `Tabs`, `Stat`.
+- 2026-12-07 더한 것(4개 앱에서 두 번 이상 따로 만든 부품):
+  - `Sheet`: 휴대폰은 아래 시트, 640px 부터 가운데 창. Radix Dialog 라 Esc, 바깥 누르기, 포커스 가두기가 들어 있다. 시트를 직접 만들지 않는다.
+  - `Chip`, `ChipGroup`: 고르는 칩(모양 36px, 누르는 영역 44px, `aria-pressed`). `ValueChip`: 라벨과 값 한 쌍.
+  - `Input`, `Textarea`, `Field`: 입력칸 44px. 오류는 빨강 테두리에 점과 `text-fg` 글을 붙인다.
+  - `List`, `ListRow`: 왼쪽 제목과 보조 글, 오른쪽 값. 누를 수 있으면 행 전체가 44px 영역이다.
+  - `IconButton`: 44px, `aria-label` 필수.
+  - `StatusDot`: 줄 안 상태(점 + 글자). 상자 모양이 필요하면 `Badge`.
+  - `Toast`(`ToastProvider`, `useToast`): 한 일의 결과를 4초 알림. 하나씩만 띄운다. 놓치면 안 되는 오류는 그 자리 글로도 남긴다.
+  - `Skeleton`, `Loading`: 올 자리를 먼저 그린다. 회전 표시는 쓰지 않는다.
+  - `EmptyState`: 무엇이 없고 다음에 무엇을 하면 되는지.
+  - `Disclosure`: 접기와 펼치기(details).
+  - `Tick`: 시세 깜빡임.
 - 새로 만들 때: 몽타주 문서(montage.wanted.co.kr)에서 같은 이름 컴포넌트의 규격(크기, 상태, 이름)을 먼저 찾고 따른다. 없으면 shadcn 구조로 만든다.
 
 Figma

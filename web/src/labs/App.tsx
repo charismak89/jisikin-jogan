@@ -17,6 +17,11 @@ import { site, versions, vlabel } from '../lib/site'
 import { Watch } from './Watch'
 import { Schedule } from './Schedule'
 import { LAB } from './lab'
+import { IconButton } from './components/ui/icon-button'
+import { Loading } from './components/ui/skeleton'
+import { Disclosure } from './components/ui/disclosure'
+import { ValueChip } from './components/ui/chip'
+import { ToastProvider } from './components/ui/toast'
 
 // 2026-11-27 메인 전환 뒤 메인(vite 기본 모드)과 실험실(--mode labs)이 이 앱을 같이 쓴다. 실험실에서만 띠와 '메인으로'를 보인다
 const IS_LABS = import.meta.env.MODE === 'labs'
@@ -41,11 +46,11 @@ function ThemeButton() {
   const [m, setM] = useState<Mode>(readMode)
   const next = () => { const v = MODES[(MODES.indexOf(m) + 1) % 3]; setM(v); try { localStorage.setItem('jj-theme', v) } catch { /* 저장 불가 */ } applyTheme(v) }
   // 실험실 시범(2026-12-07): '테마 시스템' 글자 단추는 상태 이름이 행동처럼 읽혀 아이콘 단추로 줄였다. 누르는 영역 44px
+  // 7.9-beta.2: 표준 A IconButton(누름 반응 94%)
   if (LAB) return (
-    <button type="button" onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`} title={`테마 ${MODE_L[m]}`}
-      className="inline-flex size-touch shrink-0 items-center justify-center rounded-full text-fg-2 hover:bg-fill hover:text-fg">
+    <IconButton onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`} title={`테마 ${MODE_L[m]}`}>
       <ThemeIcon m={m} />
-    </button>
+    </IconButton>
   )
   return (
     <Button variant="assistive" size="small" onClick={next} aria-label={`화면 테마: ${MODE_L[m]} (누르면 바뀜)`}>테마 {MODE_L[m]}</Button>
@@ -83,7 +88,9 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
         ))}
       </ol>
       <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-3 text-caption1 text-fg-2">
-        {chips.map(([l, v]) => <span key={l}>{l} <b className={`num ${tone(v)}`}>{v == null ? '미확보' : sg(v)}</b></span>)}
+        {/* 7.9-beta.2: 표준 A ValueChip(라벨과 값 한 쌍) */}
+        {LAB ? <div className="flex w-full flex-wrap gap-1.5">{chips.map(([l, v]) => <ValueChip key={l} label={l} value={v == null ? '미확보' : sg(v)} valueClassName={tone(v)} />)}</div>
+          : chips.map(([l, v]) => <span key={l}>{l} <b className={`num ${tone(v)}`}>{v == null ? '미확보' : sg(v)}</b></span>)}
         <span>시사 = 미국에 상장된 한국 상품 등락을 코스피로 옮긴 값</span>
       </div>
       {/* 실험실 시범: 첫 카드의 '브리핑 보기'와 겹쳐 브리핑으로 가는 길을 여기 하나로 모았다. 글자 링크(13px)를 44px 단추로 */}
@@ -119,7 +126,7 @@ export default function App() {
   const past = !!data && kstDay(Date.now()) > data.issue
   const go = (v: string) => { setTab(v); try { history.replaceState(null, '', v === 'brief' ? '#brief' : v === 'watch' ? '#watch' : v === 'schedule' ? '#schedule' : location.pathname + location.search) } catch { /* 무시 */ } window.scrollTo(0, 0) }
 
-  return (
+  const page = (
     <>
       {/* 실험실 띠: 버전과 메인과의 관계. 두 버전이 같으면 메인과 같은 화면이다(web/versions.json) */}
       {IS_LABS && <div role="note" className="bg-inverse px-4 py-1 text-center text-caption1 font-semibold text-fg-inverse">
@@ -139,7 +146,9 @@ export default function App() {
           </div>
         </header>
         {!data ? (
-          <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
+          // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
+          LAB && !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
+          : <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
         ) : (
           <Tabs value={tab} onValueChange={go}>
             {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px) */}
@@ -163,7 +172,8 @@ export default function App() {
                 <div className="space-y-4">
                   <K20Chart data={data} />
                   <Market data={data} />
-                  {data.stock_note && <details className="px-2 text-caption1 leading-relaxed text-fg-2"><summary className="cursor-pointer font-semibold">종목 전망 구간 기준</summary><p className="mt-1">{data.stock_note}</p></details>}
+                  {data.stock_note && (LAB ? <Disclosure summary="종목 전망 구간 기준" className="px-2">{data.stock_note}</Disclosure>
+                    : <details className="px-2 text-caption1 leading-relaxed text-fg-2"><summary className="cursor-pointer font-semibold">종목 전망 구간 기준</summary><p className="mt-1">{data.stock_note}</p></details>)}
                 </div>
               </div>
             </TabsContent>
@@ -177,4 +187,6 @@ export default function App() {
       </div>
     </>
   )
+  // 7.9-beta.2: 토스트(의견 보내기 결과 등)는 화면에 하나만 뜬다
+  return LAB ? <ToastProvider>{page}</ToastProvider> : page
 }

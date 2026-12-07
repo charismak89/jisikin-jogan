@@ -4,6 +4,13 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-29. 2026-12-07 표준 A 2차 컴포넌트와 움직임(실험실 7.9-beta.2, 사용자 지시 "컴포넌트 보강과 트렌드 반영 뒤 실험실 한 번 더, 그다음 메인 전환")
+- 원본: etf-butler PR 36(design-standard-a 컴포넌트 11종, 모션 토큰). 실험실에는 `web/src/labs/components/ui/` 로 같은 글을 복사했다. 원본을 고치면 여기도 맞춘다.
+- 바뀐 것(모두 `LAB` 뒤, 메인 7.8 그대로): 단추와 칩 누름 반응, 탭 내용 나타남, 관심 그룹 Chip, 종목 추가와 의견 창을 표준 Sheet(아래에서 올라옴)로, 검색과 의견 입력칸 Input과 Textarea, 의견 보낸 결과는 토스트, 빈 그룹 EmptyState, 시세 갱신 줄 StatusDot(실시간 점), 관심 현재가와 첫 카드 큰 숫자 시세 깜빡임(Tick), 요약 카드 신호 ValueChip, 불러오는 중 Skeleton, 종목 전망 구간 기준 Disclosure, 테마 IconButton.
+- 바뀌지 않은 것: ChartSheet(차트 크게 보기, 뒤로가기 연동이 있어 그대로), 관심 표(표 구조 유지, ListRow 는 쓰지 않음), 브리핑 본문.
+- 메인 전환 PR 에서 할 일: 0-28 남은 일과 같다. 더해서 Watch.tsx 의 옛 AddSheet 와 `AddBox`, `AddInput` 분기, Feedback.tsx 의 옛 Dialog.Portal 분기를 지운다. 되돌리기는 전환 PR 을 revert 하면 메인이 7.8 로 돌아간다.
+- Figma 2차 컴포넌트는 아직 못 넣었다. 2026-12-07 Figma MCP 호출이 Starter 월 한도에 걸렸다. 한도가 풀리면 etf-butler `design-standard-a/figma/` foundations.js(motion 변수, up-subtle)와 components-2.js 를 돌린다(그쪽 DESIGN.md 5절).
+
 ## 0-28. 2026-12-07 리디자인 시범(실험실 7.9-beta.1, 디자인 프로젝트 3단계, 사용자 결정 "앱 화면만, 브리핑 본문은 스타일까지, 실험실 먼저")
 - 바뀐 것(모두 `LAB` 뒤라 메인 7.8 화면은 그대로): 탭 줄 sticky와 네 칸 같은 폭 44px, '메인으로'를 실험실 띠로, 테마는 아이콘 단추, 첫 카드 '브리핑 보기' 삭제(요약 카드 단추 하나로), 종목 칸 선택 테두리 brand, 기준 0% 글자 겹침 피하기, 20거래일 범례 견본과 적중 문장, 관심 '+ 추가' primary와 그룹 종목 수 알약, 12px 빨강 오류 글자를 text-fg와 빨강 점으로, 포커스 테두리 2px focus-ring과 움직임 줄이기(`<html data-lab>` 에만).
 - 브리핑 본문(template-v5.html, render.py, labs/brief.css)은 이번에 바꾸지 않았다. brief.css 포커스는 이미 불투명 brand 2px 이다.
