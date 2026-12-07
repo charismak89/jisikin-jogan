@@ -196,3 +196,11 @@
 @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 /* 위 reduced-motion 규칙이 이 움직임도 끈다 */
+
+/* 아래 탭바(실험실 7.10-beta.1, LAB 일 때 main.tsx 가 data-nav 를 단다).
+   --nav-h 는 탭바 높이(52px 칸 + 위아래 여백). 1024px 미만은 아래에 붙으니 포커스가 가리지 않게 scroll-padding-bottom,
+   1024px 부터는 위에 붙으니 scroll-padding-top 을 준다(WCAG 2.2 2.4.11). 토스트도 --nav-h 만큼 올라간다 */
+:root[data-nav='bottom'] { --nav-h: 66px; scroll-padding-bottom: calc(var(--nav-h) + 8px); }
+@media (min-width: 1024px) {
+  :root[data-nav='bottom'] { --nav-h: 0px; scroll-padding-bottom: 0; scroll-padding-top: 68px; }
+}

@@ -24,7 +24,7 @@ export function ToastProvider({ children, duration = 4000 }: { children: React.R
   return (
     <Ctx.Provider value={show}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+var(--nav-h,0px))] z-[60] flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
         {item ? (
           <div key={item.id} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className={cn('pointer-events-auto flex min-h-12 max-w-md items-center gap-3 rounded-md bg-inverse py-2 pl-4 pr-2 text-label1 font-semibold text-fg-inverse shadow-md animate-pop-in', !item.action && 'pr-4')}>
             {item.tone === 'negative' ? <span aria-hidden className="size-2 shrink-0 rounded-full bg-negative" /> : null}
