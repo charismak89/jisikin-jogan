@@ -45,8 +45,8 @@
 - 본문 최대 폭 1120px. 좌우 여백 16px, 640px 부터 24px. 1024px 부터 2단.
 - 카드: 모서리 16px(`rounded-lg`), 안쪽 여백 20px(640px 부터 24px), 그림자 `shadow-xs`. 단추: 48 / 40 / 32px 높이, 모서리 12 / 10 / 8px(몽타주 Button 규격).
 - 그리드는 `grid-cols-1`(minmax(0,1fr))부터 쓴다. 390px 폭에서 가로 스크롤 0.
-- 휴대폰의 주 조작은 누르는 영역을 44px(`min-h-touch`, `min-w-touch`) 이상으로 둔다. 32px small 단추는 모양을 두고 바깥 여백이나 가상 요소로 영역만 넓힌다.
-- `prefers-reduced-motion` 이면 움직임을 끈다(`index.css` 에 전역 한 덩어리).
+- 휴대폰의 주 조작은 누르는 영역을 44px(`min-h-touch`, `min-w-touch`) 이상으로 둔다. 32px small 단추는 모양을 두고 바깥 여백이나 가상 요소로 영역만 넓힌다. 기존 화면은 고칠 때, 새 화면은 처음부터 적용한다.
+- `prefers-reduced-motion` 이면 움직임을 끈다(`index.css` 에 전역 한 덩어리). 로딩 회전 표시도 멈추니 로딩은 글자("불러오는 중")를 같이 쓴다.
 
 컴포넌트 (`web/src/components/ui/`)
 - 있는 것: `Button`(primary, secondary, assistive), `Card`, `CardHeader`, `Badge`, `Tabs`, `Stat`.
