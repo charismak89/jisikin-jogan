@@ -260,7 +260,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
   const lbl = (v: number) => sg(v)
   // 실험실 시범: '기준 0%' 글자가 최고, 최저 글자와 오른쪽 끝에서 겹치면(2026-12-07 사진) 왼쪽으로 옮긴다
   const hit = (q: [number, number] | null, dy: number) => !!q && Math.abs(Y(q[1]) + dy - (Y(0) - 4)) < 14 && X(q[0]) > W - 140
-  const zeroLeft = LAB && !!M.band?.to && (hit(mx, -5) || hit(mn, 13))
+  const zeroLeft = LAB && !!M.band?.to && !!mx && !!mn && mx !== mn && (hit(mx, -5) || hit(mn, 13))
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>

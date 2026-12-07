@@ -268,7 +268,8 @@ export function Watch({ data }: { data: DayData }) {
         <label className="sr-only" htmlFor="watch-q">종목 이름이나 코드</label>
         <input id="watch-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" inputMode="search"
           placeholder={stocksErr ? '종목 목록을 받지 못했습니다' : stocks ? '종목 이름, 6자리 코드, 미국 티커' : '종목 목록 받는 중…'} disabled={!stocks}
-          className="h-11 w-full rounded-10 bg-fill px-3 text-body2 text-fg placeholder:text-fg-2 focus:outline-none focus:ring-2 focus:ring-focus" />
+          // 실험실 시범: 입력칸도 전역 포커스 테두리(focus-ring 2px)를 쓴다. 예전 ring-focus(반투명)는 대비가 낮다
+          className={cn('h-11 w-full rounded-10 bg-fill px-3 text-body2 text-fg placeholder:text-fg-2', !LAB && 'focus:outline-none focus:ring-2 focus:ring-focus')} />
         {msg && <p role="status" className="mt-2 text-caption1 text-fg-2">{msg}</p>}
         {hits.length > 0 && (
           <ul className="mt-2 divide-y divide-line" aria-label="검색 결과">
