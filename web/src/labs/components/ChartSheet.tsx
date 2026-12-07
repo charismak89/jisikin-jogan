@@ -11,7 +11,6 @@ import type { DayOhlc, K20Row, Ohlc, Pt } from '../../types'
 import { md, nf, sg } from '../../lib/fmt'
 import { Button } from './ui/button'
 import { cn } from '../lib/cn'
-import { LAB } from '../lab'
 
 export type BigSpec =
   | { kind: 'line'; title: string; note?: string | null
@@ -308,7 +307,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataKey])
 
-  // R4(실험실 7.10-beta.1, LAB): 끌기와 두 손가락 없이 확대, 이동하는 단추(WCAG 2.2 2.5.7). 보이는 범위(논리 칸)를 바꾼다
+  // R4(7.10): 끌기와 두 손가락 없이 확대, 이동하는 단추(WCAG 2.2 2.5.7). 보이는 범위(논리 칸)를 바꾼다
   const view = (act: 'in' | 'out' | 'left' | 'right' | 'fit') => {
     const ts = live.current?.chart.timeScale(), r = ts?.getVisibleLogicalRange()
     if (!ts || !r) return
@@ -336,7 +335,6 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
             {mode === 'candle' && spec.kind === 'line' && <Seg label="봉 단위" value={iv} onChange={setIv} items={[[1, '1분'], [5, '5분']]} />}
           </div>
         )}
-        {LAB && (
           <div role="group" aria-label="보이는 범위" className="flex flex-wrap items-center gap-1 px-4 pb-2 sm:px-6">
             {([['out', '축소', 'M5 10h10'], ['in', '확대', 'M5 10h10M10 5v10'], ['left', '앞으로', 'm12 5-5 5 5 5'], ['right', '뒤로', 'm8 5 5 5-5 5']] as const).map(([a, l, d]) => (
               <button key={a} type="button" aria-label={l} onClick={() => view(a)}
@@ -346,14 +344,13 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
             ))}
             <button type="button" onClick={() => view('fit')} className="min-h-touch rounded-10 bg-fill px-3 text-label2 font-bold text-fg-2 hover:text-fg active:scale-[0.97]">전체</button>
           </div>
-        )}
         <div className="relative min-h-0 flex-1 px-2 sm:px-4">
           <div ref={box} className="absolute inset-0 mx-2 sm:mx-4" />
           {err && <p role="alert" className="absolute inset-0 flex items-center justify-center bg-card px-6 text-center text-body2 text-fg-2">{err}</p>}
         </div>
         <p className="px-4 pb-4 pt-2 text-caption1 leading-snug text-fg-2 sm:px-6">
           {spec.note ? <>{spec.note}<br /></> : null}
-          {hasCandles ? '봉은 오르면 빨강, 내리면 파랑. ' : ''}{LAB ? '위 단추나 두 손가락, 휠로 확대하고 끌어서 옮깁니다.' : '두 손가락이나 휠로 확대, 끌어서 이동.'} 차트 그림은 TradingView Lightweight Charts 입니다.
+          {hasCandles ? '봉은 오르면 빨강, 내리면 파랑. ' : ''}위 단추나 두 손가락, 휠로 확대하고 끌어서 옮깁니다. 차트 그림은 TradingView Lightweight Charts 입니다.
         </p>
       </div>
     </div>,
