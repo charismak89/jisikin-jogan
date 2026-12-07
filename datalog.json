@@ -540,6 +540,15 @@
    "mismatch": [
     "prices.USDKRW.close 회차 1322.7 / 중계기 1321.05 → 회차 값 유지"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "relay": "ok",
+   "missing": [],
+   "relay_filled": [],
+   "mismatch": [
+    "prices.MU.close 회차 678.12 / 중계기 677.44 → 회차 값 유지"
+   ]
   }
  ],
  "note": "render.py 가 회차마다 한 줄 남긴다. 점검은 datacheck.py. 사람이 고치지 않는다."

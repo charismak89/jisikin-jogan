@@ -2608,6 +2608,56 @@
     "perp_asof": "12/04 07:45"
    },
    "source": "2026-12-07 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-07",
+   "low": 5260.0,
+   "high": 5410.0,
+   "band_width_pct": 2.86,
+   "prev_close": 5241.55,
+   "actual_open": 5341.38,
+   "gap_pct": 1.9,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": 1.78,
+   "center_err_pct": 0.12,
+   "signals": {
+    "k200n_pct": 1.6,
+    "k200n_close": 826.3,
+    "k200n_asof": "12/5 06:00",
+    "k200f_close": 813.3,
+    "ewy_implied_pct": 0.57,
+    "adr_implied_pct": 0.66,
+    "news_flag": "엔비디아 12/4 분기보고서 제출 연기(내부통제 중대 결함), 시간외 −3.6%. 오픈AI 매출 정체 보도",
+    "night_skipped": [],
+    "us_holiday": false,
+    "es_pct": -1.49,
+    "nq_pct": -2.6,
+    "us_fut_asof": "12/5 06:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": 2.42,
+      "pnight": 1.28,
+      "snap": 1.59
+     },
+     "005930": {
+      "p0500": 3.96,
+      "pnight": 2.71,
+      "snap": 2.77
+     },
+     "000660": {
+      "p0500": 4.43,
+      "pnight": 1.8,
+      "snap": 2.78
+     }
+    },
+    "perp_night_at": "12/05 06:00",
+    "perp_asof": "12/07 07:45"
+   },
+   "source": "2026-12-08 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -3986,6 +4036,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-07 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-07",
+   "code": "000660",
+   "low": 1249000.0,
+   "high": 1312000.0,
+   "prev_close": 1253000.0,
+   "actual_open": 1280000.0,
+   "gap_pct": 2.15,
+   "in_range": true,
+   "center_pct": 2.19,
+   "center_err_pct": -0.04,
+   "band_width_pct": 5.03,
+   "inputs": {
+    "k200n_pct": 1.6,
+    "perp_pct": 2.78
+   },
+   "half_width_pct": 2.47,
+   "monday_widen_pct": 0.97,
+   "source": "2026-12-08 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-07",
+   "code": "005930",
+   "low": 190200.0,
+   "high": 195600.0,
+   "prev_close": 188800.0,
+   "actual_open": 193000.0,
+   "gap_pct": 2.22,
+   "in_range": true,
+   "center_pct": 2.18,
+   "center_err_pct": 0.04,
+   "band_width_pct": 2.86,
+   "inputs": {
+    "k200n_pct": 1.6,
+    "perp_pct": 2.77
+   },
+   "half_width_pct": 1.41,
+   "monday_widen_pct": 0.05,
+   "source": "2026-12-08 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }
