@@ -2,7 +2,7 @@
 // 토스증권(주 단위 줄 + 날짜별 목록 + 분류 칩), 앤트위키(분류, 출처 표기), 네이버(MY 종목만)를 참고해 줄였다.
 //  - 시장 일정: 휴장(holidays.json), 장 시간 변경(market_hours.json), 코스피200 만기(둘째 목요일, 휴장이면 앞 영업일). 회차가 이미 쓰는 파일이다.
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
-//  - 경제 일정(2026-12-07 실험실, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
+//  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
@@ -10,7 +10,6 @@ import { site } from '../lib/site'
 import { Card, Cap } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
-import { LAB } from './lab'
 import { isKr, loadStore } from './Watch'
 
 type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO'
@@ -18,7 +17,7 @@ interface Ev { date: string; kind: Kind; title: string; name?: string; code?: st
 type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
-const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ...(LAB ? [['eco', '경제'] as [Filter, string]] : []), ['ir', '실적·IR'], ['div', '배당']]
+const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당']]
 const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : k === 'DIV')
 // 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
 const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2' }
@@ -86,7 +85,7 @@ export function Schedule({ data }: { data: DayData }) {
   useEffect(() => {
     let dead = false
     const j = (p: string) => fetch(site(p), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-    Promise.all([j('holidays.json'), j('market_hours.json'), LAB ? j('macro_events.json') : Promise.resolve({})]).then(([h, m, x]) => {
+    Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json')]).then(([h, m, x]) => {
       if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')))
     })
     return () => { dead = true }
