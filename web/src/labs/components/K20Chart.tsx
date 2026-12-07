@@ -73,9 +73,9 @@ export function K20Chart({ data }: { data: DayData }) {
       <CardHeader title="코스피 20거래일 · 예측 기록" aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
       {big && <ChartSheet onClose={closeBig} spec={{ kind: 'k20', title: '코스피 20거래일과 예측 기록', rows, ohlc: useC ? rows.map((r) => daily[r.date]).filter(Boolean) as DayOhlc[] : null,
         note: `${useC ? '봉은 코스피 일봉' : '선은 종가'}, 회색 막대는 그날 아침 예상 구간(띠 색이 오늘), 점은 실제 시초가(초록: 구간 안)` }} />}
-      <div className="relative rounded-sm" {...(LAB ? { tabIndex: 0, role: 'group', 'aria-label': '차트 값 보기. 좌우 화살표로 날짜를 옮깁니다', onKeyDown: onKey, onBlur: () => setTip(null) } : {})}>
+      <div className="relative rounded-sm" {...(LAB ? { tabIndex: 0, role: 'group', 'aria-label': `코스피 최근 ${closes.length}거래일 종가와 예상 구간 차트. 좌우 화살표로 날짜를 옮깁니다`, onKeyDown: onKey, onBlur: () => setTip(null) } : {})}>
         {LAB && <span className="sr-only" aria-live="polite">{t ? tipText(t) : ''}</span>}
-        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="viz block w-full touch-pan-y" role="img" onPointerMove={onMove} onPointerDown={LAB ? onMove : undefined} onPointerLeave={() => setTip(null)}
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="viz block w-full touch-pan-y" role={LAB ? undefined : 'img'} aria-hidden={LAB || undefined} onPointerMove={onMove} onPointerDown={LAB ? onMove : undefined} onPointerLeave={(ev) => { if (!LAB || ev.pointerType === 'mouse') setTip(null) }}
           aria-label={`코스피 최근 ${closes.length}거래일 종가와 회차별 예상 구간, 실제 시초가`}>
           {grid.map((g) => <g key={g}><line x1={L} x2={W - 2} y1={Y(g)} y2={Y(g)} stroke="var(--mt-line-neutral-primary)" />
             <text x={L - 6} y={Y(g) + 3.5} textAnchor="end" fontSize={9} fill="var(--mt-foreground-neutral-secondary)">{nf(g, 0)}</text></g>)}
