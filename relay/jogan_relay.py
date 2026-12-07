@@ -376,23 +376,62 @@ def stock_list(mks=('KOSPI', 'KOSDAQ')):
     if not out: raise ValueError('stocks/all 빈 응답')
     return {'asof': datetime.now(KST).isoformat(timespec='seconds'), 'items': out}
 
-_base, _blk = {}, threading.Lock()
+def krx_close(s, d):
+    """KRX 종가만. krx_day 와 같은 값(개장 뒤부터 종가 +9분 봉까지 중 마지막 봉의 종가)을 종가 30분 전부터의 1분봉 한 쪽으로 구한다.
+    krx_day 는 개장부터 읽어 1분봉을 2~3쪽 받는다(관심 탭 첫 응답이 느렸던 원인, 2026-12-07). 그 30분에 봉이 없으면 krx_day 로 돌아간다."""
+    hrs = kr_hours(d)
+    t_last = hm_ms(d, hrs['close'], 1)
+    t_end = t_last + 8 * 60000
+    before = datetime.fromtimestamp((t_end + 60000) / 1000, KST).isoformat()
+    bars = [b for b in candles_1m('/api/v1/candles', {'symbol': s, 'before': before}, t_last - 30 * 60000, t_end) if b[0] <= t_end]
+    if bars: return bars[-1][2]
+    v = krx_day(s, d, hrs)
+    return v['close'] if v else None
+
+# 직전 세션 KRX 종가는 STATE_DIR/krx_base.json 에도 남긴다 — 중계기를 다시 띄워도 1분봉을 다시 읽지 않게(2026-12-07)
+_base, _blk, _base_loaded = {}, threading.Lock(), False
+BASE_FILE = os.path.join(STATE_DIR, 'krx_base.json')
+BASE_KEEP_DAYS = 14
+
+def _base_load():
+    global _base_loaded
+    if _base_loaded: return
+    _base_loaded = True
+    try:
+        for k, v in json.load(open(BASE_FILE)).items():
+            s, ref = k.split('|', 1); _base[(s, ref)] = float(v)
+    except FileNotFoundError: pass
+    except Exception as e: log.warning('krx_base.json 읽기 실패(무시): %s', e)
+
+def _base_save():
+    """_blk 안에서 부른다. 14일 넘은 날짜는 버린다."""
+    cut = (datetime.now(KST).date() - timedelta(days=BASE_KEEP_DAYS)).isoformat()
+    for k in [k for k in _base if k[1] < cut]: _base.pop(k, None)
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        tmp = BASE_FILE + '.tmp'
+        with open(tmp, 'w') as f: json.dump({'%s|%s' % k: v for k, v in _base.items()}, f, separators=(',', ':'))
+        os.replace(tmp, BASE_FILE)
+    except Exception as e: log.warning('krx_base.json 저장 실패(무시): %s', e)
+
 def krx_base(s, ref):
     """ref(최근 세션) 직전 세션의 KRX 종가. 종목, 날짜마다 한 번만 1분봉을 읽는다(실패는 기억하지 않는다).
     직전 세션 날짜는 일봉 목록에서 ref 바로 앞 날짜다. 1분봉이 없으면 None — 호출한 쪽이 통합 일봉 종가로 대신한다."""
     k = (s, ref)
     with _blk:
+        _base_load()
         if k in _base: return _base[k]
     try:
         d = date.fromisoformat(ref)
-        v = krx_day(s, d)
-        val = v['close'] if v else None
+        val = krx_close(s, d)
+        sure = kr_hours(d).get('src') == 'toss-calendar'   # 달력을 못 받아 기본 시각(09:00~15:30)으로 구한 값은 파일에 남기지 않는다(검수: 틀리면 14일 굳는다)
     except Exception as e:
         log.warning('KRX 종가 %s %s 실패: %s', s, ref, e); return None
     if val is None: return None   # 빈 응답은 기억하지 않는다(일시적일 수 있다)
     with _blk:
         if len(_base) > 3000: _base.clear()
         _base[k] = val
+        if sure: _base_save()
     return val
 
 _ckeys_logged = False
@@ -420,6 +459,12 @@ def quote_one(s):
 
 QSTORE = (_qcache, _qklocks)
 def quotes(syms):
+    """응답 시간을 로그에 한 줄 남긴다(주 1회 점검용, 2026-12-07): journalctl -u jogan-relay | grep 'quotes 계산'"""
+    t0, nb = time.time(), len(_base)
+    try: return _quotes(syms)
+    finally: log.info('quotes 계산 %d종목 %.2fs 새 KRX 종가 약 %d', len(syms), time.time() - t0, max(0, len(_base) - nb))
+
+def _quotes(syms):
     out = {'asof': datetime.now(KST).isoformat(timespec='seconds'), 'items': {}, 'errors': []}
     # 상장 목록에 없는 코드(상장폐지 등)는 빼고 부른다 — 하나가 prices 전체를 실패시키지 않게(검수)
     try:
