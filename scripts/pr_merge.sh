@@ -64,6 +64,22 @@ OWNER=${REPO%%/*}
 git fetch -q origin "$BASE" || die "git fetch 실패"
 CHANGED=$(git diff --no-renames --name-only "origin/$BASE...HEAD")   # 이름 변경도 옛 경로가 나오게
 [ -n "$CHANGED" ] || die "origin/$BASE 대비 바뀐 파일이 없다"
+# 코드 파일(.md 밖)이 바뀐 PR 은 reviewer 를 실제로 돌린 결과를 적는다
+# (2026-12-07 회고: 지식인 조간 #134, etf-butler #37 이 reviewer 없이 "0건, 메인이 직접 확인"으로 적었다)
+CODE_CHANGED=$(echo "$CHANGED" | grep -Ev '\.md$' || true)
+# 회차 산출물 브랜치(claude/hold-*, claude/publish-*)는 루틴이 만든 데이터라 빼고 본다
+case "$BRANCH" in claude/hold-*|claude/publish-*) CODE_CHANGED="" ;; esac
+if [ -n "$CODE_CHANGED" ]; then
+  RLINE=$(grep -m1 '^reviewer:' "$BODY" || true)
+  case "$RLINE" in
+    *"직접 확인"*|*"해당 없음"*|*"안 돌림"*)
+      die "코드 파일이 바뀐 PR 인데 reviewer 줄이 '$RLINE' 이다. reviewer 를 돌리고 '반드시 수정 n건' 결과를 적는다" ;;
+  esac
+  case "$RLINE" in
+    *"반드시 수정"*) ;;
+    *) die "코드 파일이 바뀐 PR 은 본문에 'reviewer: 반드시 수정 n건(...), 권장 n건(...)' 줄이 있어야 한다" ;;
+  esac
+fi
 
 # 3. 본문의 reviewer 줄(회차 경로를 바꿨으면 routine-reviewer 줄도)
 grep -q '^reviewer:' "$BODY" || die "PR 본문에 'reviewer:' 로 시작하는 줄이 없다(위임 규칙)"
