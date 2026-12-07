@@ -156,3 +156,48 @@
   --color-band: color-mix(in srgb, var(--mt-foreground-cautionary-primary) 28%, transparent);
   --color-band-line: var(--mt-foreground-cautionary-primary);
 }
+
+/* 표준 A 2차(2026-12-07, 7.9-beta.2): 원본 etf-butler design-standard-a/web/src/styles/index.css 의 모션 토큰, 시세 깜빡임 색, keyframes 를 옮겼다.
+   정의만 있어서 메인 화면에는 영향이 없다(쓰는 곳은 LAB 뒤). 원본과 같은 글로 둔다 */
+@theme inline {
+  --color-up-subtle: color-mix(in srgb, var(--mt-fin-up) 16%, transparent);
+  --color-down-subtle: color-mix(in srgb, var(--mt-fin-down) 16%, transparent);
+
+  /* 움직임(DESIGN.md 1절 '움직임'). 길이와 곡선은 아래 :root 모션 토큰을 쓴다. animate-<이름> 으로 쓴다 */
+  --ease-standard: var(--motion-ease-standard);
+  --ease-enter: var(--motion-ease-enter);
+  --ease-exit: var(--motion-ease-exit);
+  --animate-sheet-up: sheet-up var(--motion-enter) var(--motion-ease-enter) both;
+  --animate-sheet-down: sheet-down var(--motion-moderate) var(--motion-ease-exit) both;
+  --animate-pop-in: pop-in var(--motion-enter) var(--motion-ease-enter) both;
+  --animate-pop-out: pop-out var(--motion-moderate) var(--motion-ease-exit) both;
+  --animate-fade-in: fade-in var(--motion-enter) var(--motion-ease-enter) both;
+  --animate-fade-out: fade-out var(--motion-moderate) var(--motion-ease-exit) both;
+  --animate-tick-up: tick-up var(--motion-slow) var(--motion-ease-standard);
+  --animate-tick-down: tick-down var(--motion-slow) var(--motion-ease-standard);
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* 모션 토큰(2026-12-07). 값은 IBM Carbon 의 productive 모션(duration-fast-02 110ms, moderate-01 150ms, moderate-02 240ms, slow-01 400ms, 곡선 standard, entrance, exit)을 따른다.
+   정보형 화면이라 expressive(과장된 움직임)는 쓰지 않는다. 나갈 때(moderate)가 들어올 때(enter)보다 짧다. export-tokens.mjs 가 이 블록을 tokens.json motion 으로 낸다 */
+:root {
+  --motion-fast: 110ms;
+  --motion-moderate: 150ms;
+  --motion-enter: 240ms;
+  --motion-slow: 400ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --motion-ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --motion-ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tick-up { from { background-color: var(--color-up-subtle); } to { background-color: transparent; } }
+@keyframes tick-down { from { background-color: var(--color-down-subtle); } to { background-color: transparent; } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* 실험실 전용 reduced-motion(위 [data-lab] 규칙)이 이 움직임도 끈다 */

@@ -14,6 +14,12 @@ import { tone } from './lib/tone'
 import { Card, Cap } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
+import { Chip, ChipGroup } from './components/ui/chip'
+import { Sheet, SheetContent } from './components/ui/sheet'
+import { Input } from './components/ui/input'
+import { EmptyState } from './components/ui/empty-state'
+import { StatusDot } from './components/ui/status-dot'
+import { Tick } from './components/ui/tick'
 
 export const WATCH_MAX = 20
 export const GROUP_MAX = 10
@@ -194,6 +200,11 @@ export function Watch({ data }: { data: DayData }) {
             {items.length > 0 && <Button variant="assistive" size="small" onClick={copy}>링크 복사</Button>}
           </span>
         </div>
+        {/* 실험실 7.9-beta.2: 표준 A Chip(누르는 영역 44px, 누름 반응)으로 */}
+        {LAB ? <ChipGroup label="관심 그룹" className="mb-2 px-4 sm:px-6">
+          {store.g.map((g, i) => <Chip key={i} selected={i === store.cur} count={g.items.length} onClick={() => pick(i)}>{g.n}</Chip>)}
+          {store.g.length < GROUP_MAX && <Chip onClick={addGroup} aria-label="그룹 추가">+ 그룹</Chip>}
+        </ChipGroup> : (
         <div className="mb-3 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:px-6" role="group" aria-label="관심 그룹">
           {store.g.map((g, i) => (
             <button key={i} type="button" aria-pressed={i === store.cur} onClick={() => pick(i)}
@@ -205,6 +216,7 @@ export function Watch({ data }: { data: DayData }) {
           ))}
           {store.g.length < GROUP_MAX && <button type="button" onClick={addGroup} className="min-h-9 shrink-0 rounded-full bg-fill px-3 text-label2 font-semibold text-fg-2" aria-label="그룹 추가">+ 그룹</button>}
         </div>
+        )}
         {edit && <div className="mb-3 flex gap-1.5 px-4 sm:px-6">
           <Button variant="assistive" size="small" onClick={renameGroup}>그룹 이름 바꾸기</Button>
           <Button variant="assistive" size="small" onClick={delGroup}>그룹 삭제</Button>
@@ -231,7 +243,7 @@ export function Watch({ data }: { data: DayData }) {
                       <div className="num text-caption1 text-fg-2">{c}{!kr && ` · ${MK_L[mk || ''] || '미국'}`}</div>
                     </th>
                     {!edit && <>
-                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', tone(p))}>{k?.last != null ? nf(k.last, dp) : '—'}</td>
+                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', tone(p))}>{LAB ? <Tick value={k?.last}>{k?.last != null ? nf(k.last, dp) : '—'}</Tick> : k?.last != null ? nf(k.last, dp) : '—'}</td>
                       <td className={cn('num py-2.5', tone(p))}>
                         <div className={'text-caption1 font-semibold sm:text-body2'}>{p != null ? sgn(p, Math.abs(p).toFixed(2) + '%') : '—'}</div>
                         <div className="text-caption1">{k?.chg != null ? sgn(k.chg, nf(Math.abs(k.chg), dp)) : ''}</div>
@@ -251,22 +263,23 @@ export function Watch({ data }: { data: DayData }) {
             </tbody>
           </table>
         ) : (
-          <div className="border-t border-line px-4 pt-6 text-center sm:px-6">
-            <p className="text-body2 text-fg-2">'+ 추가'로 종목을 넣으세요.</p>
-          </div>
+          LAB ? <EmptyState className="border-t border-line" title="이 그룹에 종목이 없습니다" description="'+ 추가'로 넣으면 시세가 10초마다 바뀝니다." />
+            : <div className="border-t border-line px-4 pt-6 text-center sm:px-6">
+              <p className="text-body2 text-fg-2">'+ 추가'로 종목을 넣으세요.</p>
+            </div>
         )}
         <div className="border-t border-line px-4 sm:px-6">
           {/* 실험실 시범: 12px 빨강 글자(text-negative 3.44:1)는 AA 미달이라 글자는 text-fg, 빨강은 점으로만(DESIGN.md 1절) */}
           {items.length > 0 && (LAB
-            ? <p className={cn('mt-3 flex items-center gap-1.5 text-caption1 font-semibold', fail ? 'text-fg' : 'text-fg-2')}>{fail && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-negative" />}{status}</p>
+            ? <p className="mt-3"><StatusDot tone={fail ? 'negative' : okAt ? 'positive' : 'neutral'} live={!fail && !!okAt} className="text-caption1">{status}</StatusDot></p>
             : <p className={cn('mt-3 text-caption1 font-semibold', fail ? 'text-negative' : 'text-fg-2')}>{status}</p>)}
           <Cap>KRX+NXT 통합 · 등락은 전일 KRX 종가 대비{Object.values(quotes).some((x) => x.base_src === 'nxt-1d') ? '(일부 통합 종가)' : ''}{anyApprox ? ' · * 거래량×현재가 어림' : ''}</Cap>
         </div>
       </Card>
 
-      {adding && <AddSheet onClose={closeAdd}>
+      {(LAB || adding) && <AddBox open={adding} onClose={closeAdd}>
         <label className="sr-only" htmlFor="watch-q">종목 이름이나 코드</label>
-        <input id="watch-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" inputMode="search"
+        <AddInput id="watch-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" inputMode="search"
           placeholder={stocksErr ? '종목 목록을 받지 못했습니다' : stocks ? '종목 이름, 6자리 코드, 미국 티커' : '종목 목록 받는 중…'} disabled={!stocks}
           // 실험실 시범: 입력칸도 전역 포커스 테두리(focus-ring 2px)를 쓴다. 예전 ring-focus(반투명)는 대비가 낮다
           className={cn('h-11 w-full rounded-10 bg-fill px-3 text-body2 text-fg placeholder:text-fg-2', !LAB && 'focus:outline-none focus:ring-2 focus:ring-focus')} />
@@ -288,13 +301,25 @@ export function Watch({ data }: { data: DayData }) {
         )}
         {q && stocks && !us && <p className="mt-2 text-caption1 text-fg-2">미국 종목 목록 받는 중…</p>}
         {q && stocks && !hits.length && <p className="mt-2 text-caption1 text-fg-2">맞는 종목이 없습니다.</p>}
-      </AddSheet>}
+      </AddBox>}
     </div>
   )
 }
 
+// 실험실 7.9-beta.2: 시트와 입력칸을 표준 A Sheet, Input 으로(Radix Dialog, 등장 240ms, 퇴장 150ms). 메인 전환 PR 에서 옛 AddSheet 를 지운다
+// open 을 넘겨 닫을 때도 150ms 퇴장 움직임이 나오게 한다(실험실에서는 늘 그려 두고 Radix 가 열고 닫는다)
+function AddSheetLab({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+  return (
+    <Sheet open={open} onOpenChange={(o) => { if (!o) onClose() }}>
+      <SheetContent title="관심종목 추가">{children}</SheetContent>
+    </Sheet>
+  )
+}
+const AddBox = LAB ? AddSheetLab : AddSheet
+const AddInput = LAB ? Input : 'input'
+
 /** 종목 추가 창: 모바일은 아래에서 올라오는 시트, 넓은 화면은 가운데 창. Esc, 바깥 누르기, 닫기 단추로 닫는다 */
-function AddSheet({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+function AddSheet({ onClose, children }: { open?: boolean; onClose: () => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null
