@@ -14,10 +14,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: git fetch -q origin main:refs/remotes/origin/main
-      - run: python -m py_compile render.py score.py publish.py fetch_perp.py fetch_relay.py datacheck.py analyze.py regress.py uicheck.py uishots.py versioncheck.py pathcheck.py relay/jogan_relay.py
+      - run: python -m py_compile render.py score.py publish.py fetch_perp.py fetch_relay.py datacheck.py analyze.py regress.py uicheck.py uishots.py versioncheck.py pathcheck.py macrocheck.py relay/jogan_relay.py
       # 회차가 커밋하는 파일 목록(publish.py, RUNBOOK.md, .gitignore)이 같은지
       - run: python pathcheck.py
       - run: python regress.py
+      # 경제 일정 파일(macro_events.json) 형식과 한국시간 변환(서머타임)
+      - run: python macrocheck.py --test && python macrocheck.py
   web:
     # v6 앱(web/)의 빌드 산출물(v6/, 루트 index.html, 실험실 labs/)이 소스와 맞는지 본다. 사이트는 커밋된 산출물을 그대로 쓴다
     runs-on: ubuntu-latest

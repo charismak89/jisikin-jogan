@@ -1,0 +1,308 @@
+{
+ "_note": "경제 일정(FOMC 금리 결정, 금통위 기준금리 결정, 미국 CPI, 고용지표). 일정탭(실험실)이 읽는다. 미국 일정은 공식 페이지의 미국 동부시간을 et 에 적고, kst 는 macrocheck.py --write 가 채운다(손으로 고치지 않는다). 시각 없는 et 는 그 날짜로 둔다. 국내 일정은 date(한국 날짜). 주간 점검(WEEKLY 2-1)이 앞으로 4주를 공식 페이지와 대조한다. 2026-12-07 처음 채움: FOMC 는 연준 2026-11-12 발표(2027 일정 수정), 금통위 2027 은 2026-10-29 금통위 의결 보도(SBS Biz, 한은 표 대조 전, 첫 주간 점검이 8건 전체를 대조), CPI와 고용은 BLS 일정표.",
+ "checked": "2026-12-07",
+ "items": [
+  {
+   "kind": "JOBS",
+   "et": "2026-12-04 08:30",
+   "title": "미국 11월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2026-12-04 22:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2026-12-09 14:00",
+   "title": "FOMC 금리 결정",
+   "note": "점도표 발표",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2026-12-10 04:00"
+  },
+  {
+   "kind": "CPI",
+   "et": "2026-12-10 08:30",
+   "title": "미국 11월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2026-12-10 22:30"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-01-08 08:30",
+   "title": "미국 12월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-01-08 22:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-01-13 08:30",
+   "title": "미국 12월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-01-13 22:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-01-14",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-01-27 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-01-28 04:00"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-02-05 08:30",
+   "title": "미국 1월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-02-05 22:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-02-11 08:30",
+   "title": "미국 1월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-02-11 22:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-02-25",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-03-05 08:30",
+   "title": "미국 2월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-03-05 22:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-03-10 08:30",
+   "title": "미국 2월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-03-10 22:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-03-17 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-03-18 03:00"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-04-02 08:30",
+   "title": "미국 3월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-04-02 21:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-04-09",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-04-13 08:30",
+   "title": "미국 3월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-04-13 21:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-04-28 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-04-29 03:00"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-05-07 08:30",
+   "title": "미국 4월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-05-07 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-05-12 08:30",
+   "title": "미국 4월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-05-12 21:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-05-27",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-06-04 08:30",
+   "title": "미국 5월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-06-04 21:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-06-09 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-06-10 03:00"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-06-10 08:30",
+   "title": "미국 5월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-06-10 21:30"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-07-02 08:30",
+   "title": "미국 6월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-07-02 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-07-14 08:30",
+   "title": "미국 6월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-07-14 21:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-07-15",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-07-28 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-07-29 03:00"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-08-06 08:30",
+   "title": "미국 7월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-08-06 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-08-11 08:30",
+   "title": "미국 7월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-08-11 21:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-08-26",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-09-03 08:30",
+   "title": "미국 8월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-09-03 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-09-14 08:30",
+   "title": "미국 8월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-09-14 21:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-09-15 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-09-16 03:00"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-10-08 08:30",
+   "title": "미국 9월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-10-08 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-10-14 08:30",
+   "title": "미국 9월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-10-14 21:30"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-10-15",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-10-27",
+   "title": "FOMC 회의",
+   "note": "금리 결정 없음, 정책 전략 논의",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-10-27"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-11-05 08:30",
+   "title": "미국 10월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-11-05 21:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-11-10 08:30",
+   "title": "미국 10월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-11-10 22:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2027-11-17 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2027-11-18 04:00"
+  },
+  {
+   "kind": "BOK",
+   "date": "2027-11-25",
+   "title": "금통위 기준금리 결정",
+   "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "JOBS",
+   "et": "2027-12-03 08:30",
+   "title": "미국 11월 고용지표",
+   "src": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "kst": "2027-12-03 22:30"
+  },
+  {
+   "kind": "CPI",
+   "et": "2027-12-10 08:30",
+   "title": "미국 11월 CPI",
+   "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "kst": "2027-12-10 22:30"
+  },
+  {
+   "kind": "FOMC",
+   "et": "2028-01-26 14:00",
+   "title": "FOMC 금리 결정",
+   "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "kst": "2028-01-27 04:00"
+  }
+ ]
+}
