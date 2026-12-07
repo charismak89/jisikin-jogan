@@ -84,6 +84,9 @@ def main():
         print('MACROCHECK FAIL — ' + '; '.join(bad[:10])); return 1
     last = max(kst_day(e) for e in doc['items'])
     print('MACROCHECK PASS — %d건, 마지막 %s' % (len(doc['items']), last))
+    t0, t1 = date.today().isoformat(), (date.today() + timedelta(days=28)).isoformat()
+    soon = [e for e in doc['items'] if t0 <= kst_day(e) <= t1]
+    print('앞으로 28일: ' + ('없음' if not soon else '; '.join('%s %s %s(공식 %s)' % (e.get('kst') or e.get('date'), e['kind'], e['title'], e.get('et') or e.get('date')) for e in soon)))
     if date.fromisoformat(last) < date.today() + timedelta(days=60):
         print('경고 — 마지막 일정이 60일 안이다. 다음 해 FOMC, 금통위, CPI, 고용 일정을 채울 것')
     return 0
