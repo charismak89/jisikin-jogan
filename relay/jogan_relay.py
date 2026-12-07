@@ -422,14 +422,16 @@ def krx_base(s, ref):
         _base_load()
         if k in _base: return _base[k]
     try:
-        val = krx_close(s, date.fromisoformat(ref))
+        d = date.fromisoformat(ref)
+        val = krx_close(s, d)
+        sure = kr_hours(d).get('src') == 'toss-calendar'   # 달력을 못 받아 기본 시각(09:00~15:30)으로 구한 값은 파일에 남기지 않는다(검수: 틀리면 14일 굳는다)
     except Exception as e:
         log.warning('KRX 종가 %s %s 실패: %s', s, ref, e); return None
     if val is None: return None   # 빈 응답은 기억하지 않는다(일시적일 수 있다)
     with _blk:
         if len(_base) > 3000: _base.clear()
         _base[k] = val
-        _base_save()
+        if sure: _base_save()
     return val
 
 _ckeys_logged = False
@@ -460,7 +462,7 @@ def quotes(syms):
     """응답 시간을 로그에 한 줄 남긴다(주 1회 점검용, 2026-12-07): journalctl -u jogan-relay | grep 'quotes 계산'"""
     t0, nb = time.time(), len(_base)
     try: return _quotes(syms)
-    finally: log.info('quotes 계산 %d종목 %.2fs 새 KRX 종가 %d', len(syms), time.time() - t0, max(0, len(_base) - nb))
+    finally: log.info('quotes 계산 %d종목 %.2fs 새 KRX 종가 약 %d', len(syms), time.time() - t0, max(0, len(_base) - nb))
 
 def _quotes(syms):
     out = {'asof': datetime.now(KST).isoformat(timespec='seconds'), 'items': {}, 'errors': []}
