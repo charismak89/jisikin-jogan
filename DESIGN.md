@@ -16,6 +16,7 @@
 - 바탕은 `bg-bg-2`(옅은 회색), 카드는 `bg-card`(흰색), 행동은 파랑 하나(`bg-brand`)다. 몽타주처럼 면을 색으로 칠하지 않고 얇은 선(`ring-line-2`)과 옅은 채움(`bg-fill`)으로 나눈다.
 - 등락은 `text-up`(빨강), `text-down`(파랑), `text-flat`만 쓴다. 국내 증시 관례다. `negative`(빨강)는 오류와 실패에만 쓴다. 등락과 오류를 같은 토큰으로 칠하지 않는다.
 - 색만으로 뜻을 전하지 않는다. 등락은 부호와 ▲▼, 상태는 점과 글자를 같이 쓴다(`Badge`).
+- 조간에서 올린 토큰: `bg-inverse`(말풍선, 토스트), `bg-scrim`(시트 뒤 어둡게, 검정 40%), `bg-band`와 `band-line`(차트 예상 구간 띠와 경계선). 앱에서 같은 쓰임을 따로 만들지 않는다.
 - 다크는 같은 토큰 이름에 몽타주 다크 값을 덮는다. 테마는 시스템, 라이트, 다크 셋이고, 첫 화면 전에 `index.html` 인라인 스크립트가 `data-theme` 을 정한다.
 
 대비 (WCAG 2.1 AA: 18px 미만 4.5:1, 18px 이상 굵은 글자 3:1)
@@ -24,6 +25,8 @@
 - `text-positive`(초록, 라이트 2.46:1)는 글자에 쓰지 않는다. 점, 아이콘, 옅은 배경(`bg-positive-subtle`)에만 쓴다.
 - 배지(12px) 글자는 모두 `text-fg` 다. 상태 색은 점과 옅은 바탕으로만 나눈다. 색 글자는 옅은 바탕 위에서 4.5:1 이 안 나온다(라이트 brand-fg 4.49).
 - 주 단추는 `bg-brand-btn` 이다. 라이트는 brand.primary, 다크는 brand.heavy 다. 다크 brand.primary(#3385FF) 위 흰 글자는 3.54:1 이다.
+- `text-negative`(3.44:1), `text-cautionary`(2.24:1)도 18px 미만 글자에 쓰지 않는다. 오류 문장은 `text-fg` 글자에 빨강 점이나 아이콘을 붙인다. 삭제 아이콘은 `text-fg` 로 그리고 빨강은 누른 뒤 확인 단계에만 쓴다.
+- 포커스 테두리는 `focus-ring`(불투명 brand) 2px, 간격 2px 이다(전역 `:focus-visible`, 흰 카드 4.83:1, 다크 4.50:1). 입력칸에 `focus:outline-none` 을 쓰지 않는다. 몽타주 `line-brand-strong`(반투명)은 1.92:1 이라 쓰지 않는다.
 - 토큰이나 패키지 버전을 바꾸는 PR 에는 `--report` 결과를 붙인다.
 
 글자 (몽타주 타입 스케일, Tailwind `text-<이름>`)
@@ -42,14 +45,21 @@
 - 본문 최대 폭 1120px. 좌우 여백 16px, 640px 부터 24px. 1024px 부터 2단.
 - 카드: 모서리 16px(`rounded-lg`), 안쪽 여백 20px(640px 부터 24px), 그림자 `shadow-xs`. 단추: 48 / 40 / 32px 높이, 모서리 12 / 10 / 8px(몽타주 Button 규격).
 - 그리드는 `grid-cols-1`(minmax(0,1fr))부터 쓴다. 390px 폭에서 가로 스크롤 0.
+- 휴대폰의 주 조작은 누르는 영역을 44px(`min-h-touch`, `min-w-touch`) 이상으로 둔다. 32px small 단추는 모양을 두고 바깥 여백이나 가상 요소로 영역만 넓힌다.
+- `prefers-reduced-motion` 이면 움직임을 끈다(`index.css` 에 전역 한 덩어리).
 
 컴포넌트 (`web/src/components/ui/`)
 - 있는 것: `Button`(primary, secondary, assistive), `Card`, `CardHeader`, `Badge`, `Tabs`, `Stat`.
 - 새로 만들 때: 몽타주 문서(montage.wanted.co.kr)에서 같은 이름 컴포넌트의 규격(크기, 상태, 이름)을 먼저 찾고 따른다. 없으면 shadcn 구조로 만든다.
 
+Figma
+- 값의 원천은 코드다(2026-12-07 사용자 결정). Figma 파일 「표준 A 디자인 토큰 (코드 사본)」은 원본 `design-standard-a/tokens.json` 을 옮긴 사본이고, Figma 에서 값을 고치지 않는다. 시안에서 새 값이 필요하면 원본 PR 로 토큰을 먼저 더한 뒤 Figma 를 다시 맞춘다(etf-butler `design-standard-a/DESIGN.md` 5절).
+
 ## 2. 이 저장소 값
 
 ### 2-1. 실험실 (표준 A, 2026-11-26, `@montage-ui/theme` 4.4.0)
+
+- 2026-12-07 1절 갱신분(포커스 테두리 `focus-ring` 2px, 누르는 영역 `min-h-touch` 44px, 움직임 줄이기, `text-negative` 작은 글자 금지)은 이 저장소 CSS 에 아직 옮기지 않았다. `labs.css` 의 `:focus-visible` 은 예전 3px `line-brand-strong`(1.92:1)이다. 리디자인 시범(실험실)에서 원본 `index.css` 와 맞춘다. `inverse`, `scrim`, `band`, `band-line` 은 이 저장소 `labs.css` 에서 원본으로 올린 것이라 값이 같다.
 
 파일
 - `web/src/styles/montage.css`: `scripts/gen-tokens.mjs` 생성(표준 A 원본과 같은 스크립트, 같은 결과).
