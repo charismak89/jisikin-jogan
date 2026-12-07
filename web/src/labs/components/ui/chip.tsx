@@ -4,7 +4,8 @@ import { cn } from '../../lib/cn';
 // 칩 두 가지.
 //  Chip: 누르면 켜지고 꺼지는 고르기 칩(그룹, 분류, 거르기). 모양 36px, 누르는 영역은 가상 요소로 44px.
 //    켠 칩은 inverse 바탕(색 하나로만 나누지 않게 글자 굵기도 같이 바뀐다). aria-pressed 로 상태를 읽어 준다.
-//  ValueChip: 라벨과 값 한 쌍을 보여 주기만 하는 칩(누르지 않는다).
+//  ValueChip: 라벨과 값 한 쌍을 보여 주기만 하는 칩(누르지 않는다). 값은 13px 라 등락색(text-up 등)을 주지 않는다.
+//    옅은 바탕 위 13px 색 글자는 4.5:1 이 안 된다. 등락은 부호(+, −)로 전한다(조간 7.9-beta.2 검수).
 export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
   /** 칩 끝 숫자(그룹 안 종목 수 등) */

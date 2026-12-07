@@ -4,18 +4,24 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-30. 2026-12-07 메인 전환 7.9(사용자 결정 "지금 메인 전환", 0-28 시범과 0-29 표준 A 2차를 메인에)
+- `LAB` 조건을 모두 지웠다(lab.ts 플래그는 다음 실험용으로 둔다). versions.json main = labs = 7.9.
+- 지운 옛 분기: Watch 의 직접 만든 AddSheet(포털, Tab 가두기), 옛 그룹 버튼, 옛 빈 목록 글, Feedback 의 옛 Dialog.Portal, 테마 글자 단추, 탭 줄 '실험실 BETA' 단추(맨 아래 줄 '실험실' 링크로 옮김), NowCard '브리핑 보기'와 onBrief prop.
+- labs.css: 옛 3px 반투명 `:focus-visible` 삭제, `[data-lab]` 을 떼어 포커스 테두리와 reduced-motion 이 메인에도 걸린다. labs.html 의 data-lab 삭제.
+- 되돌리기: 이 전환 PR 을 revert 하면 메인이 7.8 화면으로 돌아간다(Pages 1~2분).
+
 ## 0-29. 2026-12-07 표준 A 2차 컴포넌트와 움직임(실험실 7.9-beta.2, 사용자 지시 "컴포넌트 보강과 트렌드 반영 뒤 실험실 한 번 더, 그다음 메인 전환")
 - 원본: etf-butler PR 36(design-standard-a 컴포넌트 11종, 모션 토큰). 실험실에는 `web/src/labs/components/ui/` 로 같은 글을 복사했다. 원본을 고치면 여기도 맞춘다.
 - 바뀐 것(모두 `LAB` 뒤, 메인 7.8 그대로): 단추와 칩 누름 반응, 탭 내용 나타남, 관심 그룹 Chip, 종목 추가와 의견 창을 표준 Sheet(아래에서 올라옴)로, 검색과 의견 입력칸 Input과 Textarea, 의견 보낸 결과는 토스트, 빈 그룹 EmptyState, 시세 갱신 줄 StatusDot(실시간 점), 관심 현재가와 첫 카드 큰 숫자 시세 깜빡임(Tick), 요약 카드 신호 ValueChip, 불러오는 중 Skeleton, 종목 전망 구간 기준 Disclosure, 테마 IconButton.
 - 바뀌지 않은 것: ChartSheet(차트 크게 보기, 뒤로가기 연동이 있어 그대로), 관심 표(표 구조 유지, ListRow 는 쓰지 않음), 브리핑 본문.
-- 메인 전환 PR 에서 할 일: 0-28 남은 일과 같다. 더해서 Watch.tsx 의 옛 AddSheet 와 `AddBox`, `AddInput` 분기, Feedback.tsx 의 옛 Dialog.Portal 분기를 지운다. 되돌리기는 전환 PR 을 revert 하면 메인이 7.8 로 돌아간다.
+- 2026-12-07 메인 전환 완료(0-30).
 - Figma 2차 컴포넌트는 아직 못 넣었다. 2026-12-07 Figma MCP 호출이 Starter 월 한도에 걸렸다. 한도가 풀리면 etf-butler `design-standard-a/figma/` foundations.js(motion 변수, up-subtle)와 components-2.js 를 돌린다(그쪽 DESIGN.md 5절).
 
 ## 0-28. 2026-12-07 리디자인 시범(실험실 7.9-beta.1, 디자인 프로젝트 3단계, 사용자 결정 "앱 화면만, 브리핑 본문은 스타일까지, 실험실 먼저")
 - 바뀐 것(모두 `LAB` 뒤라 메인 7.8 화면은 그대로): 탭 줄 sticky와 네 칸 같은 폭 44px, '메인으로'를 실험실 띠로, 테마는 아이콘 단추, 첫 카드 '브리핑 보기' 삭제(요약 카드 단추 하나로), 종목 칸 선택 테두리 brand, 기준 0% 글자 겹침 피하기, 20거래일 범례 견본과 적중 문장, 관심 '+ 추가' primary와 그룹 종목 수 알약, 12px 빨강 오류 글자를 text-fg와 빨강 점으로, 포커스 테두리 2px focus-ring과 움직임 줄이기(`<html data-lab>` 에만).
 - 브리핑 본문(template-v5.html, render.py, labs/brief.css)은 이번에 바꾸지 않았다. brief.css 포커스는 이미 불투명 brand 2px 이다.
 - Figma 시안: 표준 A 파일(OhbWOQKCGB281Y6XNL8IzO) 「조간 시안 7.9 (2026-12-07)」 페이지, 현재와 시안 6행. 전체 화면을 편집 가능한 층으로 가져오는 html_to_figma 는 이 클라우드 환경에서 mcp.figma.com POST 가 프록시 403 으로 막혀 못 썼다.
-- 남은 일: 사용자가 `/labs/` 를 보고 메인 전환 여부 결정. 전환 PR 에서 `LAB` 조건 삭제, `labs.css` 의 예전 `:focus-visible` 삭제와 `[data-lab]` 떼기, versions.json main = labs.
+- 2026-12-07 메인 전환 완료(0-30).
 
 ## 0-27. 2026-12-04 발행 목록 일치 검사와 실제 환경변수 시험(사용자 요청 "하네스 교훈 반영", 출처 etf-butler 2026-12-04, PR #137)
 - `pathcheck.py`: publish.py `PUBLISH_PATHS`, RUNBOOK.md 8절 '발행 대상:' 줄, .gitignore 를 대조한다. CI check / render 와 pr_merge.sh 기본 테스트가 돌린다. 발행 파일을 더하거나 빼면 두 곳을 같이 고친다.

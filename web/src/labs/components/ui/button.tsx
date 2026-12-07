@@ -2,13 +2,10 @@ import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/cn';
-import { LAB } from '../../lab';
 
 // 몽타주 Button 규격: large 48px, medium 40px, small 32px, 모서리 12/10/8px.
 const buttonVariants = cva(
-  // 실험실(7.9-beta.2): 표준 A 2차의 누름 반응(98%, 110ms). 메인 전환 PR 에서 LAB 조건을 지운다
-  cn('inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-semibold disabled:pointer-events-none disabled:bg-fill disabled:text-fg-disabled',
-    LAB ? 'transition-[background-color,color,scale] duration-(--motion-fast) ease-standard active:scale-[0.98]' : 'transition-colors'),
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-semibold transition-[background-color,color,scale] duration-(--motion-fast) ease-standard active:scale-[0.98] disabled:pointer-events-none disabled:bg-fill disabled:text-fg-disabled',
   {
     variants: {
       variant: {

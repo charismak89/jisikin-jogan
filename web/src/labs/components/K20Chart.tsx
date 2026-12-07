@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DayData, DayOhlc } from '../../types'
 import { md, nf, sg } from '../../lib/fmt'
-import { Card, CardHeader, Cap } from './ui/card'
+import { Card, CardHeader } from './ui/card'
 import { tone } from '../lib/tone'
 import { ChartSheet } from './ChartSheet'
 import { ZoomButton } from './ui/zoom-button'
-import { LAB } from '../lab'
 
 /** 코스피 일봉(중계기 /v1/kospi-daily, 2026-11-27, 같은 날 메인 전환). 오늘 봉이 장중에 바뀌니 화면이 보일 때 1분마다 다시 받는다 */
 function useKospiDaily(relay: string | null) {
@@ -90,7 +89,7 @@ export function K20Chart({ data }: { data: DayData }) {
           </div>
         )}
       </div>
-      {LAB ? <Legend candle={useC} cap={data.k20.cap} /> : <Cap>{useC ? '봉 일봉' : '선 종가'} · 막대 아침 전망(노랑 오늘) · 점 시초가(속 찬 점 적중) · {data.k20.cap}</Cap>}
+      <Legend candle={useC} cap={data.k20.cap} />
     </Card>
   )
 }
