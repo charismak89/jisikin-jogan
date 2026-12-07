@@ -6,7 +6,6 @@ import { tone } from '../lib/tone'
 import { ChartSheet } from './ChartSheet'
 import { ZoomButton } from './ui/zoom-button'
 import { Disclosure } from './ui/disclosure'
-import { LAB } from '../lab'
 
 /** 코스피 일봉(중계기 /v1/kospi-daily, 2026-11-27, 같은 날 메인 전환). 오늘 봉이 장중에 바뀌니 화면이 보일 때 1분마다 다시 받는다 */
 function useKospiDaily(relay: string | null) {
@@ -57,7 +56,7 @@ export function K20Chart({ data }: { data: DayData }) {
     const r = svgRef.current!.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width
     setTip(Math.max(0, Math.min(rows.length - 1, Math.round((sx - L) / ((W - L - R) / (rows.length - 1))))))
   }
-  // R3(실험실 7.10-beta.1, LAB): 손가락이나 마우스 없이도 날짜별 값을 본다. 차트 칸에 Tab 으로 들어와 좌우 화살표로 옮긴다(UW 데이터 시각화 가이드)
+  // R3(7.10): 손가락이나 마우스 없이도 날짜별 값을 본다. 차트 칸에 Tab 으로 들어와 좌우 화살표로 옮긴다(UW 데이터 시각화 가이드)
   const onKey = (ev: React.KeyboardEvent) => {
     const last = rows.length - 1, cur = tip ?? last
     const next = ev.key === 'ArrowLeft' ? Math.max(0, cur - 1) : ev.key === 'ArrowRight' ? Math.min(last, tip == null ? last : cur + 1)
@@ -73,9 +72,9 @@ export function K20Chart({ data }: { data: DayData }) {
       <CardHeader title="코스피 20거래일 · 예측 기록" aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
       {big && <ChartSheet onClose={closeBig} spec={{ kind: 'k20', title: '코스피 20거래일과 예측 기록', rows, ohlc: useC ? rows.map((r) => daily[r.date]).filter(Boolean) as DayOhlc[] : null,
         note: `${useC ? '봉은 코스피 일봉' : '선은 종가'}, 회색 막대는 그날 아침 예상 구간(띠 색이 오늘), 점은 실제 시초가(초록: 구간 안)` }} />}
-      <div className="relative rounded-sm" {...(LAB ? { tabIndex: 0, role: 'group', 'aria-label': `코스피 최근 ${closes.length}거래일 종가와 예상 구간 차트. 좌우 화살표로 날짜를 옮깁니다`, onKeyDown: onKey, onBlur: () => setTip(null) } : {})}>
-        {LAB && <span className="sr-only" aria-live="polite">{t ? tipText(t) : ''}</span>}
-        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="viz block w-full touch-pan-y" role={LAB ? undefined : 'img'} aria-hidden={LAB || undefined} onPointerMove={onMove} onPointerDown={LAB ? onMove : undefined} onPointerLeave={(ev) => { if (!LAB || ev.pointerType === 'mouse') setTip(null) }}
+      <div className="relative rounded-sm" {...({ tabIndex: 0, role: 'group', 'aria-label': `코스피 최근 ${closes.length}거래일 종가와 예상 구간 차트. 좌우 화살표로 날짜를 옮깁니다`, onKeyDown: onKey, onBlur: () => setTip(null) })}>
+        <span className="sr-only" aria-live="polite">{t ? tipText(t) : ''}</span>
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="viz block w-full touch-pan-y" aria-hidden onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') setTip(null) }}
           aria-label={`코스피 최근 ${closes.length}거래일 종가와 회차별 예상 구간, 실제 시초가`}>
           {grid.map((g) => <g key={g}><line x1={L} x2={W - 2} y1={Y(g)} y2={Y(g)} stroke="var(--mt-line-neutral-primary)" />
             <text x={L - 6} y={Y(g) + 3.5} textAnchor="end" fontSize={9} fill="var(--mt-foreground-neutral-secondary)">{nf(g, 0)}</text></g>)}
@@ -104,8 +103,7 @@ export function K20Chart({ data }: { data: DayData }) {
         )}
       </div>
       <Legend candle={useC} cap={data.k20.cap} />
-      {/* R3(LAB): 차트 옆에 같은 값을 표로 둔다. 화면 읽기와 정확한 숫자 확인용. 최근 날짜가 위 */}
-      {LAB && (
+      {/* R3: 차트 옆에 같은 값을 표로 둔다. 화면 읽기와 정확한 숫자 확인용. 최근 날짜가 위 */}
         <Disclosure summary="표로 보기" className="mt-2">
           <div className="overflow-x-auto">
             <table className="num w-full text-right text-label2 text-fg">
@@ -126,7 +124,6 @@ export function K20Chart({ data }: { data: DayData }) {
             </table>
           </div>
         </Disclosure>
-      )}
     </Card>
   )
 }
