@@ -112,7 +112,7 @@ export class Live {
           const k = this.S[e.key].krx || (this.S[e.key].krx = { pts: [], open: null })
           k.last = (it.last / e.prev - 1) * 100
         })
-        this.emit()   // 현재가는 장중 그래프(/v1/intraday)를 기다리지 않고 먼저 그린다(2026-12-07 성능)
+        if (now() <= D.t_close + 6e4) this.emit()   // 장중에는 현재가를 장중 그래프(/v1/intraday)보다 먼저 그린다(2026-12-07 성능). 마감 뒤에는 종가를 1분봉에서 읽으니 기다린다(검수)
       }))
     }
     return Promise.all(jobs).then(() => { this.krxOK = true }, () => { this.krxOK = false })
