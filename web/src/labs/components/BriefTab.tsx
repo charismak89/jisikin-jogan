@@ -30,7 +30,7 @@ export function BriefTab({ data }: { data: DayData }) {
     <div>
       <div className={`mb-3 flex ${LAB ? 'justify-between' : 'justify-end'}`}>
         {/* 7.12-beta.1: 브리핑 본문 전체가 AI 작성이라는 표시(앱인토스 정책 2-4) */}
-        {LAB && <Badge tone="brand">AI 작성 · 공개 자료 기반</Badge>}
+        {LAB && <Badge tone="brand">AI 작성, 공개 자료 기반</Badge>}
         <Button variant="assistive" size="small" onClick={toggle}>{open ? '전부 접기' : '전부 펼치기'}</Button>
       </div>
       <div ref={host} />

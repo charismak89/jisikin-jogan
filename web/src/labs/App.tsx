@@ -81,7 +81,7 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
     <Card aria-label="오늘 브리핑 요약">
       <div className="mb-2 flex items-baseline justify-between gap-2">
         {/* 7.12-beta.1(앱인토스 대비, 2026-12-08): AI 가 쓴 카드에 배지(앱인토스 서비스 오픈 정책 2-4 생성형 AI 표시) */}
-        <h2 className="flex items-center gap-2 text-headline1 font-bold text-fg">오늘 브리핑 요약{LAB && <Badge tone="brand">AI 작성</Badge>}</h2>
+        <h2 className="flex items-center gap-2 text-headline1 font-bold text-fg">오늘 브리핑 요약{LAB && <Badge tone="brand"><span className="sr-only">, </span>AI 작성</Badge>}</h2>
         <span className="text-caption1 text-fg-2">{md(data.issue)} 07:45</span>
       </div>
       <ol className="space-y-2.5">
