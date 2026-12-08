@@ -20,6 +20,8 @@ import { Loading } from './components/ui/skeleton'
 import { Disclosure } from './components/ui/disclosure'
 import { ValueChip } from './components/ui/chip'
 import { ToastProvider } from './components/ui/toast'
+import { Badge } from './components/ui/badge'
+import { LAB } from './lab'
 
 // 2026-11-27 메인 전환 뒤 메인(vite 기본 모드)과 실험실(--mode labs)이 이 앱을 같이 쓴다. 실험실에서만 띠와 '메인으로'를 보인다
 const IS_LABS = import.meta.env.MODE === 'labs'
@@ -78,7 +80,8 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
   return (
     <Card aria-label="오늘 브리핑 요약">
       <div className="mb-2 flex items-baseline justify-between gap-2">
-        <h2 className="text-headline1 font-bold text-fg">오늘 브리핑 요약</h2>
+        {/* 7.12-beta.1(앱인토스 대비, 2026-12-08): AI 가 쓴 카드에 배지(앱인토스 서비스 오픈 정책 2-4 생성형 AI 표시) */}
+        <h2 className="flex items-center gap-2 text-headline1 font-bold text-fg">오늘 브리핑 요약{LAB && <Badge tone="brand"><span className="sr-only">, </span>AI 작성</Badge>}</h2>
         <span className="text-caption1 text-fg-2">{md(data.issue)} 07:45</span>
       </div>
       <ol className="space-y-2.5">
@@ -145,6 +148,8 @@ export default function App() {
             <ThemeButton />
           </div>
         </header>
+        {/* 7.12-beta.1: 첫 화면 위 한 줄 면책과 AI 고지(앱인토스 선례 '내일 주가 미리보기'와 같은 자리) */}
+        {LAB && <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요. 범위와 요약은 Claude(AI)가 공개 자료로 계산하고 씁니다.</p>}
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
           !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
@@ -174,7 +179,7 @@ export default function App() {
                 <div className="space-y-4">
                   <K20Chart data={data} />
                   <Market data={data} />
-                  {data.stock_note && <Disclosure summary="종목 전망 구간 기준" className="px-2">{data.stock_note}</Disclosure>}
+                  {data.stock_note && <Disclosure summary={LAB ? '시초가 범위 계산 방법' : '종목 전망 구간 기준'} className="px-2">{data.stock_note}</Disclosure>}
                 </div>
               </div>
             </TabsContent>
