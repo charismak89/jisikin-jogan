@@ -140,7 +140,7 @@ export default function App() {
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-headline1 font-bold tracking-tight text-fg">{TOSS ? "개장 전 3분" : "지식인 조간"}</div>
+            <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
             {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {data.date_label}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
@@ -190,7 +190,7 @@ export default function App() {
             <TabsContent value="brief"><BriefTab data={data} /></TabsContent>
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
-            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
+            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
             {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
             : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
           </Tabs>
@@ -212,7 +212,7 @@ function AiNotice() {
   return (
     <div role="note" className="mb-3 rounded-md border border-line bg-card px-3 py-3">
       <p className="text-body2 font-semibold text-fg">AI가 계산하고 쓴 정보예요</p>
-      <p className="mt-1 text-caption1 leading-relaxed text-fg-2">시초가 범위와 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중 기록을 같이 보세요.</p>
+      <p className="mt-1 text-caption1 leading-relaxed text-fg-2">시초가 범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중 기록을 같이 보세요.</p>
       <Button size="small" variant="secondary" className="mt-2" onClick={ok}>확인했어요</Button>
     </div>
   )

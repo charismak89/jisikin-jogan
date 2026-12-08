@@ -58,10 +58,10 @@ REF_ORDER = ['TSM', 'DRAM', 'ANT', 'EWY']
 REF_RELAY = ['TSM', 'DRAM', 'ANT']
 # 대시보드 '간밤 시장'(3×3)과 지난 회차 화면 타일
 MARKET_ORDER = ['K200N', 'SOX', 'USDKRW', 'NVDA', 'MU', 'TSM', 'DRAM', 'ANT', 'EWY']
-DOMESTIC_ORDER = ['005930', '000660', '402340', '009150', '0167A0', '442580']
+DOMESTIC_ORDER = ['005930', '000660', '0167A0', '442580']
 KPI_ORDER = ['KOSPI', 'SOX', '005930', '000660']
 STATE_KEYS = ['KOSPI', 'KOSDAQ', 'SOX', 'NVDA', 'MU', 'EWY', 'SKHY', 'K200F', 'USDKRW',
-              '005930', '000660', '402340', '009150', '0167A0', '442580']
+              '005930', '000660', '0167A0', '442580']
 DECIMALS = {k: 0 for k in DOMESTIC_ORDER}
 DECIMALS.update({'USDKRW': 2})
 

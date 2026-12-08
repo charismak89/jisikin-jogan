@@ -2,7 +2,7 @@
  "schema": 1,
  "note": "필드별 데이터 경로 등록부. 위에서부터 시도한다. status: primary(1순위) · fallback(1순위 실패 때) · candidate(검증 전 대안 — 주간 점검이 시험) · degraded(고장 이력, 대조용만) · dead(쓰지 말 것). 루틴은 primary·fallback 만 쓰고, 연속 누락 필드는 다음 루트를 1회 더 시도한다. candidate 를 올리거나 내리는 일은 토요일 주간 점검이 시험 결과와 함께 제안하고 사용자가 승인한다(WEEKLY.md 2-1). 바꾸면 verified 날짜와 note 를 고친다.",
  "groups": [
-  {"id": "kr_close", "label": "국내 6종 종가", "fields": ["prices.005930.close", "prices.000660.close", "prices.402340.close", "prices.009150.close", "prices.0167A0.close", "prices.442580.close"],
+  {"id": "kr_close", "label": "국내 4종 종가", "fields": ["prices.005930.close", "prices.000660.close", "prices.0167A0.close", "prices.442580.close"],
    "routes": [
     {"id": "relay", "status": "primary", "how": "fetch_relay.py → /v1/daily kr.<코드>.close (KRX 1분봉 15:31 봉 종가)", "verified": "2026-10-21", "note": "10/16·10/20 6종 모두 회차 값과 일치. ETF 2종은 complete=false 가 늘 붙지만 값은 맞았다"},
     {"id": "hankyung", "status": "fallback", "how": "https://markets.hankyung.com/stock/<코드> — '장마감' 표기 확인", "verified": "2026-10-21", "note": "중계기와 대조용 2순위"},
