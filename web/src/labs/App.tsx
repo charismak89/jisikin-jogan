@@ -140,7 +140,7 @@ export default function App() {
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-headline1 font-bold tracking-tight text-fg">지식인 조간</div>
+            <div className="text-headline1 font-bold tracking-tight text-fg">{TOSS ? "개장 전 3분" : "지식인 조간"}</div>
             {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {data.date_label}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
@@ -151,6 +151,7 @@ export default function App() {
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
         <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
+        {TOSS && <AiNotice />}
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
           !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
@@ -199,4 +200,20 @@ export default function App() {
   )
   // 7.9-beta.2: 토스트(의견 보내기 결과 등)는 화면에 하나만 뜬다
   return <ToastProvider>{page}</ToastProvider>
+}
+
+// 앱인토스 정책 2-4(생성형 AI 사전 고지): 미니앱 첫 진입 때 한 번만 보이는 안내. 바텀시트는 진입 즉시 띄우지 말라는 규칙이 있어 화면 안 카드로 둔다.
+// 확인을 누르면 이 기기에 기억한다(localStorage). 메인과 실험실 빌드에서는 TOSS 가 상수 false 라 빠진다.
+const AI_OK = 'pm3-ai-notice'
+function AiNotice() {
+  const [show, setShow] = useState(() => { try { return localStorage.getItem(AI_OK) !== '1' } catch { return true } })
+  if (!show) return null
+  const ok = () => { try { localStorage.setItem(AI_OK, '1') } catch { /* 저장 불가 */ } setShow(false) }
+  return (
+    <div role="note" className="mb-3 rounded-md border border-line bg-card px-3 py-3">
+      <p className="text-body2 font-semibold text-fg">AI가 계산하고 쓴 정보예요</p>
+      <p className="mt-1 text-caption1 leading-relaxed text-fg-2">시초가 범위와 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중 기록을 같이 보세요.</p>
+      <Button size="small" variant="secondary" className="mt-2" onClick={ok}>확인했어요</Button>
+    </div>
+  )
 }
