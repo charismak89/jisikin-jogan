@@ -21,7 +21,6 @@ import { Disclosure } from './components/ui/disclosure'
 import { ValueChip } from './components/ui/chip'
 import { ToastProvider } from './components/ui/toast'
 import { Badge } from './components/ui/badge'
-import { LAB } from './lab'
 
 // 2026-11-27 메인 전환 뒤 메인(vite 기본 모드)과 실험실(--mode labs)이 이 앱을 같이 쓴다. 실험실에서만 띠와 '메인으로'를 보인다
 const IS_LABS = import.meta.env.MODE === 'labs'
@@ -81,7 +80,7 @@ function Summary({ data, onBrief }: { data: DayData; onBrief: () => void }) {
     <Card aria-label="오늘 브리핑 요약">
       <div className="mb-2 flex items-baseline justify-between gap-2">
         {/* 7.12-beta.1(앱인토스 대비, 2026-12-08): AI 가 쓴 카드에 배지(앱인토스 서비스 오픈 정책 2-4 생성형 AI 표시) */}
-        <h2 className="flex items-center gap-2 text-headline1 font-bold text-fg">오늘 브리핑 요약{LAB && <Badge tone="brand"><span className="sr-only">, </span>AI 작성</Badge>}</h2>
+        <h2 className="flex items-center gap-2 text-headline1 font-bold text-fg">오늘 브리핑 요약<Badge tone="brand"><span className="sr-only">, </span>AI 작성</Badge></h2>
         <span className="text-caption1 text-fg-2">{md(data.issue)} 07:45</span>
       </div>
       <ol className="space-y-2.5">
@@ -148,8 +147,8 @@ export default function App() {
             <ThemeButton />
           </div>
         </header>
-        {/* 7.12-beta.1: 첫 화면 위 한 줄 면책과 AI 고지(앱인토스 선례 '내일 주가 미리보기'와 같은 자리) */}
-        {LAB && <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요. 범위와 요약은 Claude(AI)가 공개 자료로 계산하고 씁니다.</p>}
+        {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
+        <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
           !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
@@ -179,7 +178,7 @@ export default function App() {
                 <div className="space-y-4">
                   <K20Chart data={data} />
                   <Market data={data} />
-                  {data.stock_note && <Disclosure summary={LAB ? '시초가 범위 계산 방법' : '종목 전망 구간 기준'} className="px-2">{data.stock_note}</Disclosure>}
+                  {data.stock_note && <Disclosure summary={'시초가 범위 계산 방법'} className="px-2">{data.stock_note}</Disclosure>}
                 </div>
               </div>
             </TabsContent>
@@ -188,7 +187,7 @@ export default function App() {
             <TabsContent value="brief"><BriefTab data={data} /></TabsContent>
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
-            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">전망과 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
+            <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
             <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>
           </Tabs>
         )}
