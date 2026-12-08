@@ -54,8 +54,8 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
 const addDays = (s: string, n: number) => { const d = toD(s); d.setUTCDate(d.getUTCDate() + n); return iso(d) }
 const dow = (s: string) => toD(s).getUTCDay()
 const monday = (s: string) => addDays(s, -((dow(s) + 6) % 7))
-/** 그달 몇째 주인지(월요일이 든 달 기준) */
-const weekLabel = (mon: string) => { const d = toD(mon); return `${d.getUTCMonth() + 1}월 ${Math.floor((d.getUTCDate() - 1) / 7) + 1}주차` }
+// 주차는 그 주 목요일이 든 달 기준(12/7~11 은 목요일 12/10 이라 12월 2주차, 11/30~12/4 는 12월 1주차)
+const weekLabel = (mon: string) => { const d = toD(mon); d.setUTCDate(d.getUTCDate() + 3); return `${d.getUTCMonth() + 1}월 ${Math.floor((d.getUTCDate() - 1) / 7) + 1}주차` }
 
 /** 그달 1일, 달 이동 */
 const month1 = (s: string) => s.slice(0, 8) + '01'
@@ -135,7 +135,7 @@ export function Schedule({ data }: { data: DayData }) {
   const goMonth = (n: number) => { const m = addMonths(ym, n); setYm(m); setSel(m === month1(today) ? today : m) }
   const setView = (m: 'week' | 'month') => {
     setMode(m)
-    if (m === 'month') { const base = thisWeek ? today : mon; setYm(month1(base)); setSel(base) }
+    if (m === 'month') { const base = thisWeek ? today : mon; setYm(month1(thisWeek ? today : addDays(mon, 3))); setSel(base) }
     else setMon(monday(sel))
   }
 
