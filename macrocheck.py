@@ -64,6 +64,7 @@ def check_extra(doc):
     bad, items = [], doc.get('items')
     if not isinstance(items, list) or not items: return ['%s items 가 비었음' % XFN]
     for i, e in enumerate(items):
+        if not isinstance(e, dict): bad.append('%s %d번 항목이 객체가 아님' % (XFN, i + 1)); continue
         w = '%s %d번(%s %s)' % (XFN, i + 1, e.get('kind'), e.get('date'))
         if e.get('kind') not in XK: bad.append(w + ' kind 가 BOJ, MSCI, EVENT 가 아님'); continue
         if not e.get('title'): bad.append(w + ' title 없음')
@@ -71,10 +72,10 @@ def check_extra(doc):
         if 'unverified' in e and not isinstance(e['unverified'], bool): bad.append(w + ' unverified 는 true/false')
         try:
             d = e.get('date', '')
-            if not D_RE.fullmatch(d): raise ValueError
+            if not isinstance(d, str) or not D_RE.fullmatch(d): raise ValueError
             date.fromisoformat(d)
             if 'end' in e:
-                if not D_RE.fullmatch(e['end']) or date.fromisoformat(e['end']) < date.fromisoformat(d): raise ValueError
+                if not isinstance(e['end'], str) or not D_RE.fullmatch(e['end']) or date.fromisoformat(e['end']) < date.fromisoformat(d): raise ValueError
         except ValueError: bad.append(w + ' date, end 형식이나 순서가 틀림')
     if not bad and [e['date'] for e in items] != sorted(e['date'] for e in items): bad.append(XFN + ' 항목이 날짜순이 아님')
     return bad
@@ -96,6 +97,10 @@ def selftest():
              ('2027-11-10 08:30', '2027-11-10 22:30'),   # 끝난 뒤 CPI
              ('2027-10-27', '2027-10-27')]               # 시각 없음
     bad = ['%s → %s (기대 %s)' % (a, to_kst(a), b) for a, b in cases if to_kst(a) != b]
+    ok = {'kind': 'BOJ', 'date': '2027-01-22', 'title': 't', 'src': 'https://x'}
+    xcases = [([ok], 0), ([dict(ok, kind='ECB')], 1), ([dict(ok, end='2027-01-20')], 1), ([dict(ok, date=20270122)], 1),
+              (['문자열'], 1), ([dict(ok, date='2027-02-01'), ok], 1), ([dict(ok, unverified='y')], 1)]
+    bad += ['check_extra %r 오류 %d건(기대 %d)' % (it, len(check_extra({'items': it})), n) for it, n in xcases if (len(check_extra({'items': it})) > 0) != (n > 0)]
     print('MACROCHECK TEST ' + ('PASS' if not bad else 'FAIL — ' + '; '.join(bad)))
     return 1 if bad else 0
 
@@ -107,6 +112,7 @@ def main():
     bad = check(doc)
     try: xdoc = json.load(io.open(XFN, encoding='utf-8'))
     except FileNotFoundError: xdoc = None
+    except ValueError as x: print('MACROCHECK FAIL — %s JSON 오류(%s)' % (XFN, x)); return 1
     if xdoc is not None: bad += check_extra(xdoc)
     if bad:
         print('MACROCHECK FAIL — ' + '; '.join(bad[:10])); return 1
