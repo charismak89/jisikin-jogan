@@ -2,7 +2,7 @@
 // 토스증권(주 단위 줄 + 날짜별 목록 + 분류 칩), 앤트위키(분류, 출처 표기), 네이버(MY 종목만)를 참고해 줄였다.
 //  - 시장 일정: 휴장(holidays.json), 장 시간 변경(market_hours.json), 코스피200 만기(둘째 목요일, 휴장이면 앞 영업일). 회차가 이미 쓰는 파일이다.
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
-//  - 해외 일정(2026-12-08 실험실, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
+//  - 해외 일정(2026-12-08, 7.13 메인 전환, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
 import type { DayData } from '../types'
@@ -12,14 +12,13 @@ import { Card, Cap } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
 import { isKr, loadStore } from './Watch'
-import { LAB } from './lab'
 
 type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO' | 'EVT'
 interface Ev { date: string; kind: Kind; title: string; name?: string; code?: string; rcept_no?: string; approx?: boolean; time?: string; note?: string; src?: string; srcL?: string }
 type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div' | 'evt'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
-const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당'], ...(LAB ? [['evt', '행사'] as [Filter, string]] : [])]
+const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당'], ['evt', '행사']]
 const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : f === 'evt' ? k === 'EVT' : k === 'DIV')
 // 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색, 행사는 더 흐린 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
 const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2', EVT: 'bg-fg-3' }
@@ -36,7 +35,7 @@ function macroEvents(j: { items?: Macro[] }): Ev[] {
   })
 }
 interface Extra { kind: string; date: string; end?: string; title: string; note?: string; src?: string; unverified?: boolean }
-/** event_calendar.json(실험실) → 일정. 일본은행은 경제, MSCI 는 시장, 행사는 행사 분류. 기간 행사는 첫날에만 '~끝날'로 둔다 */
+/** event_calendar.json → 일정. 일본은행은 경제, MSCI 는 시장, 행사는 행사 분류. 기간 행사는 첫날에만 '~끝날'로 둔다 */
 const XK: Record<string, [Kind, string]> = { BOJ: ['ECO', '일본은행 일정'], MSCI: ['MKT', 'MSCI 일정'], EVENT: ['EVT', '행사 공식 사이트'] }
 function extraEvents(j: { items?: Extra[] }): Ev[] {
   return (j.items || []).flatMap((x) => {
@@ -73,8 +72,8 @@ function marketEvents(hol: Record<string, string>, hrs: Record<string, { open: s
     while (isHol(e)) e = addDays(e, -1)
     const mm = toD(e).getUTCMonth() + 1
     if (e >= from && e <= to) out.push({ date: e, kind: 'MKT', title: [3, 6, 9, 12].includes(mm) ? '코스피200 선물, 옵션 동시 만기' : '코스피200 옵션 만기',
-      // 6월, 12월 만기 다음 매매일에 코스피200 정기변경이 반영된다(2026-12-08 실험실)
-      note: LAB && (mm === 6 || mm === 12) ? '다음 매매일 코스피200 정기변경' : undefined })
+      // 6월, 12월 만기 다음 매매일에 코스피200 정기변경이 반영된다(2026-12-08, 7.13)
+      note: mm === 6 || mm === 12 ? '다음 매매일 코스피200 정기변경' : undefined })
   }
   return out
 }
@@ -101,7 +100,7 @@ export function Schedule({ data }: { data: DayData }) {
   useEffect(() => {
     let dead = false
     const j = (p: string) => fetch(site(p), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-    Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json'), LAB ? j('event_calendar.json') : Promise.resolve({})]).then(([h, m, x, y]) => {
+    Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json'), j('event_calendar.json')]).then(([h, m, x, y]) => {
       if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x), ...extraEvents(y)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')))
     })
     return () => { dead = true }

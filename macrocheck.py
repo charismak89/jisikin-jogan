@@ -12,7 +12,7 @@
   서머타임은 zoneinfo(America/New_York)가 계산한다. 손으로 시차를 넣지 않는다.
 결과: MACROCHECK PASS / FAIL 한 줄과 이유. 마지막 일정이 60일 안이면 '다음 해 일정 채울 것' 경고(실패 아님).
 
-event_calendar.json(2026-12-08, 실험실 일정탭 전용, 일본은행, MSCI 리뷰, 반도체 행사)도 같이 검사한다.
+event_calendar.json(2026-12-08, 일정탭, 일본은행, MSCI 리뷰, 반도체 행사)도 같이 검사한다.
   kind 는 BOJ, MSCI, EVENT. date(현지 날짜), end(있으면 date 이후), title, src(https), unverified(있으면 true/false).
   주간 4주 대조 대상이 아니다(앞으로 28일 목록에 넣지 않는다). 연 1회 채우고, 마지막 일정이 60일 안이면 경고한다.
 """
