@@ -4,6 +4,13 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-42. 2026-12-08 앱인토스 SDK 연결(premarket-3min.ait), 메인과 실험실 7.15(화면 변화 없음)
+- `cd web && npm run build:toss` 가 vite 빌드 뒤 `ait build` 로 `web/premarket-3min.ait` 를 만든다(gitignore). 설정은 `web/apps-in-toss.config.ts`(appName premarket-3min, 내비게이션 바, 라이트). SDK 는 devDependencies 의 @apps-in-toss/web-framework 3.12.2 이고 런타임 import 는 없다(CLI 만 씀).
+- 미니앱에서만: 첫 진입 AI 안내 카드(확인하면 localStorage `pm3-ai-notice` 로 다시 안 보임, 바텀시트 금지 규칙 때문에 화면 안 카드), 제목 "개장 전 3분".
+- KK 콘솔 진행(12/8): 앱 등록, 기본 정보(부제, 상세 설명, 카테고리 금융 > 투자 > 종목, 시장 정보, 로고) 임시저장까지. 남은 필수: 앱 번들 업로드, 출시 노트, 앱 검색 키워드, 토스앱 테스트 1회, 검토 요청.
+- 중계기 CORS(KK가 VM에서): `/etc/jogan-relay.env` 의 ALLOW_ORIGINS 에 `https://premarket-3min.web.tossmini.com`, `https://premarket-3min.private-web.tossmini.com` 추가 뒤 재시작. 안 하면 미니앱의 실시간 차트와 수급만 비고, day.json(Pages)은 그대로 읽힌다.
+- 확인 안 함: 실제 토스 앱 안 동작(뒤로가기, 내비게이션 바, 데이터 읽기). 밤 카드가 어두운 남색인 것이 "라이트 모드" 검수에 걸리는지.
+
 ## 0-41. 2026-12-08 앱인토스 빌드 모드(toss), 메인과 실험실 7.14(화면 변화 없음, 빌드 변경 표시)
 - `cd web && npm run build:toss` 가 web/dist-toss 에 미니앱 번들을 만든다(gitignore, 저장소에 올리지 않는다). 진입 파일 web/toss.html, 플래그 web/src/labs/toss.ts 의 TOSS.
 - toss 모드에서 끄는 것: 관심 탭, 의견 버튼, 테마 단추(라이트 고정), 지난 회차와 실험실 링크, DART 종목 일정. 핀치 줌 끔. 데이터는 GitHub Pages 절대 주소로 읽는다.
