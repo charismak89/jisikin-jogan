@@ -7,9 +7,9 @@
 ## 0-39. 2026-12-08 앱인토스 빌드 모드(toss), 메인과 실험실 7.13(화면 변화 없음, 빌드 변경 표시)
 - `cd web && npm run build:toss` 가 web/dist-toss 에 미니앱 번들을 만든다(gitignore, 저장소에 올리지 않는다). 진입 파일 web/toss.html, 플래그 web/src/labs/toss.ts 의 TOSS.
 - toss 모드에서 끄는 것: 관심 탭, 의견 버튼, 테마 단추(라이트 고정), 지난 회차와 실험실 링크, DART 종목 일정. 핀치 줌 끔. 데이터는 GitHub Pages 절대 주소로 읽는다.
-- 실시간 차트 스위치: `VITE_TOSS_LIVE=perp npm run build:toss` 면 토스 중계기를 부르지 않고 해외 추종가만 쓴다(정책 문의 결과가 나쁠 때 대비).
-- 확인한 것: 390px 로 열어 탭 3개(대시보드, 일정, 브리핑), data-theme light, 외부 링크는 일정 탭의 FOMC, CPI 공식 일정 2개뿐. 메인과 실험실 uicheck 통과.
-- 남은 것: 콘솔에 앱 등록(KK, appName) 뒤 SDK 연결(@apps-in-toss/web-framework, apps-in-toss.config.ts, 내비게이션 바, 뒤로가기, 첫 진입 AI 안내 1회), 중계기 CORS 에 미니앱 도메인 추가(VM 명령), 일정 탭 외부 링크 2개 처리(정책 2-2), 업로드와 검수.
+- 실시간 차트 스위치: `VITE_TOSS_LIVE=perp npm run build:toss` 면 토스 중계기를 부르지 않는다(실시간 차트는 해외 추종가만, 수급 줄은 숨김)(정책 문의 결과가 나쁠 때 대비).
+- 확인한 것: 390px 로 열어 탭 3개(대시보드, 일정, 브리핑), data-theme light, 일정 탭 공식 일정 링크와 브리핑 본문 뉴스 링크는 글자만 남긴다(정책 2-2), 확인 결과 외부 링크 0개. 메인과 실험실 uicheck 통과.
+- 남은 것: 콘솔에 앱 등록(KK, appName) 뒤 SDK 연결(@apps-in-toss/web-framework, apps-in-toss.config.ts, 내비게이션 바, 뒤로가기, 첫 진입 AI 안내 1회), 중계기 CORS 에 미니앱 도메인 추가(VM 명령), 업로드와 검수.
 
 ## 0-38. 2026-12-08 시나리오와 확인 포인트 제목, 매매 권유 금지어(사용자 결정 "제목과 규칙만 바꿔 메인에 바로", 12/9 회차부터)
 - render.py: "기본 시나리오, 확률 우위" → "기본 흐름", "대안 시나리오, 깨질 때" → "다른 흐름(조건이 깨질 때)". template-v5.html: "장중 확인 포인트 3" → "오늘 볼 숫자 3".
