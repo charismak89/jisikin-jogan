@@ -1085,8 +1085,8 @@ def main():
     for tag, s in (('base', base), ('alt', alt)):
         check_len('scenarios.%s.h' % tag, s.get('h'), LIMITS['scen.h']); check_len('scenarios.%s.b' % tag, s.get('b'), LIMITS['scen.b']); check_len('scenarios.%s.cond' % tag, s.get('cond'), LIMITS['scen.cond'])
         if not re.search(r'\d', str(s.get('cond') or '')): warn('scenarios.%s.cond 에 숫자 조건이 없음' % tag)
-    V['SCENARIOS'] = ('<div class="sc base"><div class="st">기본 시나리오 · 확률 우위</div><div class="sch">%s</div><div class="scb">%s</div><div class="sif">유지 조건 — %s</div></div>'
-                      '<div class="sc alt"><div class="st">대안 시나리오 · 깨질 때</div><div class="sch">%s</div><div class="scb">%s</div><div class="sif">전환 신호 — %s</div></div>') % (
+    V['SCENARIOS'] = ('<div class="sc base"><div class="st">기본 흐름</div><div class="sch">%s</div><div class="scb">%s</div><div class="sif">유지 조건 — %s</div></div>'
+                      '<div class="sc alt"><div class="st">다른 흐름(조건이 깨질 때)</div><div class="sch">%s</div><div class="scb">%s</div><div class="sif">전환 신호 — %s</div></div>') % (
         esc_keep(base.get('h')), esc_keep(base.get('b')), esc_keep(base.get('cond')), esc_keep(alt.get('h')), esc_keep(alt.get('b')), esc_keep(alt.get('cond')))
 
     why = fill.get('why') or []
