@@ -136,7 +136,7 @@ export default function App() {
         {/* 실험실 시범: '메인으로'를 탭 줄에서 이 띠로 옮겨 탭 줄에는 탭만 둔다 */}
         <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>
       </div>}
-      <div className={'mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16'}>
+      <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">지식인 조간</div>
@@ -178,7 +178,7 @@ export default function App() {
                 <div className="space-y-4">
                   <K20Chart data={data} />
                   <Market data={data} />
-                  {data.stock_note && <Disclosure summary={'시초가 범위 계산 방법'} className="px-2">{data.stock_note}</Disclosure>}
+                  {data.stock_note && <Disclosure summary="시초가 범위 계산 방법" className="px-2">{data.stock_note}</Disclosure>}
                 </div>
               </div>
             </TabsContent>

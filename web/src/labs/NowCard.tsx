@@ -102,7 +102,7 @@ function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed:
     return { ...base,
       label: `${E.name} · ${done ? `${md(data.issue)} 마감` : '실시간'}`, big: p == null ? '—' : sg(p), bigDir: p,
       level: p == null ? undefined : lvl(E, E.prev, p, !krx),
-      note: o != null && E.lo != null ? `시가 ${sg(o)} · 07:45 ${'범위'} ${band(E, o)}` : `07:45 ${'범위'} ${E.lo != null && E.hi != null ? `${sg(E.lo)} ~ ${sg(E.hi)}` : '없음'}`,
+      note: o != null && E.lo != null ? `시가 ${sg(o)} · 07:45 범위 ${band(E, o)}` : `07:45 범위 ${E.lo != null && E.hi != null ? `${sg(E.lo)} ~ ${sg(E.hi)}` : '없음'}`,
       foot: krx ? null : '시세 연결 전 · 추종가',
       lines: live.sessPts(E).map((b) => [b[0], b[1]] as Pt), x0: D.t_open, x1: D.t_close,
       band: E.lo != null && E.hi != null ? { lo: E.lo, hi: E.hi, from: D.t_open, to: D.t_open + (D.t_close - D.t_open) * 0.1 } : null,
@@ -265,7 +265,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
           <rect x={X(M.band.from)} width={Math.max(4, X(M.band.to ?? M.x1) - X(M.band.from))} y={Y(M.band.hi)} height={Math.max(2, Y(M.band.lo) - Y(M.band.hi))}
             className="fill-band stroke-band-line" strokeWidth={1} rx={3} />
         )}
-        {M.band && M.band.to && (() => { const above = Y(M.band.hi) - 5 >= 11; return <text x={X(M.band.from)} y={above ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">{'07:45 범위'}</text> })()}
+        {M.band && M.band.to && (() => { const above = Y(M.band.hi) - 5 >= 11; return <text x={X(M.band.from)} y={above ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text> })()}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
         {/* 기준선 글자: 전망 구간이 오른쪽 끝까지 닿으면(개장 전) 왼쪽에 둔다 */}
         {(M.band && !M.band.to) || zeroLeft ? <text x={zeroLeft ? Math.min(W - 60, X(M.band!.to!) + 6) : 2} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
