@@ -64,6 +64,8 @@
 - 머지 예외: `branch:claude/hold-*` 회차 브랜치(claude/hold-<날짜>). 게이트가 막은 회차라 HOLD 사유와 diff 요약을 한 줄로 알리고 내 판단을 받는다. claude/publish-<날짜>(게이트 통과, main push 만 거부된 회차)는 바로 머지한다. 파일 경로 예외는 없다. 이 줄의 백틱 항목은 scripts/pr_merge.sh 가 읽으니 백틱에는 예외 항목만 넣는다(branch: 로 시작하면 브랜치 glob, 그 밖은 파일 경로).
 - `relay/` 를 바꾼 PR 은 머지해도 VM 에 반영되지 않는다. 머지 뒤 VM 에서 돌릴 명령과 정상 응답을 준다(`.claude/rules/relay.md`). 확인 `curl` 은 `-w '\n%{http_code}\n'` 로 상태 코드가 보이게 한다.
 
+- 클라우드 세션 시작 때 `scripts/session_start.sh` 가 CI check / render 의 빠른 검사(py_compile, pathcheck, macrocheck --test)를 한 줄로 찍는다(약 1초). `[session_start] ... 실패` 줄이 보이면 작업 전에 그것부터 본다. Stop hook `scripts/stop_korean.py` 는 마지막 답이 영어면 한 번 막고 한국어로 다시 쓰게 한다(코인 집사에서 옮김, 2026-12-08).
+
 ## 설치 교훈
 - playwright: `pip install playwright` 는 `/usr/bin` 파이썬에 깔려 `python3`(`/usr/local/bin`)가 못 찾았다(`uicheck.py` "playwright 가 없음"). `python3 -m pip install playwright` 로 풀렸다(2026-10-31).
 
