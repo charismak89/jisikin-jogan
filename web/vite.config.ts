@@ -24,8 +24,20 @@ const labsIndex = (): Plugin => ({
   closeBundle() { renameSync(here('../labs/labs.html'), here('../labs/index.html')) },
 })
 
+// 앱인토스 미니앱(2026-12-08): `vite build --mode toss` 는 web/toss.html 을 web/dist-toss/ 로 낸다(커밋하지 않는다, 앱인토스 콘솔에 올린다)
+const tossIndex = (): Plugin => ({
+  name: 'jogan-toss-index',
+  closeBundle() { renameSync(here('dist-toss/toss.html'), here('dist-toss/index.html')) },
+})
+
 // 산출물은 저장소 루트의 v6/ 로 낸다. 루틴은 이 앱을 빌드하지 않는다 — UI 를 바꿀 때만 빌드해 커밋한다.
-export default defineConfig(({ mode }) => mode === 'labs'
+export default defineConfig(({ mode }) => mode === 'toss'
+  ? {
+      base: './',
+      plugins: [react(), tailwindcss(), tossIndex()],
+      build: { outDir: 'dist-toss', emptyOutDir: true, sourcemap: false, rollupOptions: { input: here('toss.html') } },
+    }
+  : mode === 'labs'
   ? {
       base: './',
       plugins: [react(), tailwindcss(), labsIndex()],

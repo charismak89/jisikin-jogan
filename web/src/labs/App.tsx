@@ -28,11 +28,12 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
+import { TOSS } from './toss'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
 const NAV: [string, string, React.ReactNode][] = [
   ['dash', '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
-  ['watch', '관심', <path d="m10 2.8 2.2 4.5 4.9.7-3.6 3.5.9 4.9L10 14.1l-4.4 2.3.9-4.9L2.9 8l4.9-.7z" />],
+  ...(TOSS ? [] : [['watch', '관심', <path d="m10 2.8 2.2 4.5 4.9.7-3.6 3.5.9 4.9L10 14.1l-4.4 2.3.9-4.9L2.9 8l4.9-.7z" />] as [string, string, React.ReactNode]]),
   ['schedule', '일정', <><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></>],
   ['brief', '브리핑', <><path d="M5 2.5h7l3 3v12H5z" /><path d="M8 9h5M8 12h5M8 15h3" /></>],
 ]
@@ -106,7 +107,7 @@ export default function App() {
   const [data, setData] = useState<DayData | null>(null)
   const [err, setErr] = useState('')
   // 관심, 일정 탭(2026-11-27 메인 전환). #watch 나 목록 링크(#w=)로 열면 바로 관심 탭
-  const [tab, setTab] = useState(() => (location.hash === '#brief' ? 'brief' : /^#(watch|w=)/.test(location.hash) ? 'watch' : location.hash === '#schedule' ? 'schedule' : 'dash'))
+  const [tab, setTab] = useState(() => (location.hash === '#brief' ? 'brief' : !TOSS && /^#(watch|w=)/.test(location.hash) ? 'watch' : location.hash === '#schedule' ? 'schedule' : 'dash'))
 
   useEffect(() => {
     fetch(site('day.json'), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() })
@@ -143,8 +144,9 @@ export default function App() {
             {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {data.date_label}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
-            {live && live.KRX && <Feedback live={live} tab={tab} />}
-            <ThemeButton />
+            {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
+            {!TOSS && live && live.KRX && <Feedback live={live} tab={tab} />}
+            {!TOSS && <ThemeButton />}
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
@@ -152,14 +154,14 @@ export default function App() {
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
           !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
-          : <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}<div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div></Card>
+          : <Card className="text-center text-body2 text-fg-2">{err || '불러오는 중…'}{!TOSS && <div className="mt-3"><a className="font-bold text-brand-fg" href={site('archive/')}>지난 회차 보기 →</a></div>}</Card>
         ) : (
           <Tabs value={tab} onValueChange={go}>
             {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px)
                 7.10(2026-12-07 사용자 결정 "아래 탭바로 옮기기 진행"): 1024px 미만은 화면 아래에 붙이고 아이콘을 단다.
                 1024px 부터는 지금처럼 위에 붙는다. 포커스가 탭줄에 가리지 않게 labs.css 의 [data-nav] 가 scroll-padding 을 준다(WCAG 2.4.11) */}
             <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-2/95 px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:sticky lg:top-0 lg:bottom-auto lg:-mx-6 lg:mb-3 lg:border-0 lg:bg-bg-2/90 lg:px-6 lg:py-2">
-              <TabsList aria-label="보기 전환" className="mx-auto grid w-full max-w-[560px] grid-cols-4 lg:max-w-none">
+              <TabsList aria-label="보기 전환" className={`mx-auto grid w-full max-w-[560px] ${TOSS ? 'grid-cols-3' : 'grid-cols-4'} lg:max-w-none`}>
                 {/* 탭이 넷이라 360px 에 맞게 '브리핑 전문'을 '브리핑'으로 줄였다(2026-11-27) */}
                 {NAV.map(([v, l, icon]) => (
                   <TabsTrigger key={v} value={v} className="flex h-13 flex-col items-center justify-center gap-0.5 px-1 text-label2 lg:h-touch lg:flex-row lg:text-label1">
@@ -182,13 +184,14 @@ export default function App() {
                 </div>
               </div>
             </TabsContent>
-            <TabsContent value="watch"><Watch data={data} /></TabsContent>
+            {!TOSS && <TabsContent value="watch"><Watch data={data} /></TabsContent>}
             <TabsContent value="schedule"><Schedule data={data} /></TabsContent>
             <TabsContent value="brief"><BriefTab data={data} /></TabsContent>
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
             <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 Claude(AI)가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
-            <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>
+            {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
+            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
           </Tabs>
         )}
       </div>

@@ -4,4 +4,5 @@
 import V from '../../versions.json'
 export const versions = { main: V.main, labs: V.labs }
 export const vlabel = (v: string) => 'v' + v.replace('-beta.', ' beta.')
-export const site = (p: string) => new URL('../../' + p, import.meta.url).href
+// 앱인토스 미니앱(toss 빌드)은 토스 도메인에서 열리니 데이터는 공개 사이트 주소로 받는다(GitHub Pages 는 CORS 를 연다)
+export const site = (p: string) => import.meta.env.MODE === 'toss' ? 'https://charismak89.github.io/jisikin-jogan/' + p : new URL('../../' + p, import.meta.url).href

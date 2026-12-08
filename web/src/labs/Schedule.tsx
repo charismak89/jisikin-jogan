@@ -4,6 +4,7 @@
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
+import { TOSS } from './toss'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
 import { site } from '../lib/site'
@@ -92,6 +93,7 @@ export function Schedule({ data }: { data: DayData }) {
   }, [today])
 
   useEffect(() => {
+    if (TOSS) { setDart([]); return }   // 앱인토스 빌드는 DART 종목 일정을 끈다(경제 일정만)
     if (!relay) { setDart([]); setDartErr('중계기 주소가 없어 종목 일정을 받지 못했습니다.'); return }
     let dead = false
     fetch(relay + '/v1/events?symbols=' + codes.join(','), { cache: 'no-store' })
