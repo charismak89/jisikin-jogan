@@ -192,7 +192,7 @@ export default function App() {
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
             <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
             {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
-            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">개인 학습용 기록 · 투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
+            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
           </Tabs>
         )}
       </div>
