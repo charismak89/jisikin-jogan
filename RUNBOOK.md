@@ -30,10 +30,10 @@
   - `달력` 줄(휴장일 불일치, 장 시간, 미국 휴장)이 나오면 9단계 응답에 옮긴다. holidays.json, market_hours.json 은 스크립트가 자동 기록하고 publish.py 가 커밋한다. 회차가 손으로 고치지 않는다.
   - `일부 실패 — 국내 종목 시가, 종가 뺌` 이 나오면 중계기가 직전 영업일 장 시간(수능일 등)을 못 따라간 것이다. 국내 종목 종가는 턴 A(Google Finance)부터 받는다. 지수와 수급은 중계기 값 그대로다(2026-11-19).
 
-**턴 A · 중계기 OK 면 건너뛴다.** 중계기 실패일 때만 Google Finance 12개를 한 턴에 병렬로. 프롬프트: "현재가, Previous close, Open, Day range, 시점 표기(GMT+9)만 값으로. 설명 없이."
+**턴 A · 중계기 OK 면 건너뛴다.** 중계기 실패일 때만 Google Finance 10개를 한 턴에 병렬로. 프롬프트: "현재가, Previous close, Open, Day range, 시점 표기(GMT+9)만 값으로. 설명 없이."
 `KOSPI:KRX` `005930:KRX` `000660:KRX` `0167A0:KRX` `442580:KRX` `NVDA:NASDAQ` `MU:NASDAQ` `EWY:NYSEARCA` `SKHY:NASDAQ` `USD-KRW` (`https://www.google.com/finance/quote/…`)
 
-**curl 폴백** — WebFetch 가 `Your device isn't supported` 만 돌려주면(2026-09-21 회차 실측) 같은 턴을 다시 부르지 말고 데스크톱 User-Agent 를 단 curl 로 12개를 한 번에 받는다.
+**curl 폴백** — WebFetch 가 `Your device isn't supported` 만 돌려주면(2026-09-21 회차 실측) 같은 턴을 다시 부르지 말고 데스크톱 User-Agent 를 단 curl 로 10개를 한 번에 받는다.
 ```
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36'
 for q in KOSPI:KRX 005930:KRX 000660:KRX 0167A0:KRX 442580:KRX NVDA:NASDAQ MU:NASDAQ EWY:NYSEARCA SKHY:NASDAQ USD-KRW; do
