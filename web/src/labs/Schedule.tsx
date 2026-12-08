@@ -5,6 +5,7 @@
 //  - 해외 일정(2026-12-08, 7.13 메인 전환, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
+import { TOSS } from './toss'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
 import { site } from '../lib/site'
@@ -31,7 +32,7 @@ function macroEvents(j: { items?: Macro[] }): Ev[] {
   return (j.items || []).flatMap((m) => {
     const at = m.kst || m.date || ''
     if (!/^\d{4}-\d{2}-\d{2}/.test(at)) return []
-    return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
+    return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: !TOSS && m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
   })
 }
 interface Extra { kind: string; date: string; end?: string; title: string; note?: string; src?: string; unverified?: boolean }
@@ -43,7 +44,7 @@ function extraEvents(j: { items?: Extra[] }): Ev[] {
     if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) return []
     const end = x.end && x.end > x.date ? `~${+x.end.slice(5, 7)}/${+x.end.slice(8)}` : ''
     const note = [end, x.note, x.unverified ? '날짜 미확인' : ''].filter(Boolean).join(', ')
-    return [{ date: x.date, kind: k[0], title: x.title, note: note || undefined, src: x.src?.startsWith('https://') ? x.src : undefined, srcL: k[1] }]
+    return [{ date: x.date, kind: k[0], title: x.title, note: note || undefined, src: !TOSS && x.src?.startsWith('https://') ? x.src : undefined, srcL: k[1] }]
   })
 }
 const BASE_CODES = ['005930', '000660']
@@ -107,6 +108,7 @@ export function Schedule({ data }: { data: DayData }) {
   }, [today])
 
   useEffect(() => {
+    if (TOSS) { setDart([]); return }   // 앱인토스 빌드는 DART 종목 일정을 끈다(경제 일정만)
     if (!relay) { setDart([]); setDartErr('중계기 주소가 없어 종목 일정을 받지 못했습니다.'); return }
     let dead = false
     fetch(relay + '/v1/events?symbols=' + codes.join(','), { cache: 'no-store' })

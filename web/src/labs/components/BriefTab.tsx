@@ -3,6 +3,7 @@ import type { DayData } from '../../types'
 import briefCss from '../brief.css?inline'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
+import { TOSS } from '../toss'
 
 // 브리핑 본문은 render.py 가 template-v5.html 로 만든 HTML 그대로다(지난 회차 archive/ 와 글자까지 같다). 실험실은 표준 A 로 바꾼 labs/brief.css 로 입힌다.
 // 다크는 몽타주 변수가 문서 :root(data-theme, 시스템 설정)에서 바뀌어 Shadow DOM 으로 상속되므로 따로 맞추지 않는다.
@@ -18,6 +19,8 @@ export function BriefTab({ data }: { data: DayData }) {
     const sr = root.current || (root.current = el.attachShadow({ mode: 'open' }))
     sr.innerHTML = `<style>${briefCss}</style>` +
       `${data.brief_html}<footer>${esc(data.footer.sources)}<br>${esc(data.footer.data_note)}<br>개인 학습용 기록입니다. 투자 자문이나 매매 권유가 아니며, 모든 판단과 책임은 열람자 본인에게 있습니다.</footer>`
+    // 앱인토스는 외부 도메인 이동을 막는다(정책 2-2). 미니앱에서는 본문 출처 링크(뉴스 등)를 글자만 남긴다
+    if (TOSS) sr.querySelectorAll('a[href^="http"]').forEach((a) => a.replaceWith(...Array.from(a.childNodes)))
   }, [data])
 
   const toggle = () => {

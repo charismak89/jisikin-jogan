@@ -8,6 +8,7 @@ import { arrow, hm, kstDay, md, nf, sg, tk } from '../lib/fmt'
 import { dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
+import { RELAY_OFF } from './toss'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
@@ -301,7 +302,7 @@ interface Flow { date?: string; foreign?: number | null; inst?: number | null; r
 function FlowRow({ relay, issue, live, show }: { relay?: string | null; issue: string; live: boolean; show: boolean }) {
   const [f, setF] = useState<Flow | null>(null)
   useEffect(() => {
-    if (!relay || !show) return
+    if (!relay || !show || RELAY_OFF) return
     let dead = false, timer: number | undefined
     const get = () => {
       if (!document.hidden) fetch(relay + '/v1/flow', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (!dead && j) setF(j) }, () => {})

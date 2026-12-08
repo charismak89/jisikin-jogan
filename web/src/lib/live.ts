@@ -40,7 +40,8 @@ export class Live {
     this.iv0 = ivFor(now() - D.t_snap)
     D.ent.forEach((e) => { this.S[e.key] = { pts: [], openPx: null, base: e.base, path: e.path || [], krx: null } })
   }
-  get KRX() { return !!this.D.relay }
+  // toss 빌드에서 VITE_TOSS_LIVE=perp 면 중계기를 부르지 않는다(해외 추종가만)
+  get KRX() { return !!this.D.relay && !(import.meta.env.MODE === 'toss' && import.meta.env.VITE_TOSS_LIVE === 'perp') }
   subscribe(fn: () => void) { this.listeners.add(fn); return () => { this.listeners.delete(fn) } }
   private emit() { this.version++; this.listeners.forEach((f) => f()) }
 

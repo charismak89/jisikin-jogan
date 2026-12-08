@@ -7,7 +7,8 @@
     "dev": "vite",
     "tokens": "node scripts/gen-tokens.mjs && node scripts/gen-night.mjs",
     "tokens:check": "node scripts/gen-tokens.mjs --check && node scripts/gen-night.mjs --check",
-    "build": "npm run tokens:check && tsc --noEmit && vite build && vite build --mode labs"
+    "build": "npm run tokens:check && tsc --noEmit && vite build && vite build --mode labs",
+    "build:toss": "npm run tokens:check && tsc --noEmit && vite build --mode toss"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
