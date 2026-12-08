@@ -101,7 +101,7 @@ investing.com 의 korea-200-futures 는 2026-09-14 에도 전일 종가 기준�
 
 ## 재배포 유의
 발행 페이지는 public GitHub Pages다. KRX 이용약관 제12조 제2항이 사전 허락 없는
-배포·공중송신을 금지한다. `noindex` 유지, "개인 학습용" 문구 유지, 출처 명시 유지.
+배포·공중송신을 금지한다. `noindex` 유지, 출처 명시 유지. "개인 학습용" 문구는 2026-12-09 KK 결정으로 화면에서 뺐다(미니앱 출시와 같이, 문구 자체가 약관 허락을 대신하지 않는다).
 
 ## 회차 간 파일 구조 (2026-09-15 v2)
 - `RUNBOOK.md` 절차 · `template-v5.html` 뼈대 · `render.py` 렌더 · `score.py` 채점 · `publish.py` 발행 · `holidays.json` 휴장일
