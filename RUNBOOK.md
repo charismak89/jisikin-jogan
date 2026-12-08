@@ -23,20 +23,20 @@
 **턴 0: `python3 fetch_perp.py ; python3 fetch_relay.py ; python3 fetch_news.py`** — 모두 스크립트라 토큰을 쓰지 않고, 실패해도 종료 코드 0 이다.
 - `fetch_perp.py` — 해외 24시간 추종가(Hyperliquid 코스피200·삼성전자·SK하이닉스) 15분봉을 `perp.json` 에 받는다. 실패하면 render.py 가 경고만 남기고 대시보드는 브라우저가 직접 받는다. 출력 세 줄을 9단계 응답에 옮긴다. 맨 앞에 `휴장일 …`, `장 시간 …` 줄(자동 기록, 불일치, 실패)이 나오면 그 줄도 옮긴다.
   - 마지막 줄은 `뉴스 단서 — …` 또는 `뉴스 단서 없음 — …` 이다(2026-11-09). 야간선물 마감 뒤 코스피200·엔비디아 추종가가 1시간에 1% 넘게 움직인 구간이다. 단서 줄이 나오면 3절 이슈 검색의 첫 1회를 그 시각 뉴스 찾기에 쓴다.
-- `fetch_relay.py` (2026-10-21) — 토스 중계기(`/v1/daily`)에서 직전 영업일의 **국내 6종 종가·시가(KRX 1분봉), 코스피·코스닥 종가·시가, 코스피 투자자별 순매수(외국인·기관·개인·기타법인, 18시 뒤 확정치), 미국 4종 종가, 15:30 환율, 참고 시세 3종(TSMC, DRAM, 앤트로픽. 화면 전용, 회차가 웹에서 받지 않는다)**을 `relay.json` 에 받는다. 환경 변수 `JJ_RELAY_URL`·`JJ_RELAY_TOKEN` 을 쓴다.
+- `fetch_relay.py` (2026-10-21) — 토스 중계기(`/v1/daily`)에서 직전 영업일의 **국내 4종 종가·시가(KRX 1분봉), 코스피·코스닥 종가·시가, 코스피 투자자별 순매수(외국인·기관·개인·기타법인, 18시 뒤 확정치), 미국 4종 종가, 15:30 환율, 참고 시세 3종(TSMC, DRAM, 앤트로픽. 화면 전용, 회차가 웹에서 받지 않는다)**을 `relay.json` 에 받는다. 환경 변수 `JJ_RELAY_URL`·`JJ_RELAY_TOKEN` 을 쓴다.
   - 첫 줄이 `중계기 OK` 면 그 값들이 1순위다. fill.json 의 같은 칸에 그대로 적는다. 빈칸으로 둬도 score.py·render.py 가 relay.json 으로 채운다. 적은 값이 다르면 render.py 가 "회차 값과 중계기 값이 다름" 경고를 낸다 — 국내 종가·시가·지수·수급은 중계기 값이 화면에 나가니, 문장·`data_note` 의 숫자를 중계기 값으로 고친다.
   - `중계기 실패` 면 아래 턴 A(Google Finance)부터 예전 경로 그대로 받는다.
   - `연속 누락 n회 — <필드> → 이번 회차에 시도: [경로]` 줄이 나오면 그 경로를 턴 B 에 1회 더한다(필드당 1회). 결과를 9단계 "못 구한 데이터" 에 경로 id 와 같이 적는다. 경로 목록은 `sources.json`, 고치는 일은 토요일 주간 점검이 한다.
   - `달력` 줄(휴장일 불일치, 장 시간, 미국 휴장)이 나오면 9단계 응답에 옮긴다. holidays.json, market_hours.json 은 스크립트가 자동 기록하고 publish.py 가 커밋한다. 회차가 손으로 고치지 않는다.
   - `일부 실패 — 국내 종목 시가, 종가 뺌` 이 나오면 중계기가 직전 영업일 장 시간(수능일 등)을 못 따라간 것이다. 국내 종목 종가는 턴 A(Google Finance)부터 받는다. 지수와 수급은 중계기 값 그대로다(2026-11-19).
 
-**턴 A · 중계기 OK 면 건너뛴다.** 중계기 실패일 때만 Google Finance 12개를 한 턴에 병렬로. 프롬프트: "현재가, Previous close, Open, Day range, 시점 표기(GMT+9)만 값으로. 설명 없이."
-`KOSPI:KRX` `005930:KRX` `000660:KRX` `402340:KRX` `009150:KRX` `0167A0:KRX` `442580:KRX` `NVDA:NASDAQ` `MU:NASDAQ` `EWY:NYSEARCA` `SKHY:NASDAQ` `USD-KRW` (`https://www.google.com/finance/quote/…`)
+**턴 A · 중계기 OK 면 건너뛴다.** 중계기 실패일 때만 Google Finance 10개를 한 턴에 병렬로. 프롬프트: "현재가, Previous close, Open, Day range, 시점 표기(GMT+9)만 값으로. 설명 없이."
+`KOSPI:KRX` `005930:KRX` `000660:KRX` `0167A0:KRX` `442580:KRX` `NVDA:NASDAQ` `MU:NASDAQ` `EWY:NYSEARCA` `SKHY:NASDAQ` `USD-KRW` (`https://www.google.com/finance/quote/…`)
 
-**curl 폴백** — WebFetch 가 `Your device isn't supported` 만 돌려주면(2026-09-21 회차 실측) 같은 턴을 다시 부르지 말고 데스크톱 User-Agent 를 단 curl 로 12개를 한 번에 받는다.
+**curl 폴백** — WebFetch 가 `Your device isn't supported` 만 돌려주면(2026-09-21 회차 실측) 같은 턴을 다시 부르지 말고 데스크톱 User-Agent 를 단 curl 로 10개를 한 번에 받는다.
 ```
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36'
-for q in KOSPI:KRX 005930:KRX 000660:KRX 402340:KRX 009150:KRX 0167A0:KRX 442580:KRX NVDA:NASDAQ MU:NASDAQ EWY:NYSEARCA SKHY:NASDAQ USD-KRW; do
+for q in KOSPI:KRX 005930:KRX 000660:KRX 0167A0:KRX 442580:KRX NVDA:NASDAQ MU:NASDAQ EWY:NYSEARCA SKHY:NASDAQ USD-KRW; do
   curl -sSL -A "$UA" "https://www.google.com/finance/quote/$q" -o "gf_${q/:/_}.html" &
 done; wait
 ```
@@ -50,7 +50,7 @@ KOSPI 의 **Open** 은 직전 영업일 시초가다. 채점에 쓰므로 반드
 **삼성전자·SK하이닉스의 Open** 도 같은 식으로 `prices.005930.open`·`prices.000660.open` 과 `open_date` 에 적는다. 직전 회차 종목 예측 구간을 score.py 가 이 값으로 채점한다(2026-10-15 추가). 날짜가 다르거나 못 구하면 비워 둔다. 중계기 OK 면 relay.json 이 채운다 — render.py 가 "시초가 미확보" 경고를 내면 값을 채우고 score.py 부터 다시 돌린다.
 
 **턴 B · 대조와 보완, 한 턴에 병렬로.**
-- 한국경제 `https://markets.hankyung.com/stock/<코드>` 국내 6종 + 코스피 — `2026.09.11 장마감` 처럼 상태와 기준일이 찍힌다. `장중` 이면 종가가 아니다. 중계기 OK 면 중계기 값과 대조하는 두 번째 소스다.
+- 한국경제 `https://markets.hankyung.com/stock/<코드>` 국내 4종 + 코스피 — `2026.09.11 장마감` 처럼 상태와 기준일이 찍힌다. `장중` 이면 종가가 아니다. 중계기 OK 면 중계기 값과 대조하는 두 번째 소스다.
 - **야간선물** — 1순위는 중계기(한국투자증권 `/v1/night`, 2026-11-27). `fetch_relay.py` 출력에 `야간선물(한국투자증권) …` 줄이 있으면 종가, 등락률, 기준 시각, 주간선물 종가가 relay.json 으로 fill.json 에 들어가니 **sonmul 을 열지 않는다**(해설 `cm` 만 쓴다). `야간선물 못 받음 — …` 줄이면 아래 sonmul 로 받는다.
   - `https://sonmul.co.kr/` — 야간 종가·등락률·기준시각·주간선물 종가. 월요일 값은 금요일 밤 세션이다(일요일 밤 세션은 없다).
   - 휴장일 전날 밤에는 세션이 없다. 직전 영업일과 발행일 사이에 `holidays.json` 휴장일이 끼면(예: 10/6·10/12·12/28·2027-01-04) 페이지에 연휴 전 세션 값이 남아 있을 수 있다. `asof` 가 직전 영업일 밤 세션이 아니면 `K200N.close: null` 로 두고 `asof` 에 `연휴 휴장` 이라고 적는다. render.py 가 이 회차는 야간선물 누락을 경고로만 남기고 게이트에서 뺀다.
@@ -113,7 +113,7 @@ KOSPI 의 **Open** 은 직전 영업일 시초가다. 채점에 쓰므로 반드
    "KOSDAQ":{"close":815.2,"pct_screen":-0.66},                                   ← 표엔 안 나오고 state 에만
    "K200N":{"close":1085.5,"pct_screen":-0.26,"asof":"11/10 06:00","cm":"45자","more":[]},   ← 야간선물. pct 는 페이지의 주간 종가 대비 값
    "SOX":{"close":..,"pct_screen":..,"cm":"45자","more":["..",".."]},  "NVDA":{..}, "MU":{..}, "SKHY":{..},
-   "EWY":{"close":..,"pct_screen":..}, "K200F":{"close":..,"pct_screen":..}, "USDKRW":{..},   ← EWY, K200F 는 cm 없음 "005930":{"close":..,"open":<직전 영업일 시초가>,"open_date":"YYYY-MM-DD","pct_screen":..,"cm":".."}, "000660":{..같은 형식}, "402340":{..}, "009150":{..}, "0167A0":{..}, "442580":{..}},
+   "EWY":{"close":..,"pct_screen":..}, "K200F":{"close":..,"pct_screen":..}, "USDKRW":{..},   ← EWY, K200F 는 cm 없음 "005930":{"close":..,"open":<직전 영업일 시초가>,"open_date":"YYYY-MM-DD","pct_screen":..,"cm":".."}, "000660":{..같은 형식}, "0167A0":{..}, "442580":{..}},
  "signals":{"news_flag":"주말 큰 뉴스 한 줄 또는 null",
             "us_fut":{"es_pct":0.12,"nq_pct":0.25,"asof":"10/2 07:38"}},     ← 미국 지수선물. 못 받으면 값 null
  "forecast":{"low":6600,"high":6790},                  ← 구간만. dir(방향 단어) 없음

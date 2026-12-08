@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) or '.'
 LOG = os.path.join(HERE, 'datalog.json')
 SOURCES = os.path.join(HERE, 'sources.json')
 CLOSE_KEYS = ['KOSPI', 'KOSDAQ', 'SOX', 'NVDA', 'MU', 'EWY', 'SKHY', 'K200F', 'USDKRW', 'K200N',
-              '005930', '000660', '402340', '009150', '0167A0', '442580']
+              '005930', '000660', '0167A0', '442580']
 
 def missing_fields(fill, signals, open_date=None):
     """렌더 직전(중계기 보완 뒤) fill 에서 비어 있는 추적 필드. open_date 가 있으면 시가 날짜가 다른 것도 누락으로 센다."""

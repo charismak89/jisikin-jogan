@@ -18,7 +18,7 @@ export function BriefTab({ data }: { data: DayData }) {
     if (!el) return
     const sr = root.current || (root.current = el.attachShadow({ mode: 'open' }))
     sr.innerHTML = `<style>${briefCss}</style>` +
-      `${data.brief_html}<footer>${esc(data.footer.sources)}<br>${esc(data.footer.data_note)}<br>개인 학습용 기록입니다. 투자 자문이나 매매 권유가 아니며, 모든 판단과 책임은 열람자 본인에게 있습니다.</footer>`
+      `${data.brief_html}<footer><details><summary>출처와 데이터 대조</summary>${esc(data.footer.sources)}<br>${esc(data.footer.data_note)}</details>개인 학습용 기록입니다. 투자 자문이나 매매 권유가 아니며, 모든 판단과 책임은 열람자 본인에게 있습니다.</footer>`
     // 앱인토스는 외부 도메인 이동을 막는다(정책 2-2). 미니앱에서는 본문 출처 링크(뉴스 등)를 글자만 남긴다
     if (TOSS) sr.querySelectorAll('a[href^="http"]').forEach((a) => a.replaceWith(...Array.from(a.childNodes)))
   }, [data])

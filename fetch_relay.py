@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone, date
 KST = timezone(timedelta(hours=9))
 HERE = os.path.dirname(os.path.abspath(__file__)) or '.'
 OUT = 'relay.json'
-KR = ['005930', '000660', '402340', '009150', '0167A0', '442580']
+KR = ['005930', '000660', '0167A0', '442580']
 US = ['NVDA', 'MU', 'EWY', 'SKHY']
 REF = ['TSM', 'DRAM', 'ANT']   # 참고 시세(2026-11-27): 회차가 받거나 해설을 쓰지 않는다. 중계기 일봉 마지막 두 개로 종가와 등락률을 낸다
 OPEN_KEYS = ['KOSPI', '005930', '000660']   # 채점에 쓰는 시가

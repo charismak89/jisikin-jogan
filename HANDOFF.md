@@ -4,6 +4,12 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-43. 2026-12-08 제목 "개장 전 3분" 통일, AI 표기, 출처 접기, 국내 종목 4종(메인과 실험실 7.16)
+- KK 결정(12/8 밤): 메인과 실험실 제목도 미니앱과 같은 "개장 전 3분". 화면의 "Claude(AI)", "Claude" 는 "AI" 로만 쓴다. 브리핑 맨 아래 출처를 접는다. 앱(web BriefTab)은 출처와 대조 한 줄을 "출처와 데이터 대조" 하나로, 지난 회차 HTML(template-v5.html)은 출처만 접고 대조 문장은 보인다(대조 내역 details 와 겹치지 않게). archive/index.html 제목도 바꿈, 지난 회차 본문은 옛 제목 그대로.
+- 국내 종목에서 삼성전기(009150), SK스퀘어(402340)를 뺐다: render.py DOMESTIC_ORDER, STATE_KEYS, fetch_relay.py KR, datacheck.py, sources.json, RUNBOOK. 중계기 relay/jogan_relay.py DAILY_KR 는 그대로 둠(더 받아도 무해, VM 갱신 불필요). 지난 회차 archive 는 6종 그대로.
+- 보이는 때: 화면 제목과 AI 표기, 출처 접기는 머지 1~2분 뒤. 종목 4종, 템플릿 제목은 12/9 07:45 회차부터.
+- TDS: 공식 문서상 권장이고 검수 필수 아님(2026-12-08 확인). 첫 출시는 현재 디자인, 반려 사유에 디자인이 나오거나 관심 탭 업데이트 때 미니앱 빌드만 TDS 로 옮기는 안을 KK에게 권함.
+
 ## 0-42. 2026-12-08 앱인토스 SDK 연결(premarket-3min.ait), 메인과 실험실 7.15(화면 변화 없음)
 - `cd web && npm run build:toss` 가 vite 빌드 뒤 `ait build` 로 `web/premarket-3min.ait` 를 만든다(gitignore). 설정은 `web/apps-in-toss.config.ts`(appName premarket-3min, 내비게이션 바, 라이트). SDK 는 devDependencies 의 @apps-in-toss/web-framework 3.12.2 이고 런타임 import 는 없다(CLI 만 씀).
 - 미니앱에서만: 첫 진입 AI 안내 카드(확인하면 localStorage `pm3-ai-notice` 로 다시 안 보임, 바텀시트 금지 규칙 때문에 화면 안 카드), 제목 "개장 전 3분".

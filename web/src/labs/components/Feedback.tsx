@@ -43,7 +43,7 @@ export function Feedback({ live, tab }: { live: Live; tab: string }) {
     <Dialog.Root open={open} onOpenChange={(o) => { setOpen(o); if (o) setMsg('') }}>
       <Dialog.Trigger asChild><Button variant="assistive" size="small">의견</Button></Dialog.Trigger>
       {/* 표준 A Sheet(휴대폰 아래 시트, 넓은 화면 가운데 창), Chip, Textarea, Input */}
-        <SheetContent title="의견 보내기" closeLabel="" description="틀린 값, 보고 싶은 것, 예측이 맞았는지 무엇이든 적어 주세요. 운영자와 Claude가 읽고 매주 토요일 개선 계획에 반영합니다." className="sm:max-w-xl">
+        <SheetContent title="의견 보내기" closeLabel="" description="틀린 값, 보고 싶은 것, 예측이 맞았는지 무엇이든 적어 주세요. 운영자와 AI가 읽고 매주 토요일 개선 계획에 반영합니다." className="sm:max-w-xl">
           <form onSubmit={send}>
             <ChipGroup label="분류">
               {CATS.map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}
