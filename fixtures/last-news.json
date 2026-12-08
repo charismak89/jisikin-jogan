@@ -1,82 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-08",
- "fetched_at": "2026-12-08T07:45:41+09:00",
- "from": "12/07 15:30",
- "to": "12/08 07:45",
+ "issue_date": "2026-12-09",
+ "fetched_at": "2026-12-09T07:45:46+09:00",
+ "from": "12/08 15:30",
+ "to": "12/09 07:45",
  "items": [
   {
-   "at": "12/07 16:31",
-   "ms": 1796628660000,
-   "t": "삼성전자, 4분기에도 D램 가격 20% 올렸다… AI 인프라 투자 수요 견조",
-   "src": "전자신문",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1wVHdFOWQtdVdJSDMxX3owVW1ITlJHZXo1cFBhQy12aFJwOUh3QkJRcEVxRVZkWGRkaV96amlWSUs0WkNTME81UVBqbmdMZw?oc=5"
-  },
-  {
-   "at": "12/07 17:09",
-   "ms": 1796630999000,
-   "t": "중국 CXMT HBM3E '수율 40%' 경제성 이미 확보, 삼성전자·SK하이닉스 독과점 수성 쉽지 않다",
-   "src": "비즈니스포스트",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9wVnM3emJVVzRma3J4cGlvUlFkbTU4d2dVNTdISjV1NjdOcFpxS1JXM2VYQ3VselpJSndob3RpZFVaRUVvLTRTb0VxVXJYUGtoSXVfSFlpZ2RrZ0pwcVdRZWxzdWJzNmszcUNTOFBMU2pFSkU?oc=5"
-  },
-  {
-   "at": "12/07 21:47",
-   "ms": 1796647641000,
-   "t": "[베트남 주간 이슈] 한국 신규투자 58.6억 달러 2위·삼성 반도체 후공정 확장…美 관세 35% 예고는 변수",
-   "src": "인사이드비나",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBscDVpdVZpcFZBRXRhcktKX2R3dVNhMnRlaHRkc2FRVDBLQmxjRnFLcE11eUVRdHA3ejJmX0h5SkZXeVJ3NUd4MUlKQUFYa0RRYVI4Z21wd3I3Y2VLRWNEM3I1X1NwTnZVamwycA?oc=5"
-  },
-  {
-   "at": "12/07 21:52",
-   "ms": 1796647963000,
-   "t": "“일부 일본 경유”…타이완 엔비디아 직원, AI 서버 74대 중국 밀수출",
-   "src": "매일경제",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9VWFhvaXpjQ2lVaTU5bWtqeWZVbi11WVVGTWNKLUMwRE45YjRScnVCb2xxTGVUTjQ5WDRJTnl4TTRiZ2VFRGhBSUN6dWR3SjE1N3UyR2lB?oc=5"
-  },
-  {
-   "at": "12/07 23:47",
-   "ms": 1796654836000,
-   "t": "마이크론 목표가 42%낮춘 번스타인…삼성·SK하이닉스와 달라진 운명?",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GMDd4OVgxTWR1V0JQVjFzbE96QjZ6REQyRlV0MTFkNVpmeG4wa1RJRks2YW1mbWFNdlBITGxrZUhVek45dk9TR2M2di02eDZVNDZaTDdkUHUtZw?oc=5"
-  },
-  {
-   "at": "12/07 23:51",
-   "ms": 1796655083000,
-   "t": "[뉴욕개장] AI 불안감 속 혼조 출발…나스닥 1.10%↓",
-   "src": "뉴스1",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1aUGl2WWk2c0RzSGktZE5CV2FlaG9jdVNnVzNKUHY4cXpBNnZLRDh0LVMtS2VkMWpDR2VtV2xWSHNxc3NybGFDUXZSS2YwemJoTE5JVm9FT0M?oc=5"
-  },
-  {
-   "at": "12/08 04:30",
-   "ms": 1796671800000,
-   "t": "호남 반도체 클러스터에 삼전-SK하이닉스 출신 전문가",
-   "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43Q3RGT3pYR2xUQzVCZS1kbTRaTDlTcklIWmJ6THctY3FqdUJrMVg3X3RjdGdmSDBuYU1rS1BTV3JUZ2lWMUhNVktMeTdkNUVMQWo5TjZXcjBDT0pyVWRZTXBtQWFRN2x5WEV6dElWa1JGbjgyZFHSAWZBVV95cUxNeWtBSG1TNTBESDlJMTVZWEppOUVmRnlrSUgtclhnWTRDZFctbUJHaW1SR2syR3g2RFlRNHJLaW9IZXNjdHJqcGVlYjd6SHUtUW54NS1laURpRUUyZmtjVDBKUmh4TlE?oc=5"
-  },
-  {
-   "at": "12/08 04:30",
-   "ms": 1796671800000,
-   "t": "“엔비디아·삼전닉스, 나가 있어” … 내년 AI판 뒤집는다는 ‘추론 5대장’",
-   "src": "매일경제",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBbjlRSHhfWUJzNXNqM1NxM01mUHVVQnVIQU12WHNHU0JVUzdHY2pROFFrVjUzVnpsdXJzT0RKOWgzOWVEc1Q0MHE5QXhEbWVqX0ZhQTN3?oc=5"
-  },
-  {
-   "at": "12/08 07:24",
-   "ms": 1796682240000,
-   "t": "뉴욕증시, 엔비디아ㆍ테슬라發 악재에 하락⋯나스닥 1.5%↓ [종합]",
-   "src": "이투데이",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51aE1hSTk1d3VOaFFkTUQyYlNrSk95c3FSOVJXQ09uRGZ6bmdEeWRnNGFCeERQQVJkbmkyd1I3eUc5aU5GUEtoa0x0OUhaUHd2S2ZVSw?oc=5"
-  },
-  {
-   "at": "12/08 07:38",
-   "ms": 1796683080000,
-   "t": "[AI MY 증시전망] 메모리 고점론 재부상…코스피 하락 출발 전망",
+   "at": "12/08 16:01",
+   "ms": 1796713260000,
+   "t": "[마감시황] AI 공포 이겨낸 코스피…외국인 1조 매도에도 2% 반등",
    "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XM1hHS0ZvOEVleWFVc3RQc3BYVFZsUXp1S1d1eFZULUI1ZkZWVmVzVzBaMXczSGJ0TDl3S2xxenZ4ekVQekZ5OHdjTnYtYVlNYkUtQk9HU3hYMElu?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91Nnl3SW15Y3lRT1JWdkc5LWx5dzZQWFlmSC02UjhqYnhENEhlOWl5UFByZ2RWR3VJSDFDSjdLMmV5cXVXYmkyeTBKWVdHT3A4MDdUY2swcUdhSjhW?oc=5"
+  },
+  {
+   "at": "12/08 16:36",
+   "ms": 1796715414000,
+   "t": "다시 떠오른 '반도체 정점론'에 주춤하는 코스피, 연말 반등 관건은 브로드컴·마이크론 실적",
+   "src": "비즈니스포스트",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtenFUdS10Wm5LemVibWo4ZXpBeXFTWm9jM0tDRG1BZzBnWXhzNEE4Z3UyNTdsMEEweUg2VFdNbUpuU0FOMVJwVWJYdVZhLWZodGFmVnJNQ3lJVEJpcVA5RmJoN3JCRG9uaXE1c2dKMXNFU2c?oc=5"
+  },
+  {
+   "at": "12/08 21:32",
+   "ms": 1796733126000,
+   "t": "양해각서 체결하는 과기정통부와 엔비디아",
+   "src": "뉴스1",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBDV3Z6WXVOSDVIX2pJNlJ5bFQyNXM0VC1HdW13R2xHZlI2aVlQb0tUS181ZkhaU0ozVW5jd29XUThlY1ZTUjdWd3ozcw?oc=5"
+  },
+  {
+   "at": "12/08 21:40",
+   "ms": 1796733622000,
+   "t": "엔비디아의 기후 단체 탈퇴로 AI 배출량 우려 커져｜Global Money Club",
+   "src": "중앙일보",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ja1J3bkZHZDJlajdsR2NhdENDZklZWldEVUdTSTFRclExYlZNTVpBUHlZV1FvWU5QQ3NSVlhoY2p2WXJqWjgwaVF4UkpNZEZlbEpQT01Pbmhwak0?oc=5"
+  },
+  {
+   "at": "12/08 23:11",
+   "ms": 1796739060000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...엔비디아 등 반도체주 동반 반등",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBVUFlQX0J2amdjRkthdVdycEZvZ0xoUmV1TE1YNjZqeXp6MVNOYVVDR3d1ZG50RVdtSThpWkY1WTh1RkNLUXZDOVJuS1FkUHBHTGVUOUdVZUZSd0ZX?oc=5"
+  },
+  {
+   "at": "12/08 23:49",
+   "ms": 1796741344000,
+   "t": "[뉴욕개장] AI 성장 우려 딛고 상승 출발…엔비디아 반등",
+   "src": "뉴스1",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1iVVJzeGwwQjZTdVRtaVQ1Zm4yS2loNzRKUlR6RUd3YlhTVWRHSG9yMXlnMGpvV2g5bUU5MUFoOXU5dGRKb1B2UkpaNG1iblNJVWpqaXdwelNZYVotUnJXeEhPVkF2cU0?oc=5"
+  },
+  {
+   "at": "12/09 01:47",
+   "ms": 1796748437000,
+   "t": "델 \"내년은 AI 에이전트 거버넌스 시대\"…삼성전자·IBK 사례 주목",
+   "src": "머니투데이",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBrU0NTanQzeVVHa2NfMk9QUGZ2aHpLY29CQUR5Um5sWnExMVVCYm82TXhBRVpvcVp3ZWdIb1JJazRVRE1VOXJaMldYY2VKNWJ0UnNGTGlIVTNZZ1BfNF84MVRBY09nekXSAWxBVV95cUxOSE5XX2RYdy1zSDB5a2FiVy1zSHV3bDhrcUNfcWJjWF9GdEFXdGxHUjZJOGtlb0tJSE1hYzFIOXMtOWEyOURDcElBTWpNLUtkQ3Y3YzJRTHVDOFVzS0NfQlFwcVdOV0diN2ExWVI?oc=5"
+  },
+  {
+   "at": "12/09 04:30",
+   "ms": 1796758200000,
+   "t": "이재용·최태원 내달 7일 광주行… 호남 반도체 산단 변전소도 첫 삽",
+   "src": "한국일보",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB6bDdkeFRSY1FfR2ZxdTdSS3JsTGhrWWZYOWt2MXliVUhoejZTN2ktRzViUjB1ZlJSVXVJYzIwTFhHYjZwUmg5SXU5UUY0YTRZQjFVdTljd01MYktaR215ZnhHeHdoRUZiTUlSNk8tMEpfbmvSAXNBVV95cUxQemw3ZHhUUmNRX0dmcXU3UktybExoa1lmWDlrdjF5YlVIaHo2UzdpLUc1YlIwdWZSUlV1SWMyMExYR2I2cFJoOUl1OVFGNGE0WUIxVXU5Y3dNTGJLWkdteWZ4R3h3aEVGYk1JUjZPLTBKX25r?oc=5"
+  },
+  {
+   "at": "12/09 07:01",
+   "ms": 1796767260000,
+   "t": "뉴욕증시, 금리 인상 전망에도 기술주 강세에 반등… 나스닥 0.84% 상승",
+   "src": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdng4eFBHSHVVZFdGNVhSU3UyQ2E4ZVZNc0dIdFBvQ1Raa0J3NjVJQzN2M0NPdmRUZDJET0FraFFtc3VlWWFVb1BCbVo2VTd0dGRKVnZQR0ZpNzFEOVZiRjZwLWxYUV9BSUFNYTBNMjE4V0oxT2FYMEo4V3FiWlhZQ0trNmk0NGZq?oc=5"
+  },
+  {
+   "at": "12/09 07:18",
+   "ms": 1796768337000,
+   "t": "\"中 메모리 주문 줄어도…내년 AI 반도체 공급 부족 여전\"",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43MkQwQi1ETGYtMzV6WFBJb25CN185TVE3QWplWWtnS2ZFTk5SejBrZGYzUkpKYXA1dll4Y29DMFFaaTlNajExVHRudjB6MUNKRm9YaTlOX0hyUQ?oc=5"
   }
  ],
  "errors": [],
- "pool": 386,
+ "pool": 417,
  "ok": true
 }
