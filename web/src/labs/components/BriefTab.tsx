@@ -3,7 +3,6 @@ import type { DayData } from '../../types'
 import briefCss from '../brief.css?inline'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
-import { LAB } from '../lab'
 
 // 브리핑 본문은 render.py 가 template-v5.html 로 만든 HTML 그대로다(지난 회차 archive/ 와 글자까지 같다). 실험실은 표준 A 로 바꾼 labs/brief.css 로 입힌다.
 // 다크는 몽타주 변수가 문서 :root(data-theme, 시스템 설정)에서 바뀌어 Shadow DOM 으로 상속되므로 따로 맞추지 않는다.
@@ -28,9 +27,9 @@ export function BriefTab({ data }: { data: DayData }) {
   }
   return (
     <div>
-      <div className={`mb-3 flex ${LAB ? 'justify-between' : 'justify-end'}`}>
+      <div className="mb-3 flex justify-between">
         {/* 7.12-beta.1: 브리핑 본문 전체가 AI 작성이라는 표시(앱인토스 정책 2-4) */}
-        {LAB && <Badge tone="brand">AI 작성, 공개 자료 기반</Badge>}
+        <Badge tone="brand">AI 작성, 공개 자료 기반</Badge>
         <Button variant="assistive" size="small" onClick={toggle}>{open ? '전부 접기' : '전부 펼치기'}</Button>
       </div>
       <div ref={host} />
