@@ -5,3 +5,5 @@
 export const TOSS = import.meta.env.MODE === 'toss'
 // 실시간 차트 스위치(2026-12-08 결정 "켜 두되 바로 끌 수 있게"): VITE_TOSS_LIVE=perp npm run build:toss 로 빌드하면
 // 토스 중계기를 부르지 않고 해외 추종가만 쓴다(src/lib/live.ts 의 KRX)
+// 중계기 끄기: VITE_TOSS_LIVE=perp 이면 실시간 차트(live.ts)와 수급(NowCard FlowRow) 모두 토스 중계기를 부르지 않는다
+export const RELAY_OFF = TOSS && import.meta.env.VITE_TOSS_LIVE === 'perp'

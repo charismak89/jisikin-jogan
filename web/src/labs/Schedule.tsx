@@ -31,7 +31,7 @@ function macroEvents(j: { items?: Macro[] }): Ev[] {
   return (j.items || []).flatMap((m) => {
     const at = m.kst || m.date || ''
     if (!/^\d{4}-\d{2}-\d{2}/.test(at)) return []
-    return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
+    return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: !TOSS && m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
   })
 }
 const BASE_CODES = ['005930', '000660']
