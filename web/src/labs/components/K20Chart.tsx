@@ -6,6 +6,7 @@ import { tone } from '../lib/tone'
 import { ChartSheet } from './ChartSheet'
 import { ZoomButton } from './ui/zoom-button'
 import { Disclosure } from './ui/disclosure'
+import { LAB } from '../lab'
 
 /** 코스피 일봉(중계기 /v1/kospi-daily, 2026-11-27, 같은 날 메인 전환). 오늘 봉이 장중에 바뀌니 화면이 보일 때 1분마다 다시 받는다 */
 function useKospiDaily(relay: string | null) {
@@ -69,7 +70,7 @@ export function K20Chart({ data }: { data: DayData }) {
     r.open != null ? `시초가 ${nf(r.open, 2)} ${r.in_range ? '구간 안' : '구간 밖'}` : null].filter(Boolean).join(', ')
   return (
     <Card aria-label="코스피 최근 20거래일과 예측 기록">
-      <CardHeader title="코스피 20거래일 · 예측 기록" aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
+      <CardHeader title={LAB ? '코스피 20거래일 · 범위 적중 기록' : '코스피 20거래일 · 예측 기록'} aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
       {big && <ChartSheet onClose={closeBig} spec={{ kind: 'k20', title: '코스피 20거래일과 예측 기록', rows, ohlc: useC ? rows.map((r) => daily[r.date]).filter(Boolean) as DayOhlc[] : null,
         note: `${useC ? '봉은 코스피 일봉' : '선은 종가'}, 회색 막대는 그날 아침 예상 구간(띠 색이 오늘), 점은 실제 시초가(초록: 구간 안)` }} />}
       <div className="relative rounded-sm" {...({ tabIndex: 0, role: 'group', 'aria-label': `코스피 최근 ${closes.length}거래일 종가와 예상 구간 차트. 좌우 화살표로 날짜를 옮깁니다`, onKeyDown: onKey, onBlur: () => setTip(null) })}>
@@ -110,7 +111,7 @@ export function K20Chart({ data }: { data: DayData }) {
               <caption className="sr-only">코스피 최근 {rows.length}거래일 종가, 아침 전망 구간, 시초가</caption>
               <thead><tr className="border-b border-line text-caption1 text-fg-2">
                 <th scope="col" className="py-1.5 text-left font-semibold">날짜</th><th scope="col" className="font-semibold">종가</th>
-                <th scope="col" className="font-semibold">아침 전망</th><th scope="col" className="font-semibold">시초가</th><th scope="col" className="font-semibold">결과</th>
+                <th scope="col" className="font-semibold">{LAB ? '아침 범위' : '아침 전망'}</th><th scope="col" className="font-semibold">시초가</th><th scope="col" className="font-semibold">결과</th>
               </tr></thead>
               <tbody>{[...rows].reverse().map((r) => (
                 <tr key={r.date} className="border-b border-line last:border-0">
@@ -134,11 +135,13 @@ function Legend({ candle, cap }: { candle: boolean; cap: string }) {
   return (
     <div className="mt-3">
       {cap && <p className="text-label2 font-semibold text-fg">{hitText(cap)}</p>}
+      {/* 7.12-beta.1: 적중 기록 아래 보장 아님 문구(앱인토스 선례와 같은 말) */}
+      {cap && LAB && <p className="text-caption1 text-fg-2">과거 기록이에요. 앞으로의 결과를 보장하지 않아요.</p>}
       <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-caption1 text-fg-2" aria-label="범례">
         {candle ? item(<><line x1="7" x2="7" y1="1" y2="13" stroke="var(--mt-fin-up)" /><rect x="4.5" y="4" width="5" height="6" fill="var(--mt-fin-up)" /></>, '일봉')
           : item(<line x1="1" x2="13" y1="7" y2="7" stroke="var(--mt-foreground-neutral-primary)" strokeWidth="1.8" />, '종가')}
-        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-line" />, '아침 전망 구간')}
-        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-band stroke-band-line" />, '오늘 전망')}
+        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-line" />, LAB ? '아침 범위' : '아침 전망 구간')}
+        {item(<rect x="3.5" y="1" width="7" height="12" rx="2" className="fill-band stroke-band-line" />, LAB ? '오늘 범위' : '오늘 전망')}
         {item(<circle cx="7" cy="7" r="4" fill="var(--mt-foreground-positive-primary)" />, '시초가 구간 안')}
         {item(<circle cx="7" cy="7" r="4" fill="var(--mt-surface-elevated-primary)" stroke="var(--mt-foreground-neutral-secondary)" strokeWidth="1.8" />, '구간 밖')}
       </ul>
@@ -147,4 +150,4 @@ function Legend({ candle, cap }: { candle: boolean; cap: string }) {
 }
 
 // render.py 의 '최근 10회 구간 안 9' 를 '최근 10회 중 9회 시초가가 전망 구간 안' 으로 읽기 쉽게. 모양이 다르면 그대로 둔다
-const hitText = (cap: string) => { const m = /^최근 (\d+)회 구간 안 (\d+)$/.exec(cap.trim()); return m ? `최근 ${m[1]}회 중 ${m[2]}회 시초가가 전망 구간 안` : cap }
+const hitText = (cap: string) => { const m = /^최근 (\d+)회 구간 안 (\d+)$/.exec(cap.trim()); return m ? `최근 ${m[1]}회 중 ${m[2]}회 시초가가 ${LAB ? '아침 범위' : '전망 구간'} 안` : cap }
