@@ -16,6 +16,7 @@
 | `holidays.json` | 휴장일. 회차 스크립트가 토스 장 달력으로 하루 전에 자동 기록한다. 휴장 다음 회차의 야간선물 게이트 면제도 이 파일로 판정 | 회차 자동(사람은 고칠 때만) |
 | `market_hours.json` | 정규장 시간이 평소(09:00~15:30)와 다른 날(수능일, 새해 첫 거래일). 회차 스크립트가 토스 장 달력으로 하루 전에 자동 기록한다. 화면 제목, 차트 시각, 추종가 기준 시각이 이 파일을 따른다 | 회차 자동(사람은 고칠 때만) |
 | `macro_events.json` / `macrocheck.py` | 경제 일정(FOMC, 금통위 기준금리 결정, 미국 CPI, 고용지표). 일정탭이 읽는다. 미국 일정은 공식 페이지의 동부시간(et)을 적고 `python3 macrocheck.py --write` 가 한국시간(kst)을 채운다. 주간 점검이 앞으로 4주를 공식 페이지와 대조한다 | 주간 점검 제안 → 관리 세션 |
+| `event_calendar.json` | 해외, 행사 일정(일본은행 금리 결정, MSCI 분기 리뷰 발표, 세미콘 코리아, 엔비디아 GTC, 컴퓨텍스). 일정탭이 읽는다. 현지 날짜(date)로 적고, 공식 페이지로 확인 못 한 항목은 `unverified: true`(화면에 '날짜 미확인'). 주간 대조 대상이 아니고 연 1회 채운다. `macrocheck.py` 가 형식을 같이 검사한다. |
 | `template-v5.html` / `style.css` | render.py 가 쓰는 HTML 뼈대·디자인(인라인 CSS 와 style.css 는 같은 내용). `/v5/` 화면은 2026-10-22 삭제했지만 브리핑 탭 본문(`day.json.brief_html`)·접힘 4,000자 게이트·지난 회차(`archive/`) 화면이 여기서 나온다. 이름에 v5 가 남았어도 지우지 않는다 | 사람 |
 | `template-v4.html` | v4 뼈대. 되돌릴 때 render.py 의 TEMPLATE 한 줄만 바꾼다 | — |
 | `fetch_perp.py` | 해외 24시간 추종가(Hyperliquid) → `perp.json`. 대시보드 장외 구간·종목 예측 입력 | — |

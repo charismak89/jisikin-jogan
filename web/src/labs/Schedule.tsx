@@ -2,6 +2,7 @@
 // 토스증권(주 단위 줄 + 날짜별 목록 + 분류 칩), 앤트위키(분류, 출처 표기), 네이버(MY 종목만)를 참고해 줄였다.
 //  - 시장 일정: 휴장(holidays.json), 장 시간 변경(market_hours.json), 코스피200 만기(둘째 목요일, 휴장이면 앞 영업일). 회차가 이미 쓰는 파일이다.
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
+//  - 해외 일정(2026-12-08, 7.13 메인 전환, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
 import { TOSS } from './toss'
@@ -13,16 +14,16 @@ import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
 import { isKr, loadStore } from './Watch'
 
-type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO'
-interface Ev { date: string; kind: Kind; title: string; name?: string; code?: string; rcept_no?: string; approx?: boolean; time?: string; note?: string; src?: string }
-type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div'
+type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO' | 'EVT'
+interface Ev { date: string; kind: Kind; title: string; name?: string; code?: string; rcept_no?: string; approx?: boolean; time?: string; note?: string; src?: string; srcL?: string }
+type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div' | 'evt'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
-const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당']]
-const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : k === 'DIV')
-// 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
-const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2' }
-const KIND_L: Record<Kind, string> = { MKT: '시장', IR: '실적·IR', EARN: '실적·IR', DIV: '배당', ECO: '경제' }
+const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당'], ['evt', '행사']]
+const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : f === 'evt' ? k === 'EVT' : k === 'DIV')
+// 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색, 행사는 더 흐린 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
+const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2', EVT: 'bg-fg-3' }
+const KIND_L: Record<Kind, string> = { MKT: '시장', IR: '실적·IR', EARN: '실적·IR', DIV: '배당', ECO: '경제', EVT: '행사' }
 
 interface Macro { kind: string; title: string; et?: string; kst?: string; date?: string; note?: string; src?: string }
 /** macro_events.json → 일정. 미국 일정은 kst(한국시간, macrocheck.py 가 채움), 국내는 date */
@@ -32,6 +33,18 @@ function macroEvents(j: { items?: Macro[] }): Ev[] {
     const at = m.kst || m.date || ''
     if (!/^\d{4}-\d{2}-\d{2}/.test(at)) return []
     return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: !TOSS && m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
+  })
+}
+interface Extra { kind: string; date: string; end?: string; title: string; note?: string; src?: string; unverified?: boolean }
+/** event_calendar.json → 일정. 일본은행은 경제, MSCI 는 시장, 행사는 행사 분류. 기간 행사는 첫날에만 '~끝날'로 둔다 */
+const XK: Record<string, [Kind, string]> = { BOJ: ['ECO', '일본은행 일정'], MSCI: ['MKT', 'MSCI 일정'], EVENT: ['EVT', '행사 공식 사이트'] }
+function extraEvents(j: { items?: Extra[] }): Ev[] {
+  return (j.items || []).flatMap((x) => {
+    const k = XK[x.kind]
+    if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) return []
+    const end = x.end && x.end > x.date ? `~${+x.end.slice(5, 7)}/${+x.end.slice(8)}` : ''
+    const note = [end, x.note, x.unverified ? '날짜 미확인' : ''].filter(Boolean).join(', ')
+    return [{ date: x.date, kind: k[0], title: x.title, note: note || undefined, src: !TOSS && x.src?.startsWith('https://') ? x.src : undefined, srcL: k[1] }]
   })
 }
 const BASE_CODES = ['005930', '000660']
@@ -59,7 +72,9 @@ function marketEvents(hol: Record<string, string>, hrs: Record<string, { open: s
     let e = addDays(first, ((4 - dow(first) + 7) % 7) + 7)   // 둘째 목요일
     while (isHol(e)) e = addDays(e, -1)
     const mm = toD(e).getUTCMonth() + 1
-    if (e >= from && e <= to) out.push({ date: e, kind: 'MKT', title: [3, 6, 9, 12].includes(mm) ? '코스피200 선물, 옵션 동시 만기' : '코스피200 옵션 만기' })
+    if (e >= from && e <= to) out.push({ date: e, kind: 'MKT', title: [3, 6, 9, 12].includes(mm) ? '코스피200 선물, 옵션 동시 만기' : '코스피200 옵션 만기',
+      // 6월, 12월 만기 다음 매매일에 코스피200 정기변경이 반영된다(2026-12-08, 7.13)
+      note: mm === 6 || mm === 12 ? '다음 매매일 코스피200 정기변경' : undefined })
   }
   return out
 }
@@ -86,8 +101,8 @@ export function Schedule({ data }: { data: DayData }) {
   useEffect(() => {
     let dead = false
     const j = (p: string) => fetch(site(p), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-    Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json')]).then(([h, m, x]) => {
-      if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')))
+    Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json'), j('event_calendar.json')]).then(([h, m, x, y]) => {
+      if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x), ...extraEvents(y)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')))
     })
     return () => { dead = true }
   }, [today])
@@ -201,8 +216,8 @@ export function Schedule({ data }: { data: DayData }) {
                   <li key={i} className="flex gap-2.5">
                     <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', DOT[e.kind])} aria-hidden />
                     <div className="min-w-0">
-                      <p className="text-body2 font-semibold text-fg">{e.kind !== 'ECO' && e.name ? `${e.name} ` : ''}{e.title}{e.approx && <span className="font-normal text-fg-2"> (공시일)</span>}{e.note && <span className="font-normal text-fg-2"> ({e.note})</span>}</p>
-                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <> · 한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <> · <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a></>}{e.src && <> · <a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.name || '공식 일정'}</a></>}</p>
+                      <p className="text-body2 font-semibold text-fg">{e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : ''}{e.title}{e.approx && <span className="font-normal text-fg-2"> (공시일)</span>}{e.note && <span className="font-normal text-fg-2"> ({e.note})</span>}</p>
+                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <> · 한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <> · <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a></>}{e.src && <> · <a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.srcL || e.name || '공식 일정'}</a></>}</p>
                     </div>
                   </li>
                 ))}
