@@ -1,0 +1,21 @@
+{
+ "_note": "해외 중앙은행, 지수 리뷰, 반도체 행사 일정(2026-12-08, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'). 실험실 일정탭만 읽는다. macro_events.json 과 따로 둔 까닭: 모의투자, 코인 집사가 macro_events.json 을 읽고, 주간 4주 대조(WEEKLY 2-1) 대상이 아니다. 모든 날짜는 현지 날짜(date, 끝나는 날은 end). 공식 페이지에서 날짜를 확인하지 못한 항목은 unverified: true 로 두고 화면에 '날짜 미확인'을 붙인다. 점검은 연 1회(마지막 일정이 60일 안이면 macrocheck.py 가 경고) 또는 사람이 공식 페이지를 볼 때 unverified 를 지운다. 코스피200 만기는 화면이 둘째 목요일 규칙으로 계산하므로 여기 넣지 않는다. 증권사 자료는 출처로 쓰지 않는다(src 는 공식 페이지만).",
+ "checked": "2026-12-08",
+ "items": [
+  {"kind": "BOJ", "date": "2027-01-22", "title": "일본은행 금리 결정", "note": "1/21~22 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"},
+  {"kind": "MSCI", "date": "2027-02-09", "title": "MSCI 분기 리뷰 발표", "note": "3/1 반영", "src": "https://www.msci.com/index-review"},
+  {"kind": "EVENT", "date": "2027-02-17", "end": "2027-02-19", "title": "세미콘 코리아 2027", "note": "서울 코엑스", "src": "https://www.semiconkorea.org/"},
+  {"kind": "EVENT", "date": "2027-03-15", "end": "2027-03-18", "title": "엔비디아 GTC 2027", "note": "공식 FAQ 는 3/14 시작으로 적음", "src": "https://www.nvidia.com/en-us/gtc/", "unverified": true},
+  {"kind": "BOJ", "date": "2027-03-18", "title": "일본은행 금리 결정", "note": "3/17~18 회의", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "BOJ", "date": "2027-04-28", "title": "일본은행 금리 결정", "note": "4/27~28 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "MSCI", "date": "2027-05-10", "title": "MSCI 분기 리뷰 발표", "note": "5/28 반영", "src": "https://www.msci.com/index-review", "unverified": true},
+  {"kind": "EVENT", "date": "2027-06-01", "end": "2027-06-04", "title": "컴퓨텍스 2027", "note": "타이베이", "src": "https://www.computextaipei.com.tw/", "unverified": true},
+  {"kind": "BOJ", "date": "2027-06-11", "title": "일본은행 금리 결정", "note": "6/10~11 회의", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "BOJ", "date": "2027-07-22", "title": "일본은행 금리 결정", "note": "7/21~22 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "MSCI", "date": "2027-08-12", "title": "MSCI 분기 리뷰 발표", "note": "9/1 반영", "src": "https://www.msci.com/index-review", "unverified": true},
+  {"kind": "BOJ", "date": "2027-09-22", "title": "일본은행 금리 결정", "note": "9/21~22 회의", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "BOJ", "date": "2027-10-29", "title": "일본은행 금리 결정", "note": "10/28~29 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true},
+  {"kind": "MSCI", "date": "2027-11-11", "title": "MSCI 분기 리뷰 발표", "note": "12/1 반영", "src": "https://www.msci.com/index-review", "unverified": true},
+  {"kind": "BOJ", "date": "2027-12-17", "title": "일본은행 금리 결정", "note": "12/16~17 회의", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm", "unverified": true}
+ ]
+}
