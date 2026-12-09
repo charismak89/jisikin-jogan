@@ -8,7 +8,7 @@
 - 목적: 앱인토스 광고 조건(자연 유입 500명 누적, 12/26 시행)을 채울 공짜 유입 경로. 공유 링크와 토스 밖 링크는 자연 유입으로 센다.
 - 7.19: 웹(실험실만) 맨 아래 "토스에서 개장 전 3분을 검색해 보세요" 줄. `LAB && !TOSS`.
 - 7.20: 미니앱 빌드(TOSS)에만 머리 오른쪽 공유 단추(`web/src/labs/TossShare.tsx`, SDK `Share.createLink` + `Share.sendMessage`, 동적 import). 메인, 실험실 산출물에는 없다(grep 확인).
-- 열린 항목(미니앱 출시 뒤 순서): ① KK가 콘솔에서 "출시하기" ② 메인 전환 PR: App.tsx 안내 줄의 `LAB &&` 삭제, versions.json main = labs ③ `npm run build:toss` 로 새 번들(공유 단추 포함)을 만들어 /mnt/project-files/appintoss/bundle/ 에 복사, KK가 콘솔 업데이트 검토 요청 ④ 토스앱에서 공유 단추로 카톡 링크가 열리는지 확인(출시 전 QR 테스트에서는 createLink 가 실패할 수 있다, 확인 안 함).
+- 열린 항목(미니앱 출시 뒤 순서): ① KK가 콘솔에서 "출시하기" ② 메인 전환 PR: App.tsx 안내 줄의 `LAB &&` 삭제, versions.json main = labs ③ `npm run build:toss` 로 새 번들(공유 단추 포함)을 만들어 /mnt/project-files/appintoss/bundle/ 에 복사, KK가 콘솔 업데이트 검토 요청 ④ 토스앱에서 공유 단추로 카톡 링크가 열리는지 확인(출시 전 QR 테스트에서는 createLink 가 실패할 수 있다, 확인 안 함). 공유 시트를 닫았을 때 "공유 창을 열지 못했어요" 토스트가 뜨면 취소는 조용히 넘기게 고친다.
 - 홍보 계획 문서: https://claude.ai/artifact/X1UXN4Rp3DuMSKv1ZoE8Ww
 
 ## 0-45. 2026-12-09 일정 탭 주차 표기 수정(메인과 실험실 7.18), 콘솔 스크린샷
