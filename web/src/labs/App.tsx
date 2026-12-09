@@ -2,7 +2,7 @@
 //  - 머리말을 한 줄로 줄여 첫 카드가 첫 화면 위쪽에 오게 한다(390px 에서 메인은 카드가 약 230px 아래).
 //  - 첫 카드(NowCard)는 시간대마다 바뀐다. 기존 전망 카드는 '오늘 브리핑 요약'으로 줄여 아래에 둔다.
 //  - '예측 → 실시간' 카드(LiveChart)는 뺐다. 종목 선택과 종목별 전망 구간, 시가 채점은 첫 카드로 옮겼다(2026-11-26)
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs'
 import { Button } from './components/ui/button'
 import type { DayData } from '../types'
@@ -28,7 +28,7 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
-import { TOSS } from './toss'
+import { TOSS, tlog } from './toss'
 import { TossShare } from './TossShare'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
@@ -115,6 +115,15 @@ export default function App() {
       .then(setData, () => setErr('오늘 데이터(day.json)가 아직 없습니다. 다음 회차(평일 07:45) 발행부터 보입니다.'))
   }, [])
   useEffect(dropOldKey, [])
+  // 미니앱 핵심 지표(toss.ts tlog): 탭마다 세션에 한 번만 보낸다. 미니앱 빌드가 아니면 tlog 가 아무것도 하지 않는다
+  const logged = useRef(new Set<string>())
+  useEffect(() => {
+    if (!TOSS || !data) return
+    const name = tab === 'dash' ? 'range_view' : tab === 'brief' ? 'brief_open' : tab === 'schedule' ? 'schedule_open' : null
+    if (!name || logged.current.has(name)) return
+    logged.current.add(name)
+    tlog(name, { issue: data.issue })
+  }, [data, tab])
   const live = useMemo(() => (data ? new Live(data.day) : null), [data])
   useEffect(() => (live ? live.start() : undefined), [live])
   // 밤 추종가는 정규장 마감 뒤에만 받는다(장중과 장 전에는 부르지 않는다)

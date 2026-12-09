@@ -7,7 +7,8 @@ import { IconButton } from './components/ui/icon-button'
 import { useToast } from './components/ui/toast'
 
 const APP = 'intoss://premarket-3min'
-const MESSAGE = '개장 전 3분: 출근길 시초가 범위와 아침 브리핑을 토스에서 볼 수 있어요.'
+// 2026-12-09 policy-reviewer 권장: 계산 근거(야간선물)와 AI 표기를 같이 넣는다
+const MESSAGE = '개장 전 3분: 야간선물로 계산한 시초가 범위와 AI 아침 브리핑을 확인해 보세요.'
 
 export function TossShare() {
   const toast = useToast()

@@ -191,7 +191,7 @@ export function NowCard({ data, live, feed }: { data: DayData; live: Live; feed:
 
       <div className="mt-2 flex items-center justify-between gap-2">
         {/* 7.21(2026-12-09 사용자 "제미나이 피드백 반영"): 390px 에서 제목이 '크게 보기'에 밀려 잘리던 것을 두 줄까지 감싸게 한다(문구는 심사 결과까지 그대로). 메인 전환 7.22 */}
-        <div className={`min-w-0 text-caption1 font-semibold text-fg-2 break-keep`}>{M.label}</div>
+        <div className="min-w-0 text-caption1 font-semibold text-fg-2 break-keep">{M.label}</div>
         <ZoomButton onClick={() => setBig(true)} />
       </div>
       <div className="flex flex-wrap items-baseline gap-x-2">
