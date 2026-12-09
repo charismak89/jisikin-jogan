@@ -30,6 +30,7 @@ import { NightFeed } from './night'
 import { frame } from './clock'
 import { TOSS } from './toss'
 import { LAB } from './lab'
+import { TossShare } from './TossShare'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
 const NAV: [string, string, React.ReactNode][] = [
@@ -148,6 +149,7 @@ export default function App() {
             {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
             {!TOSS && live && live.KRX && <Feedback live={live} tab={tab} />}
             {!TOSS && <ThemeButton />}
+            {TOSS && <TossShare />}
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
