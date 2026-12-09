@@ -8,7 +8,9 @@ import { arrow, hm, kstDay, md, nf, sg, tk } from '../lib/fmt'
 import { dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
-import { RELAY_OFF } from './toss'
+import { RELAY_OFF, TOSS } from './toss'
+import { LAB } from './lab'
+const WRAP = LAB || TOSS
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
@@ -190,7 +192,8 @@ export function NowCard({ data, live, feed }: { data: DayData; live: Live; feed:
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <div className="min-w-0 truncate text-caption1 font-semibold text-fg-2">{M.label}</div>
+        {/* 7.21(2026-12-09 사용자 "제미나이 피드백 반영"): 390px 에서 제목이 '크게 보기'에 밀려 잘리던 것을 두 줄까지 감싸게 한다(문구는 심사 결과까지 그대로). 실험실과 미니앱만 */}
+        <div className={`min-w-0 text-caption1 font-semibold text-fg-2 ${WRAP ? 'break-keep' : 'truncate'}`}>{M.label}</div>
         <ZoomButton onClick={() => setBig(true)} />
       </div>
       <div className="flex flex-wrap items-baseline gap-x-2">

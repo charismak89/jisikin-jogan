@@ -6,6 +6,8 @@
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
 import { TOSS } from './toss'
+import { LAB } from './lab'
+const COMPACT = LAB || TOSS
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
 import { site } from '../lib/site'
@@ -209,8 +211,10 @@ export function Schedule({ data }: { data: DayData }) {
           <section key={d} id={`day-${d}`} className="scroll-mt-4 border-t border-line py-3 first:border-t-0">
             <h3 className="mb-2 flex items-center gap-2 text-label1 font-bold text-fg-2">
               {+d.slice(5, 7)}/{+d.slice(8)} {DOW[dow(d)]}{d === today && <span className="rounded bg-fill px-1.5 py-px text-caption1 font-semibold">오늘</span>}
+              {/* 7.21(2026-12-09 사용자 "제미나이 피드백 반영"): 일정 없는 날은 제목 줄 옆 한 줄로 줄여 다음 일정이 첫 화면에 보이게 한다. 실험실과 미니앱만 */}
+              {COMPACT && !evs.length && <span className="text-body2 font-normal">일정 없음</span>}
             </h3>
-            {!evs.length ? <p className="text-body2 text-fg-2">일정이 없습니다</p> : (
+            {!evs.length ? (COMPACT ? null : <p className="text-body2 text-fg-2">일정이 없습니다</p>) : (
               <ul className="space-y-2.5">
                 {evs.map((e, i) => (
                   <li key={i} className="flex gap-2.5">
