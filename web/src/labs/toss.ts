@@ -7,3 +7,12 @@ export const TOSS = import.meta.env.MODE === 'toss'
 // 토스 중계기를 부르지 않고 해외 추종가만 쓴다(src/lib/live.ts 의 KRX)
 // 중계기 끄기: VITE_TOSS_LIVE=perp 이면 실시간 차트(live.ts)와 수급(NowCard FlowRow) 모두 토스 중계기를 부르지 않는다
 export const RELAY_OFF = TOSS && import.meta.env.VITE_TOSS_LIVE === 'perp'
+
+// 앱인토스 핵심 지표용 이벤트(2026-12-09 출시 뒤 "알아서 진행"). 콘솔 '핵심 지표'에서 이 log_name 으로 전환 지표를 만든다.
+// 미니앱 빌드에서만 보낸다. SDK 는 동적 import 라 메인과 실험실 산출물에는 들어가지 않는다. 미지원 앱 버전은 SDK 가 조용히 무시한다.
+//   range_view: 오늘 회차 데이터로 대시보드를 본 순간(대표 전환 후보, 핵심 행동 "출근길에 오늘 시초가 범위 확인")
+//   brief_open, schedule_open: 브리핑, 일정 탭을 연 순간(보조 전환 후보)
+export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open', params: Record<string, string> = {}) {
+  if (!TOSS) return
+  import('@apps-in-toss/web-framework').then(({ Analytics }) => Analytics.log({ log_name: name, log_type: 'event', params })).catch(() => { /* 기록 실패는 화면에 영향 없음 */ })
+}

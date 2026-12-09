@@ -2,7 +2,7 @@
 //  - 머리말을 한 줄로 줄여 첫 카드가 첫 화면 위쪽에 오게 한다(390px 에서 메인은 카드가 약 230px 아래).
 //  - 첫 카드(NowCard)는 시간대마다 바뀐다. 기존 전망 카드는 '오늘 브리핑 요약'으로 줄여 아래에 둔다.
 //  - '예측 → 실시간' 카드(LiveChart)는 뺐다. 종목 선택과 종목별 전망 구간, 시가 채점은 첫 카드로 옮겼다(2026-11-26)
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs'
 import { Button } from './components/ui/button'
 import type { DayData } from '../types'
@@ -28,8 +28,7 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
-import { TOSS } from './toss'
-import { LAB } from './lab'
+import { TOSS, tlog } from './toss'
 import { TossShare } from './TossShare'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
@@ -116,6 +115,15 @@ export default function App() {
       .then(setData, () => setErr('오늘 데이터(day.json)가 아직 없습니다. 다음 회차(평일 07:45) 발행부터 보입니다.'))
   }, [])
   useEffect(dropOldKey, [])
+  // 미니앱 핵심 지표(toss.ts tlog): 탭마다 세션에 한 번만 보낸다. 미니앱 빌드가 아니면 tlog 가 아무것도 하지 않는다
+  const logged = useRef(new Set<string>())
+  useEffect(() => {
+    if (!TOSS || !data) return
+    const name = tab === 'dash' ? 'range_view' : tab === 'brief' ? 'brief_open' : tab === 'schedule' ? 'schedule_open' : null
+    if (!name || logged.current.has(name)) return
+    logged.current.add(name)
+    tlog(name, { issue: data.issue })
+  }, [data, tab])
   const live = useMemo(() => (data ? new Live(data.day) : null), [data])
   useEffect(() => (live ? live.start() : undefined), [live])
   // 밤 추종가는 정규장 마감 뒤에만 받는다(장중과 장 전에는 부르지 않는다)
@@ -194,8 +202,8 @@ export default function App() {
             {past && <p className="mt-4 px-2 text-center text-caption1 text-fg-2">{md(data.issue)} 회차가 마지막 발행입니다.</p>}
             {/* 7.19(2026-12-09 사용자 결정 "미니앱 링크 먼저"): 웹 방문자를 토스 미니앱으로 보낸다(토스 밖 유입은 광고 조건 500명의 자연 유입에 들어간다).
                 문구는 앱인토스 외부 광고 가이드 대표 문구("'토스'에서 [서비스명]을 검색해보세요")를 따른다. intoss:// 링크는 출시 뒤에만 열려 검색 안내로 둔다.
-                메인 전환은 미니앱 출시(검수 승인) 뒤에 한다. 미니앱 빌드에서는 빠진다 */}
-            {LAB && !TOSS && <p className="mt-6 rounded-md bg-fill px-3 py-2 text-center text-caption1 leading-relaxed text-fg-2">토스 미니앱으로도 볼 수 있어요. 토스에서 <b className="font-semibold text-fg">개장 전 3분</b>을 검색해 보세요.</p>}
+                2026-12-09 미니앱 출시 뒤 메인 전환(7.22). 미니앱 빌드에서는 빠진다 */}
+            {!TOSS && <p className="mt-6 rounded-md bg-fill px-3 py-2 text-center text-caption1 leading-relaxed text-fg-2">토스 미니앱으로도 볼 수 있어요. 토스에서 <b className="font-semibold text-fg">개장 전 3분</b>을 검색해 보세요.</p>}
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
             <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 적중률을 같이 보세요.</p>
             {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
