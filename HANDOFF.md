@@ -8,7 +8,7 @@
 - 증상(KK 12/10 09:31): 미니앱에서 장 시작 뒤 수급 줄이 없고 차트가 해외 추종가만 그림. 12/8 결정은 미니앱도 장중 토스 시세와 수급을 보여 주는 것(관심 탭만 제외). 출시 번들과 7.23 번들 모두 `VITE_TOSS_LIVE` 없이 빌드돼 중계기를 부른다(번들 코드로 확인).
 - 원인: SDK 3.1.0 이상 번들(우리는 3.12.2)은 `https://<appName>.apps.tossmini.com`(서비스), `private-apps.tossmini.com`(QR 테스트)으로 서비스된다. 12/9 에 넣은 `web.tossmini.com`, `private-web.tossmini.com` 은 3.0.x 전용이다(공식 server-api 문서 "SDK 3.x Origin 변경 안내"). 새 주소로 부르면 `access-control-allow-origin` 이 없어 브라우저가 막고, 화면은 수급을 숨기고 추종가로 폴백한다.
 - 조치(KK, VM): `/etc/jogan-relay.env` ALLOW_ORIGINS 끝에 두 주소 추가 뒤 `sudo systemctl restart jogan-relay`. 번들 재업로드는 필요 없다.
-- 확인 명령: `curl -s -o /dev/null -D - -H "Origin: https://premarket-3min.apps.tossmini.com" https://129-225-146-153.sslip.io/v1/flow | grep -i access-control` → `access-control-allow-origin: https://premarket-3min.apps.tossmini.com`. 열린 항목: KK 적용 뒤 이 명령으로 확인하고 이 줄을 고친다.
+- 확인 명령: `curl -s -o /dev/null -D - -H "Origin: https://premarket-3min.apps.tossmini.com" https://129-225-146-153.sslip.io/v1/flow | grep -i access-control` → `access-control-allow-origin: https://premarket-3min.apps.tossmini.com`. 적용 완료(KK 12/10 10:08 KST). 서비스, QR 두 주소 모두 /v1/flow, /v1/live 허용 헤더 확인. 미니앱 화면에서 수급 줄이 보이는지는 KK 확인 대기(확인 안 함).
 - 핵심 지표(0-47 ③ 보충): 공식 문서상 데이터는 실제 출시 뒤부터 집계, 분석 화면은 출시 다음 날부터, 지표 변경은 다음 날부터 적용. 이벤트 전 log_name 직접 등록 가능 여부는 문서에 없다(확인 안 함).
 
 ## 0-47. 2026-12-09 심사 문구 검토 에이전트(policy-reviewer), 앱인토스 정책 요약과 콘솔 문구 사본(화면 변화 없음)
