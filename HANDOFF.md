@@ -4,6 +4,13 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-48. 2026-12-10 미니앱 장중 수급과 토스 시세가 안 보인 원인: 중계기 CORS 주소(화면 변화 없음)
+- 증상(KK 12/10 09:31): 미니앱에서 장 시작 뒤 수급 줄이 없고 차트가 해외 추종가만 그림. 12/8 결정은 미니앱도 장중 토스 시세와 수급을 보여 주는 것(관심 탭만 제외). 출시 번들과 7.23 번들 모두 `VITE_TOSS_LIVE` 없이 빌드돼 중계기를 부른다(번들 코드로 확인).
+- 원인: SDK 3.1.0 이상 번들(우리는 3.12.2)은 `https://<appName>.apps.tossmini.com`(서비스), `private-apps.tossmini.com`(QR 테스트)으로 서비스된다. 12/9 에 넣은 `web.tossmini.com`, `private-web.tossmini.com` 은 3.0.x 전용이다(공식 server-api 문서 "SDK 3.x Origin 변경 안내"). 새 주소로 부르면 `access-control-allow-origin` 이 없어 브라우저가 막고, 화면은 수급을 숨기고 추종가로 폴백한다.
+- 조치(KK, VM): `/etc/jogan-relay.env` ALLOW_ORIGINS 끝에 두 주소 추가 뒤 `sudo systemctl restart jogan-relay`. 번들 재업로드는 필요 없다.
+- 확인 명령: `curl -s -o /dev/null -D - -H "Origin: https://premarket-3min.apps.tossmini.com" https://129-225-146-153.sslip.io/v1/flow | grep -i access-control` → `access-control-allow-origin: https://premarket-3min.apps.tossmini.com`. 열린 항목: KK 적용 뒤 이 명령으로 확인하고 이 줄을 고친다.
+- 핵심 지표(0-47 ③ 보충): 공식 문서상 데이터는 실제 출시 뒤부터 집계, 분석 화면은 출시 다음 날부터, 지표 변경은 다음 날부터 적용. 이벤트 전 log_name 직접 등록 가능 여부는 문서에 없다(확인 안 함).
+
 ## 0-47. 2026-12-09 심사 문구 검토 에이전트(policy-reviewer), 앱인토스 정책 요약과 콘솔 문구 사본(화면 변화 없음)
 - KK 결정(12/9 "문구 검토 에이전트만"): 멀티에이전트 체계 제안(https://claude.ai/artifact/TRHg9AvC8TZP2bQM21hgfJ) 1단계 중 이것만 지금 만들고, 출시 스크립트와 관문 스킬은 미니앱 출시 뒤로 미룸.
 - `.claude/agents/policy-reviewer.md`(읽기 전용, sonnet), 기준 파일 `docs/appintoss/policy.md`(공식 두 쪽 요약 P1~P7, 이 앱 허용 표현), 콘솔 문구 사본 `docs/appintoss/store.md`. CLAUDE.md 위임 규칙과 reviewer 8번에 연결.
@@ -44,7 +51,7 @@
 - `cd web && npm run build:toss` 가 vite 빌드 뒤 `ait build` 로 `web/premarket-3min.ait` 를 만든다(gitignore). 설정은 `web/apps-in-toss.config.ts`(appName premarket-3min, 내비게이션 바, 라이트). SDK 는 devDependencies 의 @apps-in-toss/web-framework 3.12.2 이고 런타임 import 는 없다(CLI 만 씀).
 - 미니앱에서만: 첫 진입 AI 안내 카드(확인하면 localStorage `pm3-ai-notice` 로 다시 안 보임, 바텀시트 금지 규칙 때문에 화면 안 카드), 제목 "개장 전 3분".
 - KK 콘솔 진행(12/8): 앱 등록, 기본 정보(부제, 상세 설명, 카테고리 금융 > 투자 > 종목, 시장 정보, 로고) 임시저장까지. 남은 필수: 앱 번들 업로드, 출시 노트, 앱 검색 키워드, 토스앱 테스트 1회, 검토 요청.
-- 중계기 CORS(KK가 VM에서): `/etc/jogan-relay.env` 의 ALLOW_ORIGINS 에 `https://premarket-3min.web.tossmini.com`, `https://premarket-3min.private-web.tossmini.com` 추가 뒤 재시작. 안 하면 미니앱의 실시간 차트와 수급만 비고, day.json(Pages)은 그대로 읽힌다.
+- 중계기 CORS(KK가 VM에서): `/etc/jogan-relay.env` 의 ALLOW_ORIGINS 에 `https://premarket-3min.apps.tossmini.com`, `https://premarket-3min.private-apps.tossmini.com` 추가 뒤 재시작(12/10 정정, 0-48절). 안 하면 미니앱의 실시간 차트와 수급만 비고, day.json(Pages)은 그대로 읽힌다.
 - 확인 안 함: 실제 토스 앱 안 동작(뒤로가기, 내비게이션 바, 데이터 읽기). 밤 카드가 어두운 남색인 것이 "라이트 모드" 검수에 걸리는지.
 
 ## 0-41. 2026-12-08 앱인토스 빌드 모드(toss), 메인과 실험실 7.14(화면 변화 없음, 빌드 변경 표시)
