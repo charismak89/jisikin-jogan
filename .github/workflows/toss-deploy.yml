@@ -1,0 +1,70 @@
+name: toss-deploy
+# 앱인토스 미니앱 번들(.ait)을 콘솔에 올린다(2026-12-10).
+# KK가 GitHub 'Actions > toss-deploy > Run workflow' 를 눌러야만 돈다. push, PR, 예약으로는 돌지 않는다.
+# 하는 일은 업로드까지다. 콘솔 API 키로는 업로드만 된다(공식 문서와 ait deploy --help 기준).
+# 토스앱 QR 테스트, 검토 요청, 출시하기는 KK가 콘솔에서 누른다.
+# 키는 저장소 Secrets 의 AIT_API_KEY 에서만 읽는다. 로그에 찍지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      memo:
+        description: "출시 노트(콘솔 버전 메모, 1000자 이하)"
+        required: true
+      no_review_in_progress:
+        description: "심사 중인 버전이 없음을 콘솔에서 확인했다(심사 중이면 검토 취소 뒤 올린다)"
+        type: boolean
+        default: false
+concurrency:
+  group: toss-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: 확인 체크와 키 등록 여부
+        env:
+          AIT_API_KEY: ${{ secrets.AIT_API_KEY }}
+          CONFIRMED: ${{ inputs.no_review_in_progress }}
+        run: |
+          if [ "$CONFIRMED" != "true" ]; then
+            echo "::error::'심사 중인 버전이 없음' 체크를 켜고 다시 실행하세요. 심사 중인 번들을 건드리지 않기 위한 확인입니다."
+            exit 1
+          fi
+          if [ -z "$AIT_API_KEY" ]; then
+            echo "::error::저장소 Secrets 에 AIT_API_KEY 가 없습니다. Settings > Secrets and variables > Actions 에서 등록하세요."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 미니앱 번들 빌드
+        run: cd web && npm ci --no-audit --no-fund && npm run build:toss
+      - name: 번들 보관(90일)
+        uses: actions/upload-artifact@v4
+        with:
+          name: premarket-3min-${{ github.sha }}
+          path: web/premarket-3min.ait
+          retention-days: 90
+      - name: 콘솔 업로드
+        env:
+          AIT_API_KEY: ${{ secrets.AIT_API_KEY }}
+          MEMO: ${{ inputs.memo }}
+        # 키가 없을 때 ait 가 입력을 기다리지 않도록 stdin 을 닫는다
+        run: |
+          cd web
+          npx ait deploy --location premarket-3min.ait -m "$MEMO" </dev/null 2>&1 | tee deploy.log
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: 테스트 스킴을 요약에 적기
+        if: success()
+        run: |
+          SCHEME=$(grep -o 'intoss-private://[^[:space:]]*' web/deploy.log | tail -1 || true)
+          {
+            echo "## 앱인토스 업로드 완료"
+            echo "- 커밋: ${GITHUB_SHA::7}"
+            echo "- 테스트 스킴: ${SCHEME:-로그에서 찾지 못함(위 '콘솔 업로드' 단계 로그 확인)}"
+            echo "- 다음(KK): 콘솔에서 새 버전 QR 로 토스앱 테스트 1회 → 검토 요청 → 승인 뒤 출시하기"
+          } >> "$GITHUB_STEP_SUMMARY"
