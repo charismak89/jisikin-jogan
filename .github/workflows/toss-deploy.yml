@@ -28,7 +28,12 @@ jobs:
         env:
           AIT_API_KEY: ${{ secrets.AIT_API_KEY }}
           CONFIRMED: ${{ inputs.no_review_in_progress }}
+          MEMO: ${{ inputs.memo }}
         run: |
+          if [ ${#MEMO} -gt 1000 ]; then
+            echo "::error::출시 노트가 1000자를 넘습니다(${#MEMO}자)."
+            exit 1
+          fi
           if [ "$CONFIRMED" != "true" ]; then
             echo "::error::'심사 중인 버전이 없음' 체크를 켜고 다시 실행하세요. 심사 중인 번들을 건드리지 않기 위한 확인입니다."
             exit 1
@@ -56,7 +61,7 @@ jobs:
         # 키가 없을 때 ait 가 입력을 기다리지 않도록 stdin 을 닫는다
         run: |
           cd web
-          npx ait deploy --location premarket-3min.ait -m "$MEMO" </dev/null 2>&1 | tee deploy.log
+          npx ait deploy --location premarket-3min.ait --memo="$MEMO" </dev/null 2>&1 | tee deploy.log
           test "${PIPESTATUS[0]}" -eq 0
       - name: 테스트 스킴을 요약에 적기
         if: success()
@@ -66,5 +71,6 @@ jobs:
             echo "## 앱인토스 업로드 완료"
             echo "- 커밋: ${GITHUB_SHA::7}"
             echo "- 테스트 스킴: ${SCHEME:-로그에서 찾지 못함(위 '콘솔 업로드' 단계 로그 확인)}"
+            # web/deploy.log 는 아티팩트로 올리지 않는다(web/ 전체를 올리게 바꾸지 말 것)
             echo "- 다음(KK): 콘솔에서 새 버전 QR 로 토스앱 테스트 1회 → 검토 요청 → 승인 뒤 출시하기"
           } >> "$GITHUB_STEP_SUMMARY"
