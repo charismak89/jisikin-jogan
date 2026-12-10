@@ -8,7 +8,7 @@
 - KK 요청: 수동 .ait 업로드 대신 콘솔 API 키(이름 toss-dev, 만료 2027-12-10)로 올린다.
 - 확인한 사실: 콘솔 API 키는 `ait deploy`(번들 업로드) 용이다. 검토 요청, 출시하기는 콘솔 버튼이다(공식 문서 operation/deploy, operation/toss, `npx ait deploy --help` 3.12.2). 콘솔 MCP(로그인 방식, API 키 아님)에는 검수 신청 도구가 있으나 출시하기 도구는 목록에 없다. 심사 중에 새 번들을 올리면 그 심사에 영향이 있는지는 문서에 없다(확인 안 함). 문서는 "검토 취소 → 새 번들 업로드 → 다시 검토 요청" 순서를 안내한다.
 - `.github/workflows/toss-deploy.yml`: Actions 탭에서 손으로만 실행(workflow_dispatch). 입력은 출시 노트와 "심사 중인 버전 없음" 체크. 빌드(`npm run build:toss`) → 번들을 Actions 아티팩트로 90일 보관 → `npx ait deploy`(키는 Secrets `AIT_API_KEY` 환경변수) → 테스트 스킴을 실행 요약에 적는다. 검토 요청과 출시는 KK가 콘솔에서 한다.
-- 열린 항목: ① KK가 저장소 Secrets 에 `AIT_API_KEY` 등록 ② 7.23 심사 결과가 나온 뒤 다음 업데이트 때 첫 실행(심사 중에는 돌리지 않는다). 첫 실행 뒤 실행 요약에 테스트 스킴이 찍히는지, 콘솔에 새 버전이 보이는지 확인(실제 키 실행은 아직 확인 안 함) ③ 키 만료 2027-12-10 전 콘솔에서 새 키를 받아 Secrets 값 교체.
+- 열린 항목: ① 저장소 Secrets 에 `AIT_API_KEY` 등록 완료(KK 12/10 13:15, 세션에서 Secrets 목록 조회는 막혀 확인 안 함) ② 7.23 심사 결과가 나온 뒤 다음 업데이트 때 첫 실행(심사 중에는 돌리지 않는다). 첫 실행 뒤 실행 요약에 테스트 스킴이 찍히는지, 콘솔에 새 버전이 보이는지 확인(실제 키 실행은 아직 확인 안 함) ③ 키 만료 2027-12-10 전 콘솔에서 새 키를 받아 Secrets 값 교체.
 - 콘솔 MCP(12/10 연결 완료): claude.ai 웹 커넥터는 토스 인증이 claude.ai 콜백을 400 으로 거부해 안 된다(localhost 콜백만 허용). KK PC 의 Claude Code 에 `claude mcp add --scope user --transport http --client-id mcp-gateway apps-in-toss-console https://mcp.toss.im/adapters/apps-in-toss-console/mcp` 로 붙였다. 클라우드 세션은 Remote Control 로 PC 에서 조회한다. 검수 신청과 취소, 롤백, 테스트 푸시는 KK 확인 뒤에만.
 - 12/10 13:13 조회(워크스페이스 '지식인들 모임'): LIVE 버전 20261209-4(12/9 22:40 배포). 업데이트 20261209-5(HANDOFF 의 7.23 번들)가 12/9 23:13 부터 검수 중. 콘솔 버전 이름은 날짜 형식이라 7.23 과 다르다. 다른 번들이 검수 중이면 새 검수 신청이 막힌다.
 
