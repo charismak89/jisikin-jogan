@@ -2758,6 +2758,56 @@
     "perp_asof": "12/09 07:45"
    },
    "source": "2026-12-10 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-10",
+   "low": 5330.0,
+   "high": 5490.0,
+   "band_width_pct": 3.04,
+   "prev_close": 5260.88,
+   "actual_open": 5424.23,
+   "gap_pct": 3.1,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": 2.83,
+   "center_err_pct": 0.27,
+   "signals": {
+    "k200n_pct": 2.44,
+    "k200n_close": 829.85,
+    "k200n_asof": "12/10 06:00",
+    "k200f_close": 810.1,
+    "ewy_implied_pct": 4.25,
+    "adr_implied_pct": 8.2,
+    "news_flag": "12/10 04:06 연준 금리 인상 발표 보도(제목 확인), 뉴욕 지수 혼조 속 마이크론 +11%",
+    "night_skipped": [],
+    "us_holiday": false,
+    "es_pct": 0.19,
+    "nq_pct": 0.8,
+    "us_fut_asof": "12/10 06:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": 2.5,
+      "pnight": 3.66,
+      "snap": 4.38
+     },
+     "005930": {
+      "p0500": 3.17,
+      "pnight": 4.32,
+      "snap": 5.28
+     },
+     "000660": {
+      "p0500": 3.86,
+      "pnight": 5.65,
+      "snap": 6.58
+     }
+    },
+    "perp_night_at": "12/10 06:00",
+    "perp_asof": "12/10 07:45"
+   },
+   "source": "2026-12-11 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -4256,6 +4306,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-10 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-10",
+   "code": "000660",
+   "low": 1266000.0,
+   "high": 1303000.0,
+   "prev_close": 1229000.0,
+   "actual_open": 1298000.0,
+   "gap_pct": 5.61,
+   "in_range": true,
+   "center_pct": 4.51,
+   "center_err_pct": 1.1,
+   "band_width_pct": 3.01,
+   "inputs": {
+    "k200n_pct": 2.44,
+    "perp_pct": 6.58
+   },
+   "half_width_pct": 1.5,
+   "monday_widen_pct": null,
+   "source": "2026-12-11 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-10",
+   "code": "005930",
+   "low": 186900.0,
+   "high": 192000.0,
+   "prev_close": 182400.0,
+   "actual_open": 190000.0,
+   "gap_pct": 4.17,
+   "in_range": true,
+   "center_pct": 3.86,
+   "center_err_pct": 0.31,
+   "band_width_pct": 2.8,
+   "inputs": {
+    "k200n_pct": 2.44,
+    "perp_pct": 5.28
+   },
+   "half_width_pct": 1.36,
+   "monday_widen_pct": null,
+   "source": "2026-12-11 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }
