@@ -13,7 +13,8 @@ export const RELAY_OFF = TOSS && import.meta.env.VITE_TOSS_LIVE === 'perp'
 //   range_view: 오늘 회차 데이터로 대시보드를 본 순간(대표 전환 후보, 핵심 행동 "출근길에 오늘 시초가 범위 확인")
 //   brief_open, schedule_open: 브리핑, 일정 탭을 연 순간(보조 전환 후보)
 //   alarm_on: 아침 알림에 새로 동의한 순간(TossAlarm, ALARM_CODE 가 있을 때만)
-export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alarm_on', params: Record<string, string> = {}) {
+//   share_tap: 공유를 누른 순간(2026-12-11, params.where = header 머리글 아이콘 | card 대시보드 카드). 콘솔 등록은 하지 않아도 된다(보조 확인용)
+export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alarm_on' | 'share_tap', params: Record<string, string> = {}) {
   if (!TOSS) return
   import('@apps-in-toss/web-framework').then(({ Analytics }) => Analytics.log({ log_name: name, log_type: 'event', params })).catch(() => { /* 기록 실패는 화면에 영향 없음 */ })
 }

@@ -1,0 +1,55 @@
+// 시초가 범위 채점 카드(2026-12-11, 스펙 docs/specs/2026-12-11-score-share-dart.md, KK "세 개 다 진행").
+// 벤치마킹: 같은 범주 미니앱 '내일 주가 미리보기'는 게이지와 최근 12거래일 O/X 로 '과거 일치율'(개장 방향과 마감 방향이 같았던 비율)을 내세운다.
+// 우리 채점은 더 엄격하다(실제 시초가가 아침 범위 안에 들었는지). 그 차이가 차트 아래 한 줄에 묻혀 있어 대시보드 첫 카드로 올린다.
+// 값은 day.json 의 k20.rows 에서 계산한다(회차 경로, day.json 형식은 바꾸지 않는다). 집계 문장 k20.cap(render.py)과 같은 10회를 쓴다.
+// 미니앱 빌드와 실험실에만 보인다(App.tsx 의 TOSS || LAB). 메인 웹은 메인 전환 PR 전까지 그대로다.
+import type { DayData, K20Row } from '../types'
+import { md, nf } from '../lib/fmt'
+import { Card, CardHeader } from './components/ui/card'
+import { cn } from './lib/cn'
+
+const N = 10
+
+type Done = K20Row & { low: number; high: number; open: number }
+/** 범위와 실제 시초가가 모두 있는 지난 회차(오늘 제외), 오래된 것부터 최근 N개 */
+export function recent(rows: K20Row[], n = N): Done[] {
+  return rows.filter((r): r is Done => !r.today && r.low != null && r.high != null && r.open != null && r.in_range != null).slice(-n)
+}
+
+/** 평균 오차: 범위 가운데((low+high)/2)와 실제 시초가의 차이 평균(포인트, %). 범위 폭 평균도 같이 낸다(폭이 넓으면 '범위 안'이 쉽다) */
+export function errStats(rs: Done[]) {
+  if (!rs.length) return null
+  const mid = (r: Done) => (r.low + r.high) / 2
+  const pt = rs.reduce((s, r) => s + Math.abs(r.open - mid(r)), 0) / rs.length
+  const pct = rs.reduce((s, r) => s + Math.abs(r.open - mid(r)) / mid(r) * 100, 0) / rs.length
+  const width = rs.reduce((s, r) => s + (r.high - r.low), 0) / rs.length
+  return { pt, pct, width }
+}
+
+export function ScoreCard({ data }: { data: DayData }) {
+  const rs = recent(data.k20.rows)
+  // 10회가 모이기 전에는 그리지 않는다. 3회 중 3회 같은 적은 표본이 머리 숫자로 서지 않게(policy-reviewer 권장, 2026-12-11)
+  if (rs.length < 10) return null
+  const hit = rs.filter((r) => r.in_range).length
+  const e = errStats(rs)!
+  return (
+    <Card aria-label="시초가 범위 채점 기록" className="py-4 sm:py-5">
+      <CardHeader title="시초가 범위 채점" aside={<span className="text-label1 font-bold text-fg"><span className="num">{rs.length}</span>회 중 <span className="num">{hit}</span>회 범위 안</span>} />
+      <p className="-mt-2 mb-3 text-caption1 leading-relaxed text-fg-2">아침 7:45에 낸 범위 안에 그날 실제 코스피 시초가가 들었는지 거래일마다 채점해요.</p>
+      <ol aria-label={`최근 ${rs.length}회 채점, 오래된 날부터`} className="grid gap-1" style={{ gridTemplateColumns: `repeat(${rs.length}, minmax(0, 1fr))` }}>
+        {rs.map((r, i) => (
+          <li key={r.date} className="flex min-w-0 flex-col items-center gap-1">
+            <span aria-hidden className={cn('flex aspect-square w-full max-w-9 items-center justify-center rounded-sm text-label1 font-bold',
+              r.in_range ? 'bg-positive-subtle text-fg' : 'bg-fill text-fg-2 ring-1 ring-inset ring-line-2')}>{r.in_range ? 'O' : 'X'}</span>
+            {/* 날짜는 첫 칸과 끝 칸만(390px 에서 열 칸에 다 넣으면 글자 단계 밖으로 줄여야 한다) */}
+            <span aria-hidden className={cn('num text-caption1 leading-none text-fg-2', i !== 0 && i !== rs.length - 1 && 'invisible')}>{md(r.date)}</span>
+            <span className="sr-only">{md(r.date)} 시초가 {nf(r.open, 2)}, 범위 {nf(r.low, 0)}~{nf(r.high, 0)} {r.in_range ? '안' : '밖'}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-label2 font-semibold text-fg">평균 오차 <span className="num">{nf(e.pt, 0)}</span>포인트(<span className="num">{nf(e.pct, 1)}</span>%)</p>
+      <p className="text-caption1 leading-relaxed text-fg-2">범위 가운데와 실제 시초가의 차이예요. 같은 기간 범위 폭은 평균 <span className="num">{nf(e.width, 0)}</span>포인트예요.</p>
+      <p className="mt-1 text-caption1 text-fg-2">과거 기록이에요. 앞으로의 결과를 보장하지 않아요.</p>
+    </Card>
+  )
+}
