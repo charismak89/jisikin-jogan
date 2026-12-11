@@ -1,0 +1,56 @@
+name: morning-check
+# 아침 회차 감시(2026-12-11). 평일 08:20 KST 에 오늘 회차의 day.json 이 main 과 사이트에 있는지 본다.
+# 없으면 이슈(라벨 morning-alert)를 열고 실행을 실패로 표시한다. 이슈 알림과 실패 메일이 KK 에게 간다.
+# 정상인 날은 열린 morning-alert 이슈를 닫는다. 회차 파일은 고치지 않는다(읽기만).
+on:
+  schedule:
+    - cron: "20 23 * * 0-4"   # UTC 일~목 23:20 = KST 월~금 08:20. GitHub 예약은 몇 분에서 수십 분 늦을 수 있다
+  workflow_dispatch:
+    inputs:
+      force_alert:
+        description: "알림 시험(회차가 있어도 시험 이슈를 열고 실패로 표시)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: morning-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 오늘 회차 확인
+        id: c
+        run: python3 scripts/morning_check.py --body "$RUNNER_TEMP/morning_alert.md" ${{ inputs.force_alert && '--force-alert' || '' }}
+      - name: 알림 이슈 열기
+        if: steps.c.outputs.status == 'alert'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.c.outputs.title }}
+        run: |
+          gh label create morning-alert --force --color D93F0B --description "아침 회차 감시 알림"
+          num=$(gh issue list --label morning-alert --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file "$RUNNER_TEMP/morning_alert.md"
+          else
+            gh issue create --title "$TITLE" --label morning-alert --body-file "$RUNNER_TEMP/morning_alert.md"
+          fi
+      - name: 정상이면 열린 알림 닫기
+        if: steps.c.outputs.status == 'ok'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label morning-alert --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "$(date -u -d '+9 hours' +%F) 회차가 정상으로 확인돼 닫습니다."
+          done
+      - name: 알림이면 실패로 표시(실패 메일)
+        if: steps.c.outputs.status == 'alert'
+        env:
+          TITLE: ${{ steps.c.outputs.title }}
+        run: |
+          echo "::error::$TITLE"
+          exit 1

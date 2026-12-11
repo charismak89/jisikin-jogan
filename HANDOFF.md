@@ -4,6 +4,15 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-51. 2026-12-11 아침 회차 감시(morning-check 워크플로, 화면 변화 없음)
+- KK 요청(12/11 "더 할거 있음 진행해", 미니앱 홍보 중 빈 화면 방지). 07:45 회차는 claude.ai 루틴이라 사용량 한도(12/11 Etf Butler 루틴이 한도로 막힘)나 루틴 꺼짐에 같이 걸린다. 감시는 Claude 와 무관한 GitHub Actions 로 둔다(무료, 비밀값 없음).
+- `.github/workflows/morning-check.yml`: 평일 08:20 KST(cron `20 23 * * 0-4`, 몇 분에서 수십 분 늦을 수 있음). `scripts/morning_check.py` 가 주말과 holidays.json 휴장일은 건너뛰고, main 의 day.json 과 사이트(https://charismak89.github.io/jisikin-jogan/day.json, 미니앱이 읽는 주소)의 `issue` 가 오늘(KST)인지 본다. 아니면 라벨 `morning-alert` 이슈를 열고(같은 제목이 열려 있으면 댓글) 실행을 실패로 표시한다. 원인 줄: HOLD 브랜치 있음, publish 브랜치 있음, 브랜치 없음(루틴 미실행), main 은 있는데 사이트 미반영.
+- 정상인 날은 열린 morning-alert 이슈를 닫는다. 이슈는 공개 저장소라 누구나 볼 수 있다(내용은 날짜와 원인 줄뿐).
+- 알림 경로: ① 이슈 알림(저장소 Watch 기본값이면 메일, GitHub 앱 설치 시 휴대폰) ② 실패 메일(Settings > Notifications > Actions 가 켜져 있을 때). 예약 실행 실패 메일이 누구에게 가는지는 GitHub 규칙상 워크플로를 넣은 사람 기준이라 확인 안 함.
+- 시험: Actions > morning-check > Run workflow, "알림 시험" 체크 → `[시험] <날짜> 아침 회차 알림 시험` 이슈와 빨간 실행. 다음 정상 실행 때 자동으로 닫힌다. 체크 없이 돌리면 오늘 회차 상태만 본다(주말은 skip).
+- 휴장일인데 holidays.json 에 없던 날(토스 장 달력에만 있는 임시 휴장)은 잘못 울린다. 그 이슈는 닫으면 된다.
+- 열린 항목: ① KK 시험 실행 1회와 알림 수신 확인 ② 12/14(월) 08:20 첫 예약 실행 결과 확인(Actions 탭, 정상이면 초록).
+
 ## 0-50. 2026-12-11 PR 검사에 토스 번들 빌드 추가(PR #181, 화면 변화 없음)
 - KK 요청 "CI에 토스 빌드 추가해". `check / web` 마지막 단계에서 `npm run build:toss` 를 돌리고 `premarket-3min.ait` 생성과 작업 트리 깨끗함을 본다. 비밀값과 업로드는 없다(업로드는 toss-deploy 수동 실행). PR #181 에서 이 단계 통과 확인.
 - check / web 이 빨개지면 실패 단계가 build:toss 인지 먼저 본다.
