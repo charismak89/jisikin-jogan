@@ -5,7 +5,7 @@
 //  - 해외 일정(2026-12-08, 7.13 메인 전환, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
-import { TOSS } from './toss'
+import { TOSS, RELAY_OFF } from './toss'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
 import { site } from '../lib/site'
@@ -19,7 +19,8 @@ interface Ev { date: string; kind: Kind; title: string; name?: string; code?: st
 type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div' | 'evt'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
-const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ['div', '배당'], ['evt', '행사']]
+// 미니앱 빌드는 종목 일정 중 실적과 IR 만 켠다(2026-12-11, 벤치마킹 후보 3). 배당은 보이지 않아 칩도 뺀다
+const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ...(TOSS ? [] : [['div', '배당'] as [Filter, string]]), ['evt', '행사']]
 const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : f === 'evt' ? k === 'EVT' : k === 'DIV')
 // 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색, 행사는 더 흐린 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
 const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2', EVT: 'bg-fg-3' }
@@ -94,6 +95,7 @@ export function Schedule({ data }: { data: DayData }) {
 
   // 관심 그룹 전체의 국내 종목(최대 30) — 이 탭을 열 때 한 번 읽는다
   const codes = useMemo(() => {
+    if (TOSS) return BASE_CODES   // 미니앱에는 관심 탭이 없어 기본 두 종목만
     const s = loadStore()
     return [...new Set([...BASE_CODES, ...s.g.flatMap((g) => g.items.map((i) => i[0]).filter(isKr))])].slice(0, 30)
   }, [])
@@ -108,12 +110,14 @@ export function Schedule({ data }: { data: DayData }) {
   }, [today])
 
   useEffect(() => {
-    if (TOSS) { setDart([]); return }   // 앱인토스 빌드는 DART 종목 일정을 끈다(경제 일정만)
+    // 2026-12-11(스펙 docs/specs/2026-12-11-score-share-dart.md): 미니앱 빌드도 삼성전자, SK하이닉스의 실적과 IR 일정을 켠다(전에는 꺼 둠).
+    // 중계기를 끄는 빌드(VITE_TOSS_LIVE=perp)에서는 부르지 않는다. 미니앱에서는 DART 원문 링크를 글자로만 남긴다(policy.md P4)
+    if (RELAY_OFF) { setDart([]); return }
     if (!relay) { setDart([]); setDartErr('중계기 주소가 없어 종목 일정을 받지 못했습니다.'); return }
     let dead = false
     fetch(relay + '/v1/events?symbols=' + codes.join(','), { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error(r.status === 503 ? 'DART 키가 중계기에 없습니다.' : 'HTTP ' + r.status); return r.json() })
-      .then((j: { items: Ev[] }) => { if (!dead) setDart(j.items) }, (e: Error) => { if (!dead) { setDart([]); setDartErr('종목 일정을 받지 못했습니다' + (e.message.startsWith('DART') ? `(${e.message})` : '') + '.') } })
+      .then((j: { items: Ev[] }) => { if (!dead) setDart(TOSS ? j.items.filter((e) => e.kind === 'IR' || e.kind === 'EARN') : j.items) }, (e: Error) => { if (!dead) { setDart([]); setDartErr('종목 일정을 받지 못했습니다' + (e.message.startsWith('DART') ? `(${e.message})` : '') + '.') } })
     return () => { dead = true }
   }, [relay, codes])
 
@@ -219,7 +223,7 @@ export function Schedule({ data }: { data: DayData }) {
                     <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', DOT[e.kind])} aria-hidden />
                     <div className="min-w-0">
                       <p className="text-body2 font-semibold text-fg">{e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : ''}{e.title}{e.approx && <span className="font-normal text-fg-2"> (공시일)</span>}{e.note && <span className="font-normal text-fg-2"> ({e.note})</span>}</p>
-                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <> · 한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <> · <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a></>}{e.src && <> · <a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.srcL || e.name || '공식 일정'}</a></>}</p>
+                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <> · 한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <> · {TOSS ? 'DART 공시' : <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a>}</>}{e.src && <> · <a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.srcL || e.name || '공식 일정'}</a></>}</p>
                     </div>
                   </li>
                 ))}
@@ -231,7 +235,7 @@ export function Schedule({ data }: { data: DayData }) {
         {dart == null && <p className="py-2 text-caption1 text-fg-2">종목 일정 받는 중…</p>}
         {/* 12px 빨강 글자는 AA 미달(3.44:1)이라 글자는 text-fg, 빨강은 점으로만 */}
         {dartErr && <p className="flex items-center gap-1.5 py-2 text-caption1 text-fg"><span aria-hidden className="size-1.5 shrink-0 rounded-full bg-negative" />{dartErr}</p>}
-        <Cap>종목 일정 날짜는 DART 공시에서 자동으로 읽어 원문 확인이 필요합니다</Cap>
+        <Cap>{TOSS ? '삼성전자, SK하이닉스의 실적과 IR 일정은 DART 공시에서 자동으로 읽어요. 날짜는 금융감독원 DART 공시 원문과 다를 수 있어요.' : '종목 일정 날짜는 DART 공시에서 자동으로 읽어 원문 확인이 필요합니다'}</Cap>
       </div>
     </Card>
   )
