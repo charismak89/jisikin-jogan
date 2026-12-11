@@ -35,3 +35,5 @@ jobs:
           node-version: "22"
       - run: cd web && npm ci --no-audit --no-fund && npm run build
       - run: git status --porcelain -- v6 index.html labs && test -z "$(git status --porcelain -- v6 index.html labs)"
+      # 토스 미니앱 번들(.ait)도 빌드되는지 본다. 비밀값 없이 빌드만 하고 콘솔 업로드는 하지 않는다(업로드는 toss-deploy 수동 실행)
+      - run: cd web && npm run build:toss && test -s premarket-3min.ait && test -z "$(git status --porcelain)"
