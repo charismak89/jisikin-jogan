@@ -28,8 +28,9 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
-import { TOSS, tlog } from './toss'
+import { TOSS, tlog, ALARM_CODE } from './toss'
 import { TossShare } from './TossShare'
+import { TossAlarm } from './TossAlarm'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
 const NAV: [string, string, React.ReactNode][] = [
@@ -188,6 +189,8 @@ export default function App() {
                 <div className="space-y-4">
                   {live && <NowCard data={data} live={live} feed={feed} />}
                   <Summary data={data} onBrief={() => go('brief')} />
+                  {/* 아침 알림(2026-12-11): 미니앱 빌드에서 ALARM_CODE 를 넣었을 때만 보인다. 지금은 비어 있어 어느 빌드에도 없다 */}
+                  {TOSS && !!ALARM_CODE && <TossAlarm />}
                 </div>
                 <div className="space-y-4">
                   <K20Chart data={data} />

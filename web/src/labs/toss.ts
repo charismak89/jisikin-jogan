@@ -12,7 +12,15 @@ export const RELAY_OFF = TOSS && import.meta.env.VITE_TOSS_LIVE === 'perp'
 // 미니앱 빌드에서만 보낸다. SDK 는 동적 import 라 메인과 실험실 산출물에는 들어가지 않는다. 미지원 앱 버전은 SDK 가 조용히 무시한다.
 //   range_view: 오늘 회차 데이터로 대시보드를 본 순간(대표 전환 후보, 핵심 행동 "출근길에 오늘 시초가 범위 확인")
 //   brief_open, schedule_open: 브리핑, 일정 탭을 연 순간(보조 전환 후보)
-export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open', params: Record<string, string> = {}) {
+//   alarm_on: 아침 알림에 새로 동의한 순간(TossAlarm, ALARM_CODE 가 있을 때만)
+export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alarm_on', params: Record<string, string> = {}) {
   if (!TOSS) return
   import('@apps-in-toss/web-framework').then(({ Analytics }) => Analytics.log({ log_name: name, log_type: 'event', params })).catch(() => { /* 기록 실패는 화면에 영향 없음 */ })
 }
+
+// 아침 알림(2026-12-11, 스펙 docs/specs/2026-12-11-toss-morning-alarm.md). 출시 여부는 12/17 전후 수치를 보고 KK가 정한다.
+// ALARM_CODE: 콘솔 '푸시알림'의 발송 코드(premarket-3min- 로 시작). 비어 있으면 아침 알림 카드가 어느 빌드에도 나오지 않는다.
+//   켜는 순서: 콘솔에서 알림 동의문과 정기 발송 요청을 만들고 문구 검수 승인 → 이 값에 발송 코드를 넣는 PR → toss-deploy → 검토 요청.
+// ALARM_TIME: 카드 문구에 쓰는 시각. 콘솔 정기 발송 시각과 반드시 같게 둔다(docs/appintoss/store.md '아침 알림').
+export const ALARM_CODE: string = ''
+export const ALARM_TIME = '8시 10분'
