@@ -27,10 +27,12 @@ export function TossAlarm() {
         setBusy(false)
         return
       }
-      const cleanup = Notification.requestAgreement({
+      // cleanup 은 SDK 가 이벤트를 비동기로 보내 정해진 뒤에 불리지만, 호스트 구현에 기대지 않게 let 으로 둔다(reviewer 권장)
+      let cleanup: (() => void) | undefined
+      cleanup = Notification.requestAgreement({
         options: { templateCode: ALARM_CODE },
         onEvent: ({ type }) => {
-          cleanup()
+          cleanup?.()
           setBusy(false)
           if (type === 'newAgreement' || type === 'alreadyAgreed') {
             done()
@@ -41,7 +43,7 @@ export function TossAlarm() {
           }
         },
         onError: () => {
-          cleanup()
+          cleanup?.()
           setBusy(false)
           toast('알림 신청 창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.', { tone: 'negative' })
         },
@@ -55,14 +57,14 @@ export function TossAlarm() {
   if (on) {
     return (
       <p role="note" className="rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">
-        평일 오전 {ALARM_TIME} 알림을 받고 있어요. 끄려면 토스 전체 탭, 설정, 알림, 서비스별 알림에서 바꿀 수 있어요.
+        이 기기에서 평일 오전 {ALARM_TIME} 알림을 신청했어요. 알림 설정은 토스 설정의 알림 메뉴에서 바꿀 수 있어요.
       </p>
     )
   }
   return (
     <Card aria-label="아침 알림">
       <h2 className="text-headline2 font-bold text-fg">아침 알림 받기</h2>
-      <p className="mt-1 text-body2 leading-relaxed text-fg-2">평일 오전 {ALARM_TIME}에 오늘 시초가 범위와 브리핑이 올라왔다고 토스 알림으로 알려 드려요.</p>
+      <p className="mt-1 text-body2 leading-relaxed text-fg-2">평일 오전 {ALARM_TIME}에 오늘 시초가 범위가 나왔다고 토스 알림으로 알려 드려요.</p>
       <Button variant="secondary" onClick={ask} disabled={busy} className="mt-3 min-h-touch w-full">알림 받기</Button>
     </Card>
   )
