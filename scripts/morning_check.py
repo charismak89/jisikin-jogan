@@ -6,7 +6,7 @@ day.json 이 main 과 사이트(GitHub Pages, 미니앱이 읽는 주소) 양쪽
 주말과 holidays.json 휴장일은 건너뛴다. 결과를 GITHUB_OUTPUT 의 status(ok, skip, alert)와
 알림 본문 파일로 남기고, 이슈 생성과 실패 표시는 워크플로가 한다. 파일을 고치지 않는다.
 
-시험: python3 scripts/morning_check.py --date 2026-12-11 --pages-file day.json
+시험: python3 scripts/morning_check.py --date 2026-12-11 --pages-file day.json --body /tmp/morning_alert.md
 """
 import argparse, datetime, json, os, subprocess, sys, time, urllib.request
 
@@ -54,7 +54,7 @@ def main():
     ap.add_argument('--pages-url', default=PAGES)
     ap.add_argument('--pages-file', help='시험용: 사이트 대신 이 파일을 읽는다')
     ap.add_argument('--force-alert', action='store_true', help='알림 경로 시험: 회차가 있어도 알림을 만든다')
-    ap.add_argument('--body', default='morning_alert.md', help='알림 본문을 쓸 파일')
+    ap.add_argument('--body', default=os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'morning_alert.md'), help='알림 본문을 쓸 파일')
     a = ap.parse_args()
 
     day = a.date or datetime.datetime.now(KST).date().isoformat()
@@ -111,7 +111,7 @@ def main():
     gh_out = os.environ.get('GITHUB_OUTPUT')
     if gh_out:
         with open(gh_out, 'a', encoding='utf-8') as f:
-            f.write('status=%s\ntitle=%s\n' % (status, msg))
+            f.write('status=%s\ntitle=%s\nday=%s\n' % (status, msg, day))
     return 0
 
 

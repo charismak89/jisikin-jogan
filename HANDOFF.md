@@ -9,7 +9,8 @@
 - `.github/workflows/morning-check.yml`: 평일 08:20 KST(cron `20 23 * * 0-4`, 몇 분에서 수십 분 늦을 수 있음). `scripts/morning_check.py` 가 주말과 holidays.json 휴장일은 건너뛰고, main 의 day.json 과 사이트(https://charismak89.github.io/jisikin-jogan/day.json, 미니앱이 읽는 주소)의 `issue` 가 오늘(KST)인지 본다. 아니면 라벨 `morning-alert` 이슈를 열고(같은 제목이 열려 있으면 댓글) 실행을 실패로 표시한다. 원인 줄: HOLD 브랜치 있음, publish 브랜치 있음, 브랜치 없음(루틴 미실행), main 은 있는데 사이트 미반영.
 - 정상인 날은 열린 morning-alert 이슈를 닫는다. 이슈는 공개 저장소라 누구나 볼 수 있다(내용은 날짜와 원인 줄뿐).
 - 알림 경로: ① 이슈 알림(저장소 Watch 기본값이면 메일, GitHub 앱 설치 시 휴대폰) ② 실패 메일(Settings > Notifications > Actions 가 켜져 있을 때). 예약 실행 실패 메일이 누구에게 가는지는 GitHub 규칙상 워크플로를 넣은 사람 기준이라 확인 안 함.
-- 시험: Actions > morning-check > Run workflow, "알림 시험" 체크 → `[시험] <날짜> 아침 회차 알림 시험` 이슈와 빨간 실행. 다음 정상 실행 때 자동으로 닫힌다. 체크 없이 돌리면 오늘 회차 상태만 본다(주말은 skip).
+- 시험: Actions > morning-check > Run workflow(Use workflow from: main), "알림 시험" 체크 → `[시험] <날짜> 아침 회차 알림 시험` 이슈와 빨간 실행. 다음 정상 실행 때 자동으로 닫힌다. 체크 없이 돌리면 오늘 회차 상태만 본다(주말은 skip).
+- 못 울리는 경우: GitHub 가 부하로 예약 실행을 건너뛰면 그날은 아무 알림도 없다. 하루 한 번(08:20)만 보니 그 뒤에 늦게 올라온 회차는 다음 평일 정상 실행 때 이슈가 닫힌다.
 - 휴장일인데 holidays.json 에 없던 날(토스 장 달력에만 있는 임시 휴장)은 잘못 울린다. 그 이슈는 닫으면 된다.
 - 열린 항목: ① KK 시험 실행 1회와 알림 수신 확인 ② 12/14(월) 08:20 첫 예약 실행 결과 확인(Actions 탭, 정상이면 초록).
 
