@@ -4,6 +4,13 @@
 2026-09-28 에 관리 주체를 코워크에서 Claude Code(클라우드 세션, 저장소 부착)로 옮겼다. 코워크 시절 핸드오프의 사실은 여기로 옮겼고, 로컬 윈도우 폴더·device_bash 경로는 더 쓰지 않는다.
 사람이 해야 할 작업 줄에는 확인 명령과 기대값을 같이 적는다. 다음 세션은 그 명령으로 확인하고 줄을 고친다(다른 세션 기록을 뒤지지 않는다).
 
+## 0-52. 2026-12-11 미니앱 아침 알림 준비(꺼 둔 채 머지, 화면 변화 없음)
+- KK "더 할거 있음 진행해"(재방문 후보 아침 알림을 미리 만들고, 출시는 12/17 전후 수치 보고 결정). 스펙 `docs/specs/2026-12-11-toss-morning-alarm.md`(무인 진행).
+- 공식 문서 확인: 미니앱 푸시는 기능성 메시지만, 리텐션과 이용 유도 금지, 사용자가 신청하는 알림은 알림 동의문 필수. 서버 없이 콘솔 '토스에게 발송 요청' 정기 발송(매주 요일과 시간)이 된다. 정리는 `docs/appintoss/policy.md` P8.
+- 코드: `web/src/labs/TossAlarm.tsx`(알림 받기 카드, `Notification.requestAgreement`), `toss.ts` 의 `ALARM_CODE`(지금 빈 값, 빈 값이면 어느 빌드에도 카드 없음), `ALARM_TIME`(8시 10분), 지표 이벤트 `alarm_on`. 콘솔 문구 초안은 `docs/appintoss/store.md` '아침 알림'.
+- 켜는 순서(KK 결정 뒤): ① KK 콘솔 푸시알림에서 알림 동의문과 정기 발송 요청 작성, 문구 검수 요청 ② 승인되면 발송 코드를 Claude 에게 알려 줌 → `ALARM_CODE` 를 채우는 PR(versions labs 올림) ③ toss-deploy 실행 → QR 테스트로 카드와 동의 화면 확인 → 검토 요청, 출시.
+- 열린 항목: ① 수신 대상이 '동의한 사용자'인지 문서에 명시 없음(확인 안 함, 콘솔에서 확인) ② 콘솔 정기 발송은 휴장 평일에도 나간다. `python3 scripts/next_holidays.py` 로 다음 평일 휴장일을 보고 휴장 전날 캠페인 중단이나 종료일 조정(KK). 캠페인을 다시 만들 때 문구 재검수가 필요한지는 확인 안 함 ③ 회차 HOLD 날에도 알림이 나간다(서버 판단 없음, 켜기 전 대응을 KK가 정함) ④ 매일 회차 알림이 '리텐션'으로 반려될 수 있다. 반려되면 policy.md P8 을 고친다.
+
 ## 0-51. 2026-12-11 아침 회차 감시(morning-check 워크플로, 화면 변화 없음)
 - KK 요청(12/11 "더 할거 있음 진행해", 미니앱 홍보 중 빈 화면 방지). 07:45 회차는 claude.ai 루틴이라 사용량 한도(12/11 Etf Butler 루틴이 한도로 막힘)나 루틴 꺼짐에 같이 걸린다. 감시는 Claude 와 무관한 GitHub Actions 로 둔다(무료, 비밀값 없음).
 - `.github/workflows/morning-check.yml`: 평일 08:20 KST(cron `20 23 * * 0-4`, 몇 분에서 수십 분 늦을 수 있음). `scripts/morning_check.py` 가 주말과 holidays.json 휴장일은 건너뛰고, main 의 day.json 과 사이트(https://charismak89.github.io/jisikin-jogan/day.json, 미니앱이 읽는 주소)의 `issue` 가 오늘(KST)인지 본다. 아니면 라벨 `morning-alert` 이슈를 열고(같은 제목이 열려 있으면 댓글) 실행을 실패로 표시한다. 원인 줄: HOLD 브랜치 있음, publish 브랜치 있음, 브랜치 없음(루틴 미실행), main 은 있는데 사이트 미반영.
