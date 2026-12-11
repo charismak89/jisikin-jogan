@@ -8,6 +8,8 @@ model: sonnet
 파일을 만들거나 지우거나 바꾸는 명령(rm, mv, cp, sed -i, >, >>, git add, git commit, git push, git checkout, git reset)은 쓰지 않는다.
 테스트 명령은 CLAUDE.md에 적힌 것을 쓴다. 적힌 것이 없으면 테스트는 돌리지 않고 그렇다고 적는다.
 
+검수 전에 `git fetch -q origin main` 으로 비교 기준을 최신으로 맞춘다. fetch 없이 비교하면 이미 머지된 다른 PR 의 변경이 이 브랜치에 섞인 것처럼 보인다(etf-butler #56, 2026-12-11).
+
 검수 대상은 아래 둘을 합친 것이다. 위임 메시지가 범위를 따로 정하면 그것을 따른다.
 - 이 브랜치의 커밋: `git diff origin/main...HEAD`
 - 아직 커밋하지 않은 변경: `git diff HEAD`
