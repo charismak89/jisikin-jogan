@@ -1,8 +1,10 @@
 // 시초가 범위 채점 카드(2026-12-11, 스펙 docs/specs/2026-12-11-score-share-dart.md, KK "세 개 다 진행").
 // 벤치마킹: 같은 범주 미니앱 '내일 주가 미리보기'는 게이지와 최근 12거래일 O/X 로 '과거 일치율'(개장 방향과 마감 방향이 같았던 비율)을 내세운다.
-// 우리 채점은 더 엄격하다(실제 시초가가 아침 범위 안에 들었는지). 그 차이가 차트 아래 한 줄에 묻혀 있어 대시보드 첫 카드로 올린다.
+// 우리 채점은 더 엄격하다(실제 시초가가 아침 범위 안에 들었는지). 그 차이가 차트 아래 한 줄에 묻혀 있어 카드로 따로 뺐다.
 // 값은 day.json 의 k20.rows 에서 계산한다(회차 경로, day.json 형식은 바꾸지 않는다). 집계 문장 k20.cap(render.py)과 같은 10회를 쓴다.
 // 미니앱 빌드와 실험실에만 보인다(App.tsx 의 TOSS || LAB). 메인 웹은 메인 전환 PR 전까지 그대로다.
+// 2026-12-12(KK, 미니앱 QR 화면): 첫 카드로 두니 첫 화면 절반을 차지해 차트가 잘렸다. 카드는 20거래일 기록 바로 위로 내리고,
+// 맨 위에는 한 줄(ScoreLine)만 둔다. 누르면 카드로 내려간다.
 import type { DayData, K20Row } from '../types'
 import { md, nf } from '../lib/fmt'
 import { Card, CardHeader } from './components/ui/card'
@@ -29,11 +31,11 @@ export function errStats(rs: Done[]) {
 export function ScoreCard({ data }: { data: DayData }) {
   const rs = recent(data.k20.rows)
   // 10회가 모이기 전에는 그리지 않는다. 3회 중 3회 같은 적은 표본이 머리 숫자로 서지 않게(policy-reviewer 권장, 2026-12-11)
-  if (rs.length < 10) return null
+  if (rs.length < N) return null
   const hit = rs.filter((r) => r.in_range).length
   const e = errStats(rs)!
   return (
-    <Card aria-label="시초가 범위 채점 기록" className="py-4 sm:py-5">
+    <Card id="score" tabIndex={-1} aria-label="시초가 범위 채점 기록" className="scroll-mt-4 py-4 sm:py-5">
       <CardHeader title="시초가 범위 채점" aside={<span className="text-label1 font-bold text-fg"><span className="num">{rs.length}</span>회 중 <span className="num">{hit}</span>회 범위 안</span>} />
       <p className="-mt-2 mb-3 text-caption1 leading-relaxed text-fg-2">아침 7:45에 낸 범위 안에 그날 실제 코스피 시초가가 들었는지 거래일마다 채점해요.</p>
       <ol aria-label={`최근 ${rs.length}회 채점, 오래된 날부터`} className="grid gap-1" style={{ gridTemplateColumns: `repeat(${rs.length}, minmax(0, 1fr))` }}>
@@ -51,5 +53,27 @@ export function ScoreCard({ data }: { data: DayData }) {
       <p className="text-caption1 leading-relaxed text-fg-2">범위 가운데와 실제 시초가의 차이예요. 같은 기간 범위 폭은 평균 <span className="num">{nf(e.width, 0)}</span>포인트예요.</p>
       <p className="mt-1 text-caption1 text-fg-2">과거 기록이에요. 앞으로의 결과를 보장하지 않아요.</p>
     </Card>
+  )
+}
+
+/** 맨 위 한 줄 채점. 카드(#score)가 그려질 때만(10회 이상) 보인다 */
+export function ScoreLine({ data }: { data: DayData }) {
+  const rs = recent(data.k20.rows)
+  if (rs.length < N) return null
+  const hit = rs.filter((r) => r.in_range).length
+  const go = () => {
+    const el = document.getElementById('score')
+    if (!el) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    el.focus({ preventScroll: true })
+  }
+  // 넓은 화면(lg)에서는 오른쪽 칸 맨 위에 카드가 바로 보이므로 한 줄을 숨긴다
+  return (
+    <button type="button" onClick={go} className="flex min-h-touch w-full items-center gap-2 rounded-md px-1 text-left lg:hidden">
+      <span aria-hidden className="size-2 shrink-0 rounded-full bg-fg-3" />
+      <span className="min-w-0 flex-1 text-label2 text-fg">지난 <span className="num font-bold">{rs.length}</span>회 채점: <span className="num font-bold">{hit}</span>회 범위 안, 과거 기록</span>
+      <span className="shrink-0 text-caption1 text-fg-2">채점 기록 보기</span>
+    </button>
   )
 }
