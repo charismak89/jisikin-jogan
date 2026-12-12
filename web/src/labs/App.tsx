@@ -31,7 +31,6 @@ import { frame } from './clock'
 import { TOSS, tlog, ALARM_CODE } from './toss'
 import { TossShare, ShareCard } from './TossShare'
 import { ScoreCard, ScoreLine } from './ScoreCard'
-import { LAB } from './lab'
 import { TossAlarm } from './TossAlarm'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
@@ -189,16 +188,16 @@ export default function App() {
             <TabsContent value="dash">
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
-                  {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위. 미니앱과 실험실에만.
-                      메인 웹은 메인 전환 PR 에서 LAB 조건을 지운다 */}
-                  {(TOSS || LAB) && <ScoreLine data={data} />}
+                  {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위.
+                      2026-12-12 메인 전환 7.28(KK "지식인 조간 실험실도 메인 머지해도될듯"): LAB 조건을 지워 메인 웹에도 나온다 */}
+                  <ScoreLine data={data} />
                   {live && <NowCard data={data} live={live} feed={feed} />}
                   <Summary data={data} onBrief={() => go('brief')} />
                   {/* 아침 알림(2026-12-11): 미니앱 빌드에서 ALARM_CODE 를 넣었을 때만 보인다. 지금은 비어 있어 어느 빌드에도 없다 */}
                   {TOSS && !!ALARM_CODE && <TossAlarm />}
                 </div>
                 <div className="space-y-4">
-                  {(TOSS || LAB) && <ScoreCard data={data} />}
+                  <ScoreCard data={data} />
                   <K20Chart data={data} />
                   {/* 공유 카드(2026-12-11, 2026-12-12 2단): 채점과 기록을 본 다음에 둔다. 미니앱 빌드에서만 */}
                   {TOSS && <ShareCard />}
