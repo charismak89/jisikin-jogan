@@ -52,8 +52,9 @@ const ShareIcon = () => (
 )
 
 /** 대시보드 공유 카드(2026-12-12 KK 시안 요청으로 2단). 왼쪽 '친구에게 공유', 오른쪽 '홈 화면에 추가하는 법'.
- *  홈 화면 칸은 추가 기능이 아니라 안내다. SDK 3.12.2 에는 홈 화면 추가 함수가 없고 토스 내비게이션 바 더보기(⋯) 메뉴의 '홈 화면에 추가하기'가 그 일을 한다
- *  (공식 문서 bedrock/reference/framework/UI/NavigationBar). 앱 이름 옆 집 모양 단추는 미니앱 첫 화면으로 돌아가는 홈 버튼이라 안내에서 구분한다.
+ *  홈 화면 칸은 추가 기능이 아니라 안내다. SDK 3.12.2 에는 홈 화면 추가 함수가 없고 토스 내비게이션 바 더보기(⋯) 메뉴의 '휴대폰 홈 화면에 추가'가 그 일을 한다
+ *  (공식 문서 bedrock/reference/framework/UI/NavigationBar, 메뉴 이름은 2026-12-12 QR 테스트 화면 기준). 앱 이름 옆 집 모양 단추는 미니앱 첫 화면으로 돌아가는 홈 버튼이라 안내에서 구분한다.
+ *  칸 아이콘도 집 모양을 쓰지 않고 더보기 메뉴와 같은 원 안 더하기를 쓴다(2026-12-12 KK).
  *  누르면 같은 카드 안에 안내가 펼쳐진다(바텀시트를 띄우지 않는다, policy.md P6). 문구는 앱 소개만(오늘 범위 숫자나 채점 결과를 넣지 않는다, 위 머리말 참고) */
 export function ShareCard() {
   const { busy, onShare } = useShare('card')
@@ -69,17 +70,18 @@ export function ShareCard() {
         </button>
         <button type="button" id="home-guide-btn" className={tile} aria-expanded={guide} aria-controls="home-guide"
           onClick={() => { if (!guide) tlog('home_guide'); setGuide(!guide) }}>
-          <span className="flex w-full items-center justify-between text-fg"><HomeIcon /><Chevron open={guide} /></span>
+          <span className="flex w-full items-center justify-between text-fg"><AddIcon /><Chevron open={guide} /></span>
           <span className="text-label1 font-bold text-fg">홈 화면에 추가하는 법</span>
           <span className="text-caption1 text-fg-2">아침에 바로 열 수 있어요</span>
         </button>
       </div>
-      <div id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 py-3">
+      {/* 2026-12-12 KK QR 테스트: 문장 아래 빈 공간이 커서 닫기가 떠 보였다. 아래 안쪽 여백을 줄이고 닫기를 문장 바로 아래에 붙였다(누르는 영역 44px 은 유지, -mr 로 글자 끝을 문장 끝에 맞춤) */}
+      <div id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 pb-1 pt-3">
         <p className="text-caption1 leading-relaxed text-fg">
-          위쪽 더보기(⋯)에서 '홈 화면에 추가하기'를 누르세요. 앱 이름 옆 집 모양은 첫 화면으로 가는 버튼이에요.
+          위쪽 더보기(⋯)에서 '휴대폰 홈 화면에 추가'를 누르세요. 앱 이름 옆 집 모양은 첫 화면으로 가는 버튼이에요.
         </p>
-        <div className="mt-1 flex justify-end">
-          <button type="button" onClick={() => { setGuide(false); document.getElementById('home-guide-btn')?.focus() }} className="min-h-touch rounded-md px-3 text-caption1 font-bold text-fg-2 hover:bg-fill">닫기</button>
+        <div className="-mr-2 flex justify-end">
+          <button type="button" onClick={() => { setGuide(false); document.getElementById('home-guide-btn')?.focus() }} className="min-h-touch rounded-md px-2 text-caption1 font-bold text-fg-2 hover:bg-fill">닫기</button>
         </div>
       </div>
     </Card>
@@ -94,8 +96,10 @@ const Chevron = ({ open }: { open: boolean }) => (
   </svg>
 )
 
-const HomeIcon = () => (
-  <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 9 10 3l7 6M5 8v8a1 1 0 0 0 1 1h3v-4h2v4h3a1 1 0 0 0 1-1V8" />
+/** 토스 더보기 메뉴의 '휴대폰 홈 화면에 추가'와 같은 모양: 채운 원 안 더하기. 더하기는 카드 바탕색으로 뚫어 다크 모드에서도 반전된다 */
+const AddIcon = () => (
+  <svg aria-hidden width="20" height="20" viewBox="0 0 20 20">
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" />
+    <path d="M10 6.25v7.5M6.25 10h7.5" stroke="var(--color-card)" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
 )

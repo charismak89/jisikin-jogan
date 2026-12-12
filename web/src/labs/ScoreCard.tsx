@@ -68,9 +68,10 @@ export function ScoreLine({ data }: { data: DayData }) {
     el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
     el.focus({ preventScroll: true })
   }
-  // 넓은 화면(lg)에서는 오른쪽 칸 맨 위에 카드가 바로 보이므로 한 줄을 숨긴다
+  // 넓은 화면(lg)에서는 오른쪽 칸 맨 위에 카드가 바로 보이므로 한 줄을 숨긴다.
+  // 2026-12-12 KK QR 테스트: 위아래 여백이 커서 첫 화면 맨 아래 수급 줄이 잘렸다. 누르는 영역(44px)은 두고 바깥 여백만 -my-3 으로 줄였다
   return (
-    <button type="button" onClick={go} className="flex min-h-touch w-full items-center gap-2 rounded-md px-1 text-left lg:hidden">
+    <button type="button" onClick={go} className="-my-3 flex min-h-touch w-full items-center gap-2 rounded-md px-1 text-left lg:hidden">
       <span aria-hidden className="size-2 shrink-0 rounded-full bg-fg-3" />
       <span className="min-w-0 flex-1 text-label2 text-fg">지난 <span className="num font-bold">{rs.length}</span>회 채점: <span className="num font-bold">{hit}</span>회 범위 안, 과거 기록</span>
       <span className="shrink-0 text-caption1 text-fg-2">채점 기록 보기</span>
