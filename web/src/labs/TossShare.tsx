@@ -76,7 +76,7 @@ export function ShareCard() {
       </div>
       <div id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 py-3">
         <p className="text-caption1 leading-relaxed text-fg">
-          화면 위쪽 더보기(⋯)를 누르고 '홈 화면에 추가하기'를 고르세요. 메뉴에 없으면 토스 앱을 최신 버전으로 업데이트해 주세요. 앱 이름 옆 집 모양 버튼은 이 앱 첫 화면으로 돌아가는 버튼이에요.
+          위쪽 더보기(⋯)에서 '홈 화면에 추가하기'를 누르세요. 앱 이름 옆 집 모양은 첫 화면으로 가는 버튼이에요.
         </p>
         <div className="mt-1 flex justify-end">
           <button type="button" onClick={() => { setGuide(false); document.getElementById('home-guide-btn')?.focus() }} className="min-h-touch rounded-md px-3 text-caption1 font-bold text-fg-2 hover:bg-fill">닫기</button>
