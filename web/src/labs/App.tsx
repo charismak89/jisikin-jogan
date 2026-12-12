@@ -29,8 +29,8 @@ import { NowCard } from './NowCard'
 import { NightFeed } from './night'
 import { frame } from './clock'
 import { TOSS, tlog, ALARM_CODE } from './toss'
-import { TossShare, ShareCard, HomeHint } from './TossShare'
-import { ScoreCard } from './ScoreCard'
+import { TossShare, ShareCard } from './TossShare'
+import { ScoreCard, ScoreLine } from './ScoreCard'
 import { LAB } from './lab'
 import { TossAlarm } from './TossAlarm'
 
@@ -166,8 +166,6 @@ export default function App() {
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
         <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
         {TOSS && <AiNotice />}
-        {/* 홈 화면 추가 안내(2026-12-11): 미니앱에서 두 번째 방문한 날부터, 닫을 때까지 */}
-        {TOSS && <HomeHint today={kstDay(Date.now())} />}
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
           !err ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2"><Card><Loading label="오늘 데이터를 불러오는 중" lines={4} /></Card><Card><Loading lines={3} /></Card></div>
@@ -191,17 +189,19 @@ export default function App() {
             <TabsContent value="dash">
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
-                  {/* 시초가 범위 채점을 첫 카드로(2026-12-11, 벤치마킹). 미니앱과 실험실에만. 메인 웹은 메인 전환 PR 에서 LAB 조건을 지운다 */}
-                  {(TOSS || LAB) && <ScoreCard data={data} />}
+                  {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위. 미니앱과 실험실에만.
+                      메인 웹은 메인 전환 PR 에서 LAB 조건을 지운다 */}
+                  {(TOSS || LAB) && <ScoreLine data={data} />}
                   {live && <NowCard data={data} live={live} feed={feed} />}
                   <Summary data={data} onBrief={() => go('brief')} />
-                  {/* 공유 카드(2026-12-11): 머리글 아이콘보다 눈에 띄게. 미니앱 빌드에서만 */}
-                  {TOSS && <ShareCard />}
                   {/* 아침 알림(2026-12-11): 미니앱 빌드에서 ALARM_CODE 를 넣었을 때만 보인다. 지금은 비어 있어 어느 빌드에도 없다 */}
                   {TOSS && !!ALARM_CODE && <TossAlarm />}
                 </div>
                 <div className="space-y-4">
+                  {(TOSS || LAB) && <ScoreCard data={data} />}
                   <K20Chart data={data} />
+                  {/* 공유 카드(2026-12-11, 2026-12-12 2단): 채점과 기록을 본 다음에 둔다. 미니앱 빌드에서만 */}
+                  {TOSS && <ShareCard />}
                   <Market data={data} />
                   {data.stock_note && <Disclosure summary="시초가 범위 계산 방법" className="px-2">{data.stock_note}</Disclosure>}
                 </div>

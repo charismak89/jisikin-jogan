@@ -2,13 +2,13 @@
 // 미니앱 빌드(TOSS)에서만 그린다. SDK 는 동적 import 라 메인과 실험실 산출물에는 들어가지 않는다.
 // Share.createLink 는 intoss:// 딥링크로 토스 공유 링크를 만든다. 정식 출시 전(QR 테스트)에는 실패할 수 있어 토스트로 알린다.
 // 공유 문구는 앱 소개만 쓴다. 오늘 범위 숫자나 '맞았다' 같은 결과는 넣지 않는다(투자 권유 오해, 앱인토스 서비스 오픈 정책).
-// 2026-12-11(스펙 docs/specs/2026-12-11-score-share-dart.md): 공유를 대시보드 카드로도 키우고(ShareCard), 홈 화면 추가 안내(HomeHint)를 더했다.
+// 2026-12-11(스펙 docs/specs/2026-12-11-score-share-dart.md): 공유를 대시보드 카드로도 키웠다(ShareCard).
+// 2026-12-12(스펙 docs/specs/2026-12-12-score-share-layout.md): 맨 위 홈 화면 안내 띠를 없애고, 공유 카드를 2단(공유, 홈 화면에 추가하는 법)으로 바꿨다.
 // 벤치마킹: '내일 주가 미리보기'는 첫 화면에 "친구에게도 알려주기" 카드와 홈 화면 추가 안내를 둔다. 둘 다 푸시 없이 재방문을 늘리는 장치다(policy.md P8 해당 없음).
 import { useState } from 'react'
 import { IconButton } from './components/ui/icon-button'
 import { useToast } from './components/ui/toast'
 import { Card } from './components/ui/card'
-import { Button } from './components/ui/button'
 import { tlog } from './toss'
 
 const APP = 'intoss://premarket-3min'
@@ -51,42 +51,38 @@ const ShareIcon = () => (
   </svg>
 )
 
-/** 대시보드 공유 카드. 문구는 앱 소개만(오늘 범위 숫자나 채점 결과를 넣지 않는다, 위 머리말 참고) */
+/** 대시보드 공유 카드(2026-12-12 KK 시안 요청으로 2단). 왼쪽 '친구에게 공유', 오른쪽 '홈 화면에 추가하는 법'.
+ *  홈 화면 칸은 추가 기능이 아니라 안내다. SDK 3.12.2 에는 홈 화면 추가 함수가 없고 토스 내비게이션 바 더보기(⋯) 메뉴의 '홈 화면에 추가하기'가 그 일을 한다
+ *  (공식 문서 bedrock/reference/framework/UI/NavigationBar). 앱 이름 옆 집 모양 단추는 미니앱 첫 화면으로 돌아가는 홈 버튼이라 안내에서 구분한다.
+ *  누르면 같은 카드 안에 안내가 펼쳐진다(바텀시트를 띄우지 않는다, policy.md P6). 문구는 앱 소개만(오늘 범위 숫자나 채점 결과를 넣지 않는다, 위 머리말 참고) */
 export function ShareCard() {
   const { busy, onShare } = useShare('card')
+  const [guide, setGuide] = useState(false)
+  const tile = 'flex min-h-touch min-w-0 flex-col items-start gap-1 rounded-md bg-fill px-3 py-3 text-left transition-colors hover:bg-fill-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60'
   return (
-    <Card aria-label="친구에게 알려 주기" className="py-4 sm:py-5">
-      <p className="text-body1 font-bold text-fg">출근길에 같이 보는 사람에게 알려 주세요</p>
-      <p className="mt-1 text-caption1 leading-relaxed text-fg-2">링크를 받은 사람은 토스에서 바로 열 수 있어요.</p>
-      <Button variant="secondary" onClick={onShare} disabled={busy} className="mt-3 min-h-touch w-full"><ShareIcon />친구에게 공유하기</Button>
+    <Card aria-label="친구에게 알려 주기와 홈 화면에 추가하는 법" className="py-4 sm:py-5">
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" className={tile} onClick={onShare} disabled={busy}>
+          <span className="text-fg"><ShareIcon /></span>
+          <span className="text-label1 font-bold text-fg">친구에게 공유</span>
+          <span className="text-caption1 text-fg-2">토스에서 바로 열려요</span>
+        </button>
+        <button type="button" className={tile} aria-expanded={guide} aria-controls="home-guide"
+          onClick={() => { if (!guide) tlog('home_guide'); setGuide(!guide) }}>
+          <span className="text-fg"><HomeIcon /></span>
+          <span className="text-label1 font-bold text-fg">홈 화면에 추가하는 법</span>
+          <span className="text-caption1 text-fg-2">아침에 바로 열 수 있어요</span>
+        </button>
+      </div>
+      <p id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 py-3 text-caption1 leading-relaxed text-fg">
+        화면 위쪽 더보기(⋯)를 누르고 '홈 화면에 추가하기'를 고르세요. 메뉴에 없으면 토스 앱을 최신 버전으로 업데이트해 주세요. 앱 이름 옆 집 모양 버튼은 이 앱 첫 화면으로 돌아가는 버튼이에요.
+      </p>
     </Card>
   )
 }
 
-// 홈 화면 추가 안내. SDK 3.12.2 에는 홈 화면 추가를 부르는 함수가 없고, 토스 내비게이션 바 더보기(⋯) 메뉴의 '홈 화면에 추가하기'가 그 기능을 맡는다
-// (공식 문서 bedrock/reference/framework/UI/NavigationBar, 2026-12-11 확인). 그래서 안내 글만 둔다.
-// 첫 진입에는 AI 안내 카드가 있어 두 번째 방문한 날부터, 그리고 AI 안내를 확인한 뒤에만 보인다(두 안내가 겹치지 않게). '닫기'를 누르면 이 기기에서 다시 안 보인다.
-const HOME_OK = 'pm3-home-hint'
-const SEEN = 'pm3-first-day'
-const AI_OK = 'pm3-ai-notice'   // App.tsx AiNotice 와 같은 키
-export function HomeHint({ today }: { today: string }) {
-  const [show, setShow] = useState(() => {
-    try {
-      if (localStorage.getItem(HOME_OK) === '1') return false
-      const first = localStorage.getItem(SEEN)
-      if (!first) { localStorage.setItem(SEEN, today); return false }
-      return first < today && localStorage.getItem(AI_OK) === '1'
-    } catch { return false }
-  })
-  if (!show) return null
-  const close = () => { try { localStorage.setItem(HOME_OK, '1') } catch { /* 저장 불가 */ } setShow(false) }
-  return (
-    <div role="note" className="mb-3 flex items-start gap-3 rounded-md border border-line bg-card px-3 py-3">
-      <div className="min-w-0 flex-1">
-        <p className="text-body2 font-semibold text-fg">홈 화면에 추가하면 아침마다 바로 열 수 있어요</p>
-        <p className="mt-1 text-caption1 leading-relaxed text-fg-2">화면 위쪽 더보기(⋯)를 누르고 '홈 화면에 추가하기'를 고르세요.</p>
-      </div>
-      <Button size="small" variant="assistive" onClick={close} className="shrink-0">닫기</Button>
-    </div>
-  )
-}
+const HomeIcon = () => (
+  <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 9 10 3l7 6M5 8v8a1 1 0 0 0 1 1h3v-4h2v4h3a1 1 0 0 0 1-1V8" />
+  </svg>
+)
