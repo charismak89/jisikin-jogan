@@ -1,93 +1,95 @@
 {
  "schema": 2,
  "note": "회차 간 인수인계 파일. render.py 가 매 회차 통째로 갱신한다. 아카이브 HTML 을 파싱하지 않기 위해 존재한다.",
- "issue_date": "2026-12-11",
+ "issue_date": "2026-12-14",
  "forecast": {
-  "date": "2026-12-11",
-  "low": 5030.0,
+  "date": "2026-12-14",
+  "low": 5090.0,
   "high": 5260.0,
-  "prev_close": 5351.09,
-  "made_at": "2026-12-11T07:48+09:00",
+  "prev_close": 5064.32,
+  "made_at": "2026-12-14T07:48+09:00",
   "note": "다음 회차가 이 전망을 실제 시초가와 대조해 채점한다"
  },
  "signals": {
-  "k200n_pct": -3.89,
-  "k200n_close": 795.1,
-  "k200n_asof": "12/11 06:00",
-  "k200f_close": 827.25,
-  "ewy_implied_pct": -6.75,
-  "adr_implied_pct": -9.62,
-  "news_flag": "12/11 06:28 엔스케일 데이터센터 공사 중단과 연준 추가 인상 시사로 나스닥 −3.03%, SOX −4.69%",
+  "k200n_pct": 1.99,
+  "k200n_close": 789.0,
+  "k200n_asof": "12/12 06:00",
+  "k200f_close": 773.6,
+  "ewy_implied_pct": 5.77,
+  "adr_implied_pct": 13.07,
+  "news_flag": null,
   "night_skipped": [],
   "us_holiday": false,
-  "es_pct": -3.08,
-  "nq_pct": -3.54,
-  "us_fut_asof": "12/11 06:59",
+  "es_pct": 0.22,
+  "nq_pct": 1.18,
+  "us_fut_asof": "12/12 06:59",
   "us_fut_basis": "prev_session",
   "base_stale": false,
   "perp": {
    "KOSPI": {
-    "p0500": -2.9,
-    "pnight": -3.17,
-    "snap": -3.21
+    "p0500": 2.27,
+    "pnight": 1.85,
+    "snap": 2.26
    },
    "005930": {
-    "p0500": -3.2,
-    "pnight": -4.0,
-    "snap": -4.19
+    "p0500": 4.09,
+    "pnight": 2.79,
+    "snap": 3.91
    },
    "000660": {
-    "p0500": -3.44,
-    "pnight": -4.59,
-    "snap": -4.76
+    "p0500": 4.62,
+    "pnight": 3.87,
+    "snap": 4.46
    }
   },
-  "perp_night_at": "12/11 06:00",
-  "perp_asof": "12/11 07:45"
+  "perp_night_at": "12/12 06:00",
+  "perp_asof": "12/14 07:45"
  },
  "stock_forecast": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "items": {
    "005930": {
-    "low": 176800,
-    "high": 181900,
-    "prev_close": 186900.0,
-    "center_pct": -4.04,
-    "half_width_pct": 1.36,
+    "low": 176700,
+    "high": 185500,
+    "prev_close": 175900.0,
+    "center_pct": 2.95,
+    "half_width_pct": 2.45,
     "inputs": {
-     "k200n_pct": -3.89,
-     "perp_pct": -4.19
-    }
+     "k200n_pct": 1.99,
+     "perp_pct": 3.91
+    },
+    "monday_widen_pct": 1.09
    },
    "000660": {
-    "low": 1194000,
-    "high": 1233000,
-    "prev_close": 1268000.0,
-    "center_pct": -4.32,
-    "half_width_pct": 1.5,
+    "low": 1178000,
+    "high": 1227000,
+    "prev_close": 1165000.0,
+    "center_pct": 3.22,
+    "half_width_pct": 2.06,
     "inputs": {
-     "k200n_pct": -3.89,
-     "perp_pct": -4.76
-    }
+     "k200n_pct": 1.99,
+     "perp_pct": 4.46
+    },
+    "monday_widen_pct": 0.56
    }
   },
   "note": "다음 회차가 삼전·하닉 실제 시초가로 채점한다 (score.py → calibration.json stock_records)"
  },
  "closes": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "note": "다음 회차의 등락률 계산 기준이 되는 직전 영업일 종가",
-  "KOSPI": 5351.09,
-  "KOSDAQ": 733.78,
-  "SOX": 8794.95,
-  "NVDA": 125.57,
-  "MU": 709.77,
-  "EWY": 142.93,
-  "SKHY": 124.62,
-  "K200F": 827.25,
-  "USDKRW": 1321.35,
-  "005930": 186900.0,
-  "000660": 1268000.0,
-  "0167A0": 12750.0,
-  "442580": 69565.0
+  "KOSPI": 5064.32,
+  "KOSDAQ": 707.88,
+  "SOX": 9167.8,
+  "NVDA": 127.53,
+  "MU": 756.75,
+  "EWY": 142.39,
+  "SKHY": 128.85,
+  "K200F": 773.6,
+  "USDKRW": 1327.65,
+  "005930": 175900.0,
+  "000660": 1165000.0,
+  "0167A0": 11820.0,
+  "442580": 65365.0
  }
 }

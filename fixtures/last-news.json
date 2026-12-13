@@ -1,82 +1,86 @@
 {
  "schema": 1,
- "issue_date": "2026-12-11",
- "fetched_at": "2026-12-11T07:45:50+09:00",
- "from": "12/10 15:30",
- "to": "12/11 07:45",
+ "issue_date": "2026-12-14",
+ "fetched_at": "2026-12-14T07:45:58+09:00",
+ "from": "12/11 15:30",
+ "to": "12/14 07:45",
  "items": [
   {
-   "at": "12/10 16:26",
-   "ms": 1796887569000,
-   "t": "코스피, 반도체주 강세에 1.7% 반등…삼성전자 2%·SK하이닉스 3%↑",
-   "src": "전자신문",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5HRWhrQWV5WTVqMkpnTkdyMERvdEJUY1hvNDA5N0RKcFNfdl92UERwWERvaFpzZnE4a0VheTdQdDBGTW1sa19Tbm14aXlsQQ?oc=5"
+   "at": "12/11 21:16",
+   "ms": 1796991360000,
+   "t": "추가 긴축·AI 불안감에 뉴욕증시 급락…트럼프 “연준 때문”",
+   "src": "KBS 뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tSWFqMlZMS3NvUm1jdHQyMkxUczlVTUItUDZ4RFpnVnNSVmNtZHNneHhjUkdvV1NlMDlLTS1vTWFJbEZYWGpuOFRMd3lBZkFqUXYwcE5vMFJVQ1E?oc=5"
   },
   {
-   "at": "12/10 18:11",
-   "ms": 1796893893000,
-   "t": "매파 연준과 AI 훈풍…‘슈퍼 목요일’ 후 코스피 향방은",
+   "at": "12/12 00:44",
+   "ms": 1797003840000,
+   "t": "‘AI 부채 공포’에 코스피 5% 급락… 외국인 2.7조 팔아치워",
+   "src": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeHhBM056Qmo4LU9tZE84M3pDaVMxS3RVV05lamtpWGFNZlozVEZ3bFlQdTZaZ3N4YzBSUnYyRy1pNFhUaEJEeEJucmQ4V2F3ZHRnSmdoV0pCM202R1R6WVV1Um54ZkNTRVlWdWhuYjhkMUpBOWNsb25aaVlPLS05NTB1dkdya1ZxWk44?oc=5"
+  },
+  {
+   "at": "12/12 08:12",
+   "ms": 1797030733000,
+   "t": "뉴욕증시, 반도체 저가매수에 나스닥 1%↑…다우는 약보합",
    "src": "서울경제TV",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JaWlwMlRJdmxCWjE4b2RFRlJDeGV2US1RWUJTZG5HWWNwOE9QelhNTTJObmZMSjhyQm8zWUlrcEhNRlR2N0VCLVhBVHRyY0hqLThCV2t1U1IwdnkyUTVfUmh6d0Y?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8wNEprLThlYldIYnFDUzhnSzhKYy1uNVhRZDVCNmpDS2ZQbXJNdWtKeEtRQTF3azAwejBIZUNjdE9mOTIxeHd5WnlFaXQ4QmoyN0VSNWNyZ0xuVTZFcGJ6VURaQnA?oc=5"
   },
   {
-   "at": "12/10 19:12",
-   "ms": 1796897559000,
-   "t": "AI 열풍 올라탄 삼성전자, 열 잡는데 19조 베팅…냉각시장 뛰어든 이유는",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1YQ2tydWQ3LUh4OEZENHpqNUxmQndKZkMxbklLcVZSUkV3UkoySlhqOU1weDZRaTRlY19QbnB5bTJWS1FQd2RtYzdkS2xRVXRCNUdEc0FGSXdaWE9JRkQzZnk2S3diOFFLb3lqONIBckFVX3lxTE9kZFY5c0xiNFlLc004MXN1T3hxZUo0MlFZdEVrb1lZa25QQ1NGenMyN2hhVnRJTHNsYTF3TkFkNmJrdmFPMjdfTE9KVzFqOUkyOGtEX2dyaUZfb1JMN1U3dmNQQXh2alZsNnJ6S2JwTG1jUQ?oc=5"
+   "at": "12/12 10:00",
+   "ms": 1797037203000,
+   "t": "AI 메모리 반도체 호황은 언제 꺾일까 [갭 월드]",
+   "src": "서울경제",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RNXUxb3JUelNONTNlZ2xPaUUwMlh4ejQwSXFMdnpvdzRWaHNFaDZlMmpLVjA4ZDc2eVpNbEQ2NkxvVGxiN0hndmNPeGhGQjNqSkHSAVNBVV95cUxPM19Pd0llU1hYZGN4Q2NJbjZKZktmdGxEYTNJSjM1R21UQ1FObHdYSm5ndWFEVEhGVjk0TWs5cWVpTExnd1h0ZFg3YlNHZ1k3LVJQSQ?oc=5"
   },
   {
-   "at": "12/10 19:22",
-   "ms": 1796898120000,
-   "t": "국민성장펀드 1주년…“삼성전자 쏠림은 과제, 내년 AI보안·핵심광물 지원”",
-   "src": "한겨레",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40dmJZWXoyV3FVVWhUcTFzQUg3alNlTkNyRkhRZnlEUG1mejVtcGpONUJ0Tl93RzB3clZmV2tCUU9aUkhBcW5LekJJT1V4RTY5MU5EZlhsa3ZINXN3S0Zjbjl3S3k2M3M?oc=5"
+   "at": "12/13 00:05",
+   "ms": 1797087951000,
+   "t": "엔비디아, AI 서버 안 팔고 빌려준다",
+   "src": "디일렉",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE84cDcxRGNqX2FQYURvTER6d2xnQmlkaElSV2ZyYnVFUWhTNUd5cVJNRmdOXy15UkNkcE44LS0wN21UUGlwbnZQQVRJaTdTdDZpYnUtOEp1RjRFcjZobEtTSmNCSWZnZw?oc=5"
   },
   {
-   "at": "12/10 23:18",
-   "ms": 1796912280000,
-   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...AI 인프라 자금난 현실화에 반도체주 약세",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1uRHNDLTk4T0JBWm5LeHlXZF82MVdQU0ItcUFVdENfNnN0QU9XRTFqWmhMNjV6R2QycmJBdVB6M0FiZlVYZE5zZUFndl9Fc3A0bzIzbGE1SUhMbmhS?oc=5"
-  },
-  {
-   "at": "12/11 00:17",
-   "ms": 1796915828000,
-   "t": "'미 금리 인상' 한국과 격차 더 벌어져…코스피 '외국인 이탈' 우려",
+   "at": "12/13 06:00",
+   "ms": 1797109200000,
+   "t": "AI 우려에 5000선 위태로운 코스피…오라클·마이크론에 쏠린 눈",
    "src": "뉴스1",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5wTkFLbFp5NGtCOXIxSl9XNVhLcUJPQUZXWUpaOUJKZ3Z2RGhOSThaWXBac0V5eGotV096MHVHM0l3Q3V0N1FkVlhSNkdPRWZzeTBmZXVUQTZ6ajRxMUZ3?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5mcGh5R3QzTFNMY29zVzg1OFR0Nmp3RDA2c2pxeGVBdnRaN2ZMT2otb1VEUDlDUXhRa3A4QTFOUGNsTG9rWnZ0LVQ5dmlhU2Zza0o0Xy15bnYwTU5uZ1ZB?oc=5"
   },
   {
-   "at": "12/11 02:17",
-   "ms": 1796923062000,
-   "t": "연준 '내년 2회 추가 인상' 쇼크 버텼다…반도체주 뒷심[뉴욕마감]",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtemNxcmhpdlFVMjdrc0F3TjB1bkxQWjVDeTBEN3ZjYTcydE1IcVg5U1VHQXNjXy1jTHMwOWI1aEpLTGprenBUTkRmMm4yQlF4eFRadEIzOWo4QXJEVEU5Q1pjOHJLMXd50gFuQVVfeXFMTnFhRTVDLXB0dlR3VUJjNjdiSEdkczd3ZmZnNy1xbG4xenQ1NHBCR3hXR3N5ZXFZSExXSW9wazNDWW9TdVBBSURyOTAxWXVETUlUWVhPYmhya3BVY1BxRXBNNXl2UVZyMkh1UUZHWnc?oc=5"
+   "at": "12/13 17:24",
+   "ms": 1797150287000,
+   "t": "삼성 내년 승부처는 에이전틱AI·HBM4",
+   "src": "매일경제",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5RLXhZNmU2VXlXTTZ0VWs3VDdsU1llVWdydWYwd0M3MDR2cGtzeEZFYTlHWnJ3cnZlZkIybTN5UkRfbWpkeFRrZ0RxQ0dPQTJuaHhNMml3?oc=5"
   },
   {
-   "at": "12/11 04:30",
-   "ms": 1796931000000,
-   "t": "AI 인프라 투자 둔화 조짐에… 삼성, 19조 원 모덱서스 인수 '상투' 잡았나",
-   "src": "한국일보",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBOTHJ6SkpDLXFrT0p1LWlJZmFBU3h4c0xLa3A2b0pIQUJWZV9xUmpPa01aMWJCNUtEUDJUZEY4Zl9YekhsdGhFRDBhdnZMUEhLQ3ppVVBEbm1zZUhrUHlLSjFnenVrUURWdGwxaFBlRXZzSW_SAXNBVV95cUxQTkxyekpKQy1xa09KdS1pSWZhQVN4eHNMS2twNm9KSEFCVmVfcVJqT2tNWjFiQjVLRFAyVGRGOGZfWHpIbHRoRUQwYXZ2TFBIS0N6aVVQRG5tc2VIa1B5S0oxZ3p1a1FEVnRsMWhQZUV2c0lv?oc=5"
+   "at": "12/13 17:34",
+   "ms": 1797150840000,
+   "t": "삼성, 하이닉스와 HBM 점유율 격차 1년 만에 ‘한 자릿수’로 추격",
+   "src": "한겨레",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9PTWlpX2NGNjNudUZqR3JRNlk3OUpTSmlGanp2VjFEZFBRbmZCOUc3V2g4RnBWS1MtbjM4YlVZX0NhTXotLTBrZ3I4U1VWc1VaQTVlamh5T1ZScFpLdnNnUm1QQnhrODUxZEE?oc=5"
   },
   {
-   "at": "12/11 07:16",
-   "ms": 1796941007000,
-   "t": "AI 투자 불안·추가 긴축 우려에 급락…나스닥 3.03% 밀려 [뉴욕증시 브리핑]",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yUEtHbnYwTW4ySGMyeDM4MWdhVzc2ejVjbFpoTFgwTE0yLUJtQlQxQ0dORUkzMWEtREVlQ19QZjFWYnRkM2p6UDNNV3psYmY3N1doQ1YwbFdIZw?oc=5"
+   "at": "12/14 06:00",
+   "ms": 1797195600000,
+   "t": "삼성전자, AI 반도체 공략… SK하이닉스 맹추격",
+   "src": "세계일보",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE11VkZSNlBvVVVSME5xb2hmUjdvYldFU2xQeVBUMDkyMFlBWDM5YTM5Y3dkVUJJYWtiUjNvYzBqSVVrLWVSS2RZUWc2bHlzS0p0UXZYTlloaHXSAVRBVV95cUxNY3VtZnBsOHVGT0ZaRFlYaFY0b0M5Qk16ZWM5anFhXzgxblRwRDM1ZXduSXotNC1MY3UxQUE1WnhHazR0cnZfcWVmVHdUc2t0bkUtTjc?oc=5"
   },
   {
-   "at": "12/11 07:20",
-   "ms": 1796941208000,
-   "t": "[뉴욕증시 마감] AI 투자 불안·연준 추가 긴축 우려에 급락…나스닥 3.03%↓",
-   "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DS0puZFNwODJOdVR2SzhsbTVhX19EQUV3T2xJZ0prTzJfSjFiaEpvOS1xd3BCY3pRVFQ2RjVNZW9GR0VUaW5zcXBEQ0U4Rkp4SGw3Yk5BSjN0QdIBWEFVX3lxTE1vc0dHd2FXWGp4VFRZZ3Z0RmhqSlItcGRiVU9nVU16VHJxdVdqemxncktOSDlfb0hLcWc5S3hWTlFZNllFUkgteVE0UlR1b2N1b1BZbWVxNXY?oc=5"
+   "at": "12/14 07:38",
+   "ms": 1797201491000,
+   "t": "'K-AI 칩' 날개 달아준 삼성전자…설계·생산·메모리 '삼각동맹' 뜬다",
+   "src": "연합인포맥스",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sNWZmZXlZU2RzWUJJLVFQYjZKb1FYMDJfR2NvdjYzakRsekQwaDBodHdNbEFHc2xDZGZ6ZW13Nm50VUtOb3JTMzh3cDZvYTBzSk5EeExyV1NsNUlZeE5XTUtjakFfaHJzYkltTFQ3dzc?oc=5"
   }
  ],
- "errors": [],
- "pool": 405,
+ "errors": [
+  "삼성전자 after:2026-12-12 before:2026-12-14 HTTP Error 429: Too Many Requests",
+  "SK하이닉스 after:2026-12-11 before:2026-12-13 HTTP Error 429: Too Many Requests",
+  "엔비디아 after:2026-12-11 before:2026-12-13 HTTP Error 429: Too Many Requests"
+ ],
+ "pool": 934,
  "ok": true
 }

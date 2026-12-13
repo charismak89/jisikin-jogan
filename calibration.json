@@ -2808,6 +2808,56 @@
     "perp_asof": "12/10 07:45"
    },
    "source": "2026-12-11 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-11",
+   "low": 5030.0,
+   "high": 5260.0,
+   "band_width_pct": 4.3,
+   "prev_close": 5351.09,
+   "actual_open": 5139.76,
+   "gap_pct": -3.95,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": -3.85,
+   "center_err_pct": -0.1,
+   "signals": {
+    "k200n_pct": -3.89,
+    "k200n_close": 795.1,
+    "k200n_asof": "12/11 06:00",
+    "k200f_close": 827.25,
+    "ewy_implied_pct": -6.75,
+    "adr_implied_pct": -9.62,
+    "news_flag": "12/11 06:28 엔스케일 데이터센터 공사 중단과 연준 추가 인상 시사로 나스닥 −3.03%, SOX −4.69%",
+    "night_skipped": [],
+    "us_holiday": false,
+    "es_pct": -3.08,
+    "nq_pct": -3.54,
+    "us_fut_asof": "12/11 06:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": -2.9,
+      "pnight": -3.17,
+      "snap": -3.21
+     },
+     "005930": {
+      "p0500": -3.2,
+      "pnight": -4.0,
+      "snap": -4.19
+     },
+     "000660": {
+      "p0500": -3.44,
+      "pnight": -4.59,
+      "snap": -4.76
+     }
+    },
+    "perp_night_at": "12/11 06:00",
+    "perp_asof": "12/11 07:45"
+   },
+   "source": "2026-12-14 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -4346,6 +4396,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-11 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-11",
+   "code": "000660",
+   "low": 1194000.0,
+   "high": 1233000.0,
+   "prev_close": 1268000.0,
+   "actual_open": 1189000.0,
+   "gap_pct": -6.23,
+   "in_range": false,
+   "center_pct": -4.32,
+   "center_err_pct": -1.91,
+   "band_width_pct": 3.08,
+   "inputs": {
+    "k200n_pct": -3.89,
+    "perp_pct": -4.76
+   },
+   "half_width_pct": 1.5,
+   "monday_widen_pct": null,
+   "source": "2026-12-14 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-11",
+   "code": "005930",
+   "low": 176800.0,
+   "high": 181900.0,
+   "prev_close": 186900.0,
+   "actual_open": 178300.0,
+   "gap_pct": -4.6,
+   "in_range": true,
+   "center_pct": -4.04,
+   "center_err_pct": -0.56,
+   "band_width_pct": 2.73,
+   "inputs": {
+    "k200n_pct": -3.89,
+    "perp_pct": -4.19
+   },
+   "half_width_pct": 1.36,
+   "monday_widen_pct": null,
+   "source": "2026-12-14 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }

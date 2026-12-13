@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="generated" content="2026-12-14T07:45+09:00">
+<title>개장 전 3분</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{
+  var m=localStorage.getItem('jj-theme')||'system';
+  var d=(m==='dark')||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-jj',d?'dark':'light');
+  document.documentElement.setAttribute('data-jj-mode',m);
+}catch(e){}})();
+</script>
+<style>
+/* 지식인 조간 v4 — 2026-09-15 · 전망 신뢰도 + 채점 차트 + 3단 테마 */
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  color-scheme:light;
+  --bg:#F6F8FB; --panel:#FFFFFF; --panel2:#EEF2F7; --line:#DFE5EE; --line2:#BFCADA;
+  --tx:#0E1622; --tx2:#3B4759; --tx3:#5A6879;
+  --up:#C62D22; --down:#1257B8; --accent:#C0322A; --ok:#0F7A4C;
+  --warnbg:#FFF7E4; --warnline:#E7CF97; --warntx:#6B4E06; --warnstrong:#8A6100;
+  --shadow:0 1px 2px rgba(16,26,40,.05),0 1px 8px rgba(16,26,40,.04);
+  --sticky:rgba(246,248,251,.93);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-jj]){
+    color-scheme:dark;
+    --bg:#0A0F18; --panel:#141C29; --panel2:#1A2432; --line:#26314A; --line2:#3D4A63;
+    --tx:#E6E9EF; --tx2:#C2CEDF; --tx3:#8B9AB2;
+    --up:#FF7A6B; --down:#6FA8FF; --accent:#F0665C; --ok:#4FD494;
+    --warnbg:#241D0E; --warnline:#5D4818; --warntx:#EBD9AF; --warnstrong:#FFC95C;
+    --shadow:none; --sticky:rgba(10,15,24,.93);
+  }
+}
+:root[data-jj="dark"]{
+  color-scheme:dark;
+  --bg:#0A0F18; --panel:#141C29; --panel2:#1A2432; --line:#26314A; --line2:#3D4A63;
+  --tx:#E6E9EF; --tx2:#C2CEDF; --tx3:#8B9AB2;
+  --up:#FF7A6B; --down:#6FA8FF; --accent:#F0665C; --ok:#4FD494;
+  --warnbg:#241D0E; --warnline:#5D4818; --warntx:#EBD9AF; --warnstrong:#FFC95C;
+  --shadow:none; --sticky:rgba(10,15,24,.93);
+}
+
+
+/* 기호는 Pretendard 서브셋에 없을 수 있어 시스템 기호 폰트를 먼저 태운다 */
+@font-face{font-family:'JJSym';
+  src:local('Segoe UI Symbol'),local('Apple Symbols'),local('Apple SD Gothic Neo'),
+      local('Noto Sans Symbols 2'),local('Malgun Gothic'),local('Arial Unicode MS');
+  unicode-range:U+00B7,U+2014,U+2192,U+2212,U+25B2,U+25BC,U+25BE,U+2605;}
+body{background:var(--bg);color:var(--tx);
+  font-family:'JJSym',Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-.02em;text-align:left;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:64px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--tx3)}
+
+.brand{padding:20px 0 12px;border-bottom:2px solid var(--accent);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.bn{font-size:24px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.bd{font-size:12px;color:var(--tx3);margin-top:6px;letter-spacing:-.01em}
+
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.theme button{font:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+  padding:5px 9px;border:0;background:var(--panel);color:var(--tx3);cursor:pointer;white-space:nowrap}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+header{padding:16px 0 0}
+.kick{font-size:12px;color:var(--tx3);letter-spacing:.1em;font-weight:700}
+header h1{font-size:28px;font-weight:900;margin-top:5px;letter-spacing:-.04em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px;font-size:12.5px;color:var(--tx3)}
+
+.fbanner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;
+  margin-top:16px;padding:15px 17px;border-radius:14px;
+  background:var(--warnbg);border:1px solid var(--warnline);border-left:5px solid var(--warnstrong)}
+.fbanner .fl{font-size:11.5px;font-weight:700;color:var(--warnstrong);letter-spacing:.06em;display:block;margin-bottom:3px}
+.fbanner .fv{font-size:24px;font-weight:900;color:var(--warnstrong);letter-spacing:-.04em;line-height:1.1}
+.fbanner .fr{font-size:14px;font-weight:700;color:var(--warntx);text-align:right;line-height:1.45}
+@media(max-width:520px){.fbanner{grid-template-columns:1fr}.fbanner .fr{text-align:left}}
+
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+@media(min-width:560px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--shadow)}
+.k .n{font-size:12px;color:var(--tx3);font-weight:700}
+.k .v{font-size:21px;font-weight:900;margin-top:3px;letter-spacing:-.045em}
+.k .v.up{color:var(--up)} .k .v.down{color:var(--down)}
+.k .c{font-size:14px;font-weight:800;margin-top:1px}
+.legend{font-size:11.5px;color:var(--tx3);margin-top:9px;font-weight:600}
+
+.bar{position:sticky;top:0;z-index:20;background:var(--sticky);
+  border-bottom:1px solid var(--line);margin:20px 0 0;padding:8px 18px}
+.bar-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.jumps{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.jumps::-webkit-scrollbar{display:none}
+.jump{flex:none;font-size:12.5px;font-weight:700;color:var(--tx2);text-decoration:none;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.jump:hover{color:var(--accent);border-color:var(--line2)}
+#expandAll{flex:none;font:inherit;font-size:12.5px;font-weight:700;
+  color:var(--accent);background:var(--panel);border:1px solid var(--line2);border-radius:8px;
+  padding:5px 10px;cursor:pointer;white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.tldr{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:var(--shadow)}
+.tt{font-size:11.5px;font-weight:900;color:var(--accent);letter-spacing:.12em;margin-bottom:14px}
+.tl{display:grid;grid-template-columns:19px 1fr;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tl:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
+.tn{width:19px;height:19px;border-radius:6px;background:var(--line2);color:var(--panel);
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:5px}
+:root[data-jj="dark"] .tn{color:#0A0F18}
+.th{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.42}
+.tb{font-size:15px;color:var(--tx2);margin-top:4px}
+
+section{margin-top:38px;scroll-margin-top:56px}
+.sh{display:flex;align-items:center;gap:9px}
+h2{font-size:22px;font-weight:900;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+h2:before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px;flex:none}
+.stag{font-size:11.5px;font-weight:700;color:var(--tx3);margin-left:auto;white-space:nowrap}
+.sum{font-size:15px;color:var(--tx2);font-weight:600;margin:8px 0 12px;padding-left:12px;border-left:2px solid var(--line2)}
+
+.tblwrap{overflow-x:auto}
+table.q{width:100%;border-collapse:collapse}
+table.q th{font-size:11.5px;font-weight:700;color:var(--tx3);text-align:left;
+  padding:0 0 7px;border-bottom:1px solid var(--line2);letter-spacing:.02em}
+table.q th.r{text-align:right}
+table.q td{padding:11px 0 0;vertical-align:baseline}
+tbody.st{border-top:1px solid var(--line)}
+tbody.st:first-of-type{border-top:none}
+td.nm{font-size:15.5px;font-weight:800;padding-right:10px;word-break:keep-all;overflow-wrap:anywhere}
+td.nm .cd{display:block;font-size:10.5px;color:var(--tx3);font-weight:600;margin-top:1px;white-space:nowrap}
+td.pr{text-align:right;font-size:16.5px;font-weight:800;white-space:nowrap;padding-left:10px;padding-right:14px}
+td.pr.up{color:var(--up)} td.pr.down{color:var(--down)}
+td.ch{text-align:right;font-size:15px;font-weight:800;white-space:nowrap;padding-left:10px;min-width:80px}
+td.ch.na{color:var(--tx3);font-weight:700}
+td.cm{font-size:14.5px;color:var(--tx2);padding:4px 0 12px}
+
+details{margin-top:6px}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  font-size:12.5px;font-weight:700;color:var(--tx3);padding:2px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"\25BE";font-size:10px;transition:transform .15s}
+details[open] summary:after{transform:rotate(180deg)}
+summary:hover{color:var(--accent)}
+.dbody{font-size:14.5px;color:var(--tx2);margin-top:6px;padding-left:11px;border-left:2px solid var(--line)}
+.dbody p+p{margin-top:9px}
+@media(prefers-reduced-motion:reduce){summary:after{transition:none}}
+
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-top:14px;box-shadow:var(--shadow)}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 14px}
+@media(min-width:560px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.fk{font-size:11.5px;color:var(--tx3);font-weight:700;display:block}
+.fv{font-size:15.5px;font-weight:800;display:block}
+.fn{font-size:14.5px;color:var(--tx2);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+
+.split{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:560px){.split{grid-template-columns:1fr 1fr}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;
+  border-top:3px solid var(--line2);box-shadow:var(--shadow)}
+.col.bull{border-top-color:var(--up)} .col.bear{border-top-color:var(--down)}
+.col h3{font-size:14px;font-weight:900;margin-bottom:12px;letter-spacing:-.02em}
+.col.bull h3{color:var(--up)} .col.bear h3{color:var(--down)}
+.col li{list-style:none;margin-bottom:12px;padding-left:13px;position:relative}
+.col li:last-child{margin-bottom:0}
+.col li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--line2)}
+.col li b{display:block;font-weight:800;font-size:15px;line-height:1.42}
+.col li span{display:block;font-size:14px;color:var(--tx2);margin-top:2px}
+
+.ladder{display:flex;flex-direction:column;gap:6px}
+.lv{display:grid;grid-template-columns:98px 1fr;align-items:baseline;gap:12px;
+  padding:10px 13px;border-radius:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line2)}
+.lvl{font-size:17px;font-weight:900}
+.lvd{font-size:13.5px;color:var(--tx2)}
+.lv.res{border-left-color:var(--up)} .lv.res .lvl{color:var(--up)}
+.lv.now{border-left-color:var(--warnstrong);background:var(--warnbg);border-color:var(--warnline)}
+.lv.now .lvl{color:var(--warnstrong)} .lv.now .lvd{color:var(--warntx);font-weight:700}
+.lv.sup{border-left-color:var(--down)} .lv.sup .lvl{color:var(--down)}
+.lv.sup2{border-left-color:var(--line2)} .lv.sup2 .lvl{color:var(--tx3)}
+@media(max-width:460px){.lv{grid-template-columns:1fr;gap:1px}}
+
+.scen{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+@media(min-width:560px){.scen{grid-template-columns:1fr 1fr}}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+  border-top:3px solid var(--line2);box-shadow:var(--shadow)}
+.sc.base{border-top-color:var(--ok)} .sc.alt{border-top-color:var(--warnstrong)}
+.st{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--tx3)}
+.sc.base .st{color:var(--ok)} .sc.alt .st{color:var(--warnstrong)}
+.sch{font-size:16px;font-weight:900;margin-top:5px;letter-spacing:-.03em;line-height:1.38}
+.scb{font-size:14.5px;color:var(--tx2);margin-top:8px}
+.sif{font-size:13px;color:var(--tx3);margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-weight:700}
+
+.pts{background:var(--panel2);border-radius:14px;padding:16px 17px;margin-top:14px}
+.pth{font-size:12.5px;font-weight:900;margin-bottom:13px;color:var(--tx3);letter-spacing:.06em}
+.pt{display:grid;grid-template-columns:21px 1fr;gap:10px;margin-bottom:12px}
+.pt:last-child{margin-bottom:0}
+.pn{width:21px;height:21px;border-radius:7px;background:var(--accent);color:#fff;
+  font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.pt b{display:block;font-size:15px;font-weight:800;line-height:1.42}
+.pt span{display:block;font-size:14px;color:var(--tx2);margin-top:2px}
+
+.chk{background:var(--warnbg);border:1px solid var(--warnline);border-left:4px solid var(--warnstrong);
+  border-radius:12px;padding:13px 15px;margin-top:14px}
+.ct{font-size:11px;font-weight:900;color:var(--warnstrong);letter-spacing:.1em}
+.cl{font-size:15px;font-weight:700;color:var(--warntx);margin-top:5px;line-height:1.58}
+.chk summary{color:var(--warnstrong)}
+.chk .dbody{color:var(--warntx);border-left-color:var(--warnline)}
+
+.score{display:flex;gap:6px;flex-wrap:wrap}
+.s{width:44px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;background:var(--panel);color:var(--tx3);border:1px solid var(--line)}
+.s.hit{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--panel))}
+.s.miss{border-color:var(--line2);color:var(--tx3)}
+.s.wait{border-style:dashed;border-color:var(--line2);color:var(--tx2)}
+.verdict{display:inline-block;font-size:12.5px;font-weight:900;padding:3px 9px;border-radius:7px;
+  border:1px solid var(--line2);color:var(--tx2);margin-top:13px}
+.verdict.hit{border-color:var(--ok);color:var(--ok)}
+.verdict.miss{border-color:var(--line2);color:var(--tx3)}
+.note{font-size:15px;color:var(--tx2);margin-top:7px}
+.note b{color:var(--tx)}
+.cov{font-size:13px;color:var(--tx3);margin-top:10px;font-weight:700}
+
+.arch{display:flex;gap:7px;flex-wrap:wrap}
+.arch a{font-size:12.5px;color:var(--tx2);background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:700}
+.arch a:hover{color:var(--accent);border-color:var(--line2)}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;font-size:12px;color:var(--tx3);line-height:1.75}
+
+/* v4 추가 — 전망 배너 보강 */
+.fsig{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fsig span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:var(--tx2)}
+.fsig span.up{color:var(--up)} .fsig span.down{color:var(--down)} .fsig span.na{color:var(--tx3)}
+.fsig span small{font-weight:600;color:var(--tx3);margin-left:3px}
+.fband{margin-top:10px}
+.fband svg{display:block;width:100%;height:auto;overflow:visible}
+.fconf{font-size:12px;font-weight:700;color:var(--warntx);margin-top:8px}
+.fbanner .fl,.fbanner .fv,.fbanner .fr{grid-column:auto}
+.fbanner .fwide{grid-column:1/-1}
+/* v4 — 하방 체크: 가장 약한 고리만 노란색, 나머지는 회색 패널 */
+.chk.soft{background:var(--panel2);border-color:var(--line);border-left-color:var(--line2)}
+.chk.soft .ct{color:var(--tx3)} .chk.soft .cl{color:var(--tx2)}
+.chk.soft summary{color:var(--tx3)} .chk.soft .dbody{color:var(--tx2);border-left-color:var(--line)}
+/* v4 — 채점 차트 */
+.schart{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px}
+.schart svg{display:block;width:100%;height:auto;overflow:visible}
+.schart .sl{font-size:11.5px;color:var(--tx3);font-weight:600;margin-top:4px}
+.fv.na{color:var(--tx3)}
+/* v5 — 2026-10-15 · 첫 화면 대시보드(예측 → 실시간) + 브리핑 탭 */
+.tabs5{position:sticky;top:0;z-index:30;background:var(--sticky);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tabs5 .in{max-width:640px;margin:0 auto;padding:0 18px;display:flex;gap:4px}
+.tabs5 button{font:inherit;font-size:15px;font-weight:800;color:var(--tx3);background:none;border:0;padding:11px 12px 9px;
+  border-bottom:3px solid transparent;cursor:pointer}
+.tabs5 button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--accent)}
+html.js5 [data-panel][hidden]{display:none!important}
+[data-panel="brief"] .bar{top:48px}
+.h5{padding-top:14px}.h5 h1{font-size:24px}
+.hero5{margin-top:12px;padding:15px 16px;border-radius:14px;background:var(--warnbg);border:1px solid var(--warnline);border-left:5px solid var(--warnstrong)}
+.hero5 .hl{font-size:11.5px;font-weight:800;color:var(--warnstrong);letter-spacing:.06em}
+.hero5 .hl .sessn{margin-left:6px;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--tx2)}
+.hrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:2px}
+.hv5{font-size:26px;font-weight:900;color:var(--warnstrong);letter-spacing:-.04em}
+.hr5{font-size:19px;font-weight:900;color:var(--warntx);letter-spacing:-.03em}
+.hr5 small{display:block;font-size:12.5px;font-weight:700;text-align:right}
+.concl{margin:10px 0 0;padding:0;list-style:none;counter-reset:c}
+.concl li{position:relative;padding-left:20px;font-size:15px;font-weight:700;color:var(--warntx);line-height:1.5;margin-top:5px}
+.concl li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:2px;font-size:11px;font-weight:900;
+  width:15px;height:15px;border-radius:50%;background:var(--warnstrong);color:var(--warnbg);text-align:center;line-height:15px}
+.more5{margin-top:10px;font:inherit;font-size:13px;font-weight:800;color:var(--warnstrong);background:none;border:0;padding:0;cursor:pointer}
+.card5{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 13px 10px;box-shadow:var(--shadow)}
+.ch5{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.ch5 h2{font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+.ch5>span{font-size:12px;color:var(--tx3);font-weight:700}
+.cap{font-size:11.5px;color:var(--tx3);font-weight:600;line-height:1.5;margin-top:4px}
+.lv5{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--tx3);font-weight:800}
+.lv5 i{width:7px;height:7px;border-radius:50%;background:var(--line2);display:inline-block}
+.lv5.ok i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.lv5.err i{background:var(--warnstrong)}
+.sel5{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.sel5 button{font:inherit;text-align:left;background:var(--panel2);border:1.5px solid transparent;border-radius:11px;padding:7px 8px 6px;cursor:pointer;color:var(--tx);min-width:0}
+.sel5 button[aria-selected="true"]{border-color:var(--tx2);background:var(--panel)}
+.sel5 .n{font-size:11.5px;font-weight:800;color:var(--tx3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel5 .v{font-size:15px;font-weight:900;letter-spacing:-.03em;display:block;margin-top:1px;white-space:nowrap}
+@media(max-width:374px){.sel5 .v{font-size:14px}.sel5 button{padding:7px 6px 6px}}
+.sel5 .c{font-size:12px;font-weight:800;display:block;white-space:nowrap}
+.sel5 .b{font-size:10.5px;font-weight:800;display:inline-block;margin-top:3px;padding:1px 5px;border-radius:5px;background:var(--panel2);color:var(--tx3);white-space:nowrap}
+.sel5 .b.in{background:color-mix(in srgb,var(--ok) 14%,var(--panel));color:var(--ok)}
+.sel5 .b.lo{background:color-mix(in srgb,var(--down) 14%,var(--panel));color:var(--down)}
+.sel5 .b.hi{background:color-mix(in srgb,var(--up) 14%,var(--panel));color:var(--up)}
+.verd5{font-size:13px;font-weight:700;color:var(--tx2);margin-top:6px;line-height:1.55}
+.verd5 b{font-weight:900}
+.tiles5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.t5{background:var(--panel2);border-radius:10px;padding:8px 9px;min-width:0}
+.t5n{font-size:11.5px;color:var(--tx3);font-weight:800;line-height:1.35}.t5n small{display:block;font-weight:600;font-size:10.5px}
+.t5v{font-size:15px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.t5c{font-size:12.5px;font-weight:800}
+.note5{font-size:12px;color:var(--tx3);margin-top:12px;line-height:1.6}
+.vizbox{position:relative;margin-top:6px;touch-action:pan-y}
+.viz{display:block;width:100%;height:auto;overflow:visible}
+.viz .grid{stroke:var(--line);stroke-width:1}
+.viz .base{stroke:var(--line2);stroke-width:1.2;stroke-dasharray:3 3}
+.viz .vmark{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.viz .tick{font-size:9.5px;fill:var(--tx3);font-variant-numeric:tabular-nums}
+.viz .lab{font-size:10px;fill:var(--tx2);font-weight:700;font-variant-numeric:tabular-nums}
+.viz .lab.strong{fill:var(--warnstrong);font-weight:900}
+.viz .ph{font-size:11px;fill:var(--tx3);font-weight:700}
+.viz .ln{fill:none;stroke:var(--tx2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz .pre{fill:none;stroke:var(--tx3);stroke-width:1.6;stroke-linejoin:round}
+.viz .tail{fill:none;stroke:var(--tx2);stroke-width:1.6;stroke-dasharray:3 2}
+.viz .ses{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz .ses.dn{stroke:var(--down)} .viz .ses.upl{stroke:var(--up)}
+.viz .end{stroke:var(--panel);stroke-width:2} .viz .end.dn{fill:var(--down)} .viz .end.upl{fill:var(--up)}
+.viz .open{fill:var(--panel);stroke-width:2.2} .viz .open.dn{stroke:var(--down)} .viz .open.upl{stroke:var(--up)}
+.viz .sess{fill:var(--panel2)}
+.viz .div9{stroke:var(--tx3);stroke-width:1.2}
+.viz .night{fill:var(--warnstrong)}
+.viz .band{fill:var(--line2)}
+.viz .bandnow{fill:var(--warnstrong);opacity:.6}
+.viz .din{fill:var(--ok);stroke:var(--panel);stroke-width:2}
+.viz .dout{fill:var(--panel);stroke:var(--tx2);stroke-width:1.8}
+.viz .xh{stroke:var(--tx3);stroke-width:1;opacity:0}
+.vizbox.on .xh{opacity:.6}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;line-height:1.45;
+  padding:6px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
+.tip b{font-weight:900}
+@media(min-width:600px){
+  .live5 .lgrid{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
+  .live5 .sel5{grid-template-columns:1fr}
+}
+/* v5.1 — 2026-10-16 · 의견 버튼 + 아래에서 올라오는 입력 창 (2026-11-10 부터 누구에게나 보인다) */
+.tabs5 .fb5{margin-left:auto;align-self:center;font-size:13px;font-weight:800;color:var(--tx2);background:var(--panel2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.tabs5 .fb5:hover{color:var(--tx);border-color:var(--line2)}
+.fbs5{position:fixed;inset:0;z-index:60}
+.fbs5[hidden]{display:none}
+.fbk{position:absolute;inset:0;background:rgba(8,12,20,.45)}
+.fbp{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;
+  border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.fbh{display:flex;justify-content:space-between;align-items:center}
+.fbh b{font-size:16px}
+.fbc{font:inherit;font-size:13px;font-weight:700;color:var(--tx3);background:none;border:0;padding:6px;cursor:pointer}
+.fbn{margin:6px 0 10px;font-size:12.5px;color:var(--tx3);line-height:1.5}
+.fbg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fbg label{position:relative;cursor:pointer}
+.fbg input{position:absolute;opacity:0;pointer-events:none}
+.fbg span{display:inline-block;font-size:13px;font-weight:800;color:var(--tx2);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.fbg input:checked+span{color:var(--accent);border-color:var(--accent);background:var(--panel2)}
+.fbg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fbp textarea,.fbf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);
+  border:1px solid var(--line2);border-radius:10px;padding:9px 10px}
+.fbp textarea{display:block;resize:vertical;min-height:96px}
+.fbf{display:flex;gap:8px;margin-top:8px}
+.fbf input{flex:1;min-width:0}
+.fbf button{font:inherit;font-size:15px;font-weight:800;color:var(--panel);background:var(--accent);border:0;border-radius:10px;padding:0 18px;cursor:pointer}
+.fbf button:disabled{opacity:.6;cursor:default}
+.fbm{min-height:18px;margin:8px 0 0;font-size:13px;font-weight:700;color:var(--tx2)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div>
+      <div class="bn">개장 전 3분</div>
+      <div class="bd">반도체 · 메모리 개장 전 브리핑</div>
+    </div>
+    <div class="theme" role="group" aria-label="화면 테마">
+      <button type="button" data-set="system">시스템</button>
+      <button type="button" data-set="light">라이트</button>
+      <button type="button" data-set="dark">다크</button>
+    </div>
+  </div>
+
+</div>
+
+<nav class="tabs5" aria-label="보기 전환"><div class="in">
+  <button type="button" data-go="dash" aria-selected="true">대시보드</button>
+  <button type="button" data-go="brief" aria-selected="false">브리핑 전문</button>
+</div></nav>
+
+<div data-panel="dash">
+<div class="wrap">
+  <header class="h5">
+    <div class="kick">제 82 호 · 07:45 발행</div>
+    <h1>2026년 12월 14일 (월)</h1>
+  </header>
+
+  <section class="hero5" aria-label="시초가 전망">
+    <div class="hl">09:00 코스피 시초가 전망</div>
+    <div class="hrow"><span class="hv5">+2.19% 안팎 출발</span><span class="hr5 num">5,090 ~ 5,260<small>+0.51% ~ +3.86%</small></span></div>
+    <div class="fband" aria-label="예상 구간과 전일 종가"><svg viewBox="0 0 360 46" role="img" aria-label="예상 구간 5,090 ~ 5,260, 전일 종가 5,064.32"><line x1="22" x2="338" y1="26" y2="26" style="stroke:var(--line2)" stroke-width="2"/><rect x="196.0" y="12" width="106.1" height="16" rx="4" style="fill:var(--warnstrong);opacity:.55"/><line x1="180.0" x2="180.0" y1="4" y2="34" style="stroke:var(--tx)" stroke-width="2"/><text x="180.0" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx2)" font-weight="700">전일 종가</text><text x="22.0" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">-5%</text><text x="85.2" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">-3%</text><text x="148.4" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">-1%</text><text x="211.6" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">+1%</text><text x="274.8" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">+3%</text><text x="338.0" y="41" font-size="10" text-anchor="middle" style="fill:var(--tx3)">+5%</text><line x1="242.9" x2="242.9" y1="8" y2="26" style="stroke:var(--tx3)" stroke-width="1.5" stroke-dasharray="2 2"/><text x="242.9" y="7" font-size="9" text-anchor="middle" style="fill:var(--tx3)">야간</text></svg></div>
+    
+    <div class="fsig num"><span class="up">야간선물 ▲ +1.99%<small>12/12 06:00</small></span><span class="up">ADR 시사 ▲ +13.07%</span></div>
+    <ol class="concl"><li>금요일 급락 뒤 간밤 반도체가 반등했습니다</li><li>주말 추종가도 위쪽으로 조금 더 움직였습니다</li><li>긴축과 AI 자금 우려는 아직 남아 있습니다</li></ol>
+    <button type="button" class="more5" data-go="brief">근거와 시나리오는 브리핑에서 →</button>
+  </section>
+
+  <section class="card5 live5" aria-label="예측과 실시간">
+    <div class="ch5"><h2>예측 → 실시간</h2><span class="lv5" id="lvStat"><i></i>07:45 값</span></div>
+    <div class="lgrid">
+      <div class="sel5" role="tablist" id="sel5"><button type="button" role="tab" aria-selected="true"><span class="n">코스피</span><span class="v num">≈5,179</span><span class="c num up">▲ +2.26%</span><span class="b in">예측 안</span></button><button type="button" role="tab" aria-selected="false"><span class="n">삼성전자</span><span class="v num">182,800</span><span class="c num up">▲ +3.91%</span><span class="b in">예측 안</span></button><button type="button" role="tab" aria-selected="false"><span class="n">SK하이닉스</span><span class="v num">1,217,000</span><span class="c num up">▲ +4.46%</span><span class="b in">예측 안</span></button></div>
+      <div>
+        <div class="vizbox" id="dayBox"><svg viewBox="0 0 360 236" class="viz" id="daySvg" role="img" aria-label="예측과 실시간"></svg><div class="tip" hidden></div></div>
+        <div class="verd5" id="verd5"></div>
+      </div>
+    </div>
+    <div class="cap">왼쪽 — 전일 15:30 ~ 09:00 해외 24시간 추종가(밤사이 압축) · 노란 막대 — 07:45 예측 구간 · 오른쪽 — 09:00 ~ 15:30 장중 · 오른쪽 위 표시가 KRX 면 실제 시세, 아니면 해외 추종가(실제가와 ±0.5% 안팎 차이) · 15초마다 갱신</div>
+  </section>
+
+  <section class="card5" aria-label="코스피 최근 20거래일과 예측 기록">
+    <div class="ch5"><h2>코스피 20거래일 · 예측 기록</h2><span class="num">5,064.32 <b class="down">▼ −5.36%</b></span></div>
+    <div class="vizbox" data-tips='[{"x": 40.0, "t": "11/16", "c": "5,100.50", "b": "5,150~5,360", "o": "5,305.40", "v": "적중"}, {"x": 53.7, "t": "11/17", "c": "4,968.48", "b": "4,950~5,070", "o": "5,008.09", "v": "적중"}, {"x": 67.4, "t": "11/18", "c": "5,067.44", "b": "4,950~5,000", "o": "5,098.82", "v": "구간 밖"}, {"x": 81.1, "t": "11/19", "c": "5,137.89", "b": "4,940~5,050", "o": "5,090.04", "v": "구간 밖"}, {"x": 94.8, "t": "11/20", "c": "4,869.96", "b": "4,840~5,060", "o": "4,928.51", "v": "적중"}, {"x": 108.5, "t": "11/23", "c": "4,708.54", "b": "4,260~4,980", "o": "4,734.90", "v": "적중"}, {"x": 122.2, "t": "11/24", "c": "5,006.03", "b": "4,890~5,220", "o": "4,880.16", "v": "구간 밖"}, {"x": 135.9, "t": "11/25", "c": "4,697.51", "b": "4,660~4,910", "o": "4,809.00", "v": "적중"}, {"x": 149.6, "t": "11/26", "c": "4,711.21", "b": "4,690~4,750", "o": "4,745.10", "v": "적중"}, {"x": 163.3, "t": "11/27", "c": "4,915.68", "b": "4,690~4,740", "o": "4,728.80", "v": "적중"}, {"x": 177.0, "t": "11/30", "c": "5,221.17", "b": "4,860~5,100", "o": "5,012.87", "v": "적중"}, {"x": 190.7, "t": "12/1", "c": "5,284.58", "b": "5,220~5,300", "o": "5,275.40", "v": "적중"}, {"x": 204.4, "t": "12/2", "c": "5,348.86", "b": "5,300~5,460", "o": "5,383.17", "v": "적중"}, {"x": 218.1, "t": "12/3", "c": "5,518.27", "b": "5,330~5,400", "o": "5,355.54", "v": "적중"}, {"x": 231.8, "t": "12/4", "c": "5,241.55", "b": "5,560~5,670", "o": "5,619.51", "v": "적중"}, {"x": 245.5, "t": "12/7", "c": "5,223.94", "b": "5,260~5,410", "o": "5,341.38", "v": "적중"}, {"x": 259.2, "t": "12/8", "c": "5,328.41", "b": "5,120~5,220", "o": "5,113.64", "v": "구간 밖"}, {"x": 272.9, "t": "12/9", "c": "5,260.88", "b": "5,250~5,330", "o": "5,241.31", "v": "구간 밖"}, {"x": 286.6, "t": "12/10", "c": "5,351.09", "b": "5,330~5,490", "o": "5,424.23", "v": "적중"}, {"x": 300.3, "t": "12/11", "c": "5,064.32", "b": "5,030~5,260", "o": "5,139.76", "v": "적중"}, {"x": 314.0, "t": "12/14", "b": "5,090~5,260", "v": "오늘 전망"}]'><svg viewBox="0 0 360 210" class="viz" role="img" aria-label="코스피 최근 20거래일 종가와 회차별 예상 구간, 실제 시초가"><line x1="40" x2="322" y1="186.0" y2="186.0" class="grid"/><text x="34" y="189.5" class="tick" text-anchor="end">4,000</text><line x1="40" x2="322" y1="143.0" y2="143.0" class="grid"/><text x="34" y="146.5" class="tick" text-anchor="end">4,500</text><line x1="40" x2="322" y1="100.0" y2="100.0" class="grid"/><text x="34" y="103.5" class="tick" text-anchor="end">5,000</text><line x1="40" x2="322" y1="57.0" y2="57.0" class="grid"/><text x="34" y="60.5" class="tick" text-anchor="end">5,500</text><line x1="40" x2="322" y1="14.0" y2="14.0" class="grid"/><text x="34" y="17.5" class="tick" text-anchor="end">6,000</text><rect x="36.5" y="69.0" width="7" height="18.1" rx="2" class="band"/><rect x="50.2" y="94.0" width="7" height="10.3" rx="2" class="band"/><rect x="63.9" y="100.0" width="7" height="4.3" rx="2" class="band"/><rect x="77.6" y="95.7" width="7" height="9.5" rx="2" class="band"/><rect x="91.3" y="94.8" width="7" height="18.9" rx="2" class="band"/><rect x="105.0" y="101.7" width="7" height="61.9" rx="2" class="band"/><rect x="118.7" y="81.1" width="7" height="28.4" rx="2" class="band"/><rect x="132.4" y="107.7" width="7" height="21.5" rx="2" class="band"/><rect x="146.1" y="121.5" width="7" height="5.2" rx="2" class="band"/><rect x="159.8" y="122.4" width="7" height="4.3" rx="2" class="band"/><rect x="173.5" y="91.4" width="7" height="20.6" rx="2" class="band"/><rect x="187.2" y="74.2" width="7" height="6.9" rx="2" class="band"/><rect x="200.9" y="60.4" width="7" height="13.8" rx="2" class="band"/><rect x="214.6" y="65.6" width="7" height="6.0" rx="2" class="band"/><rect x="228.3" y="42.4" width="7" height="9.5" rx="2" class="band"/><rect x="242.0" y="64.7" width="7" height="12.9" rx="2" class="band"/><rect x="255.7" y="81.1" width="7" height="8.6" rx="2" class="band"/><rect x="269.4" y="71.6" width="7" height="6.9" rx="2" class="band"/><rect x="283.1" y="57.9" width="7" height="13.8" rx="2" class="band"/><rect x="296.8" y="77.6" width="7" height="19.8" rx="2" class="band"/><rect x="310.5" y="77.6" width="7" height="14.6" rx="2" class="bandnow"/><polyline points="40.0,91.4 53.7,102.7 67.4,94.2 81.1,88.1 94.8,111.2 108.5,125.1 122.2,99.5 135.9,126.0 149.6,124.8 163.3,107.3 177.0,81.0 190.7,75.5 204.4,70.0 218.1,55.4 231.8,79.2 245.5,80.7 259.2,71.8 272.9,77.6 286.6,69.8 300.3,94.5" class="ln"/><circle cx="40.0" cy="73.7" r="4" class="din"/><circle cx="53.7" cy="99.3" r="4" class="din"/><circle cx="67.4" cy="91.5" r="4" class="dout"/><circle cx="81.1" cy="92.3" r="4" class="dout"/><circle cx="94.8" cy="106.1" r="4" class="din"/><circle cx="108.5" cy="122.8" r="4" class="din"/><circle cx="122.2" cy="110.3" r="4" class="dout"/><circle cx="135.9" cy="116.4" r="4" class="din"/><circle cx="149.6" cy="121.9" r="4" class="din"/><circle cx="163.3" cy="123.3" r="4" class="din"/><circle cx="177.0" cy="98.9" r="4" class="din"/><circle cx="190.7" cy="76.3" r="4" class="din"/><circle cx="204.4" cy="67.0" r="4" class="din"/><circle cx="218.1" cy="69.4" r="4" class="din"/><circle cx="231.8" cy="46.7" r="4" class="din"/><circle cx="245.5" cy="70.6" r="4" class="din"/><circle cx="259.2" cy="90.2" r="4" class="dout"/><circle cx="272.9" cy="79.2" r="4" class="dout"/><circle cx="286.6" cy="63.5" r="4" class="din"/><circle cx="300.3" cy="88.0" r="4" class="din"/><text x="321.0" y="89.0" class="lab strong">오늘</text><text x="40.0" y="204" class="tick" text-anchor="middle">11/16</text><text x="177.0" y="204" class="tick" text-anchor="middle">11/30</text><text x="300.3" y="204" class="tick" text-anchor="middle">12/11</text><line class="xh" x1="0" x2="0" y1="14" y2="186"/></svg><div class="tip" hidden></div></div>
+    <div class="cap">선 — 종가 · 막대 — 그날 아침 예상 구간(노란색이 오늘) · 점 — 실제 시초가(채움: 구간 안, 테두리: 구간 밖) · 최근 10회 구간 안 8</div>
+  </section>
+
+  <section class="card5" aria-label="간밤 시장">
+    <div class="ch5"><h2>간밤 시장</h2><span>12/11(금) 미국장 마감</span></div>
+    <div class="tiles5"><div class="t5"><div class="t5n">K200 야간<small>12/12 06:00</small></div><div class="t5v num">789.00</div><div class="t5c num up">▲ +1.99%</div></div><div class="t5"><div class="t5n">SOX</div><div class="t5v num">9,167.80</div><div class="t5c num up">▲ +4.24%</div></div><div class="t5"><div class="t5n">원달러</div><div class="t5v num">1,327.65</div><div class="t5c num up">▲ +0.48%</div></div><div class="t5"><div class="t5n">엔비디아</div><div class="t5v num">127.53</div><div class="t5c num up">▲ +1.56%</div></div><div class="t5"><div class="t5n">마이크론</div><div class="t5v num">756.75</div><div class="t5c num up">▲ +6.62%</div></div><div class="t5"><div class="t5n">TSMC</div><div class="t5v num">330.97</div><div class="t5c num up">▲ +2.07%</div></div><div class="t5"><div class="t5n">DRAM</div><div class="t5v num">40.35</div><div class="t5c num up">▲ +1.84%</div></div><div class="t5"><div class="t5n">앤트로픽</div><div class="t5v num">121.64</div><div class="t5c num up">▲ +4.68%</div></div><div class="t5"><div class="t5n">EWY</div><div class="t5v num">142.39</div><div class="t5c num down">▼ −0.38%</div></div></div>
+  </section>
+
+  <p class="note5">종목 예측 구간 = 야간선물과 해외 24시간 추종가(12/14 07:45)의 평균 ± 최근 오차 80% 범위(삼성전자 ±1.36% · SK하이닉스 ±1.50%). 해외 추종가는 해외 코인거래소의 한국 종목 무기한선물 가격이라 실제 체결가와 다릅니다. 월요일이라 야간선물이 끝난 토 06:00 뒤 추종가가 움직인 만큼 더 넓혔습니다(삼성전자 +1.09%p · SK하이닉스 +0.56%p).</p>
+</div>
+</div><!--/dash-->
+<script id="day-data" type="application/json">{"issue":"2026-12-14","api":"https://api.hyperliquid.xyz/info","relay":"https://129-225-146-153.sslip.io","t_prev":1796970600000,"t_snap":1797201949313,"t_open":1797206400000,"t_close":1797229800000,"t_night":1797022800000,"ent":[{"key":"KOSPI","name":"코스피","coin":"xyz:KR200","unit":"","approx":true,"tick":0,"dec":2,"prev":5064.32,"prev_label":"12/11","base":780.27,"path":[[1796970600000,0.0],[1796971500000,0.106],[1796972400000,-0.25],[1796973300000,-0.41],[1796974200000,-0.443],[1796975100000,-0.889],[1796976000000,-0.773],[1796976900000,-0.556],[1796977800000,-0.806],[1796978700000,-0.527],[1796979600000,-0.51],[1796980500000,-0.395],[1796981400000,-0.019],[1796982300000,0.179],[1796983200000,0.828],[1796984100000,1.136],[1796985000000,1.588],[1796985900000,1.417],[1796986800000,1.584],[1796987700000,1.56],[1796988600000,1.656],[1796989500000,1.875],[1796990400000,2.172],[1796991300000,2.03],[1796992200000,1.717],[1796993100000,1.685],[1796994000000,1.635],[1796994900000,1.524],[1796995800000,1.646],[1796996700000,1.275],[1796997600000,1.296],[1796998500000,1.255],[1796999400000,1.178],[1797000300000,1.123],[1797001200000,0.886],[1797002100000,1.606],[1797003000000,1.824],[1797003900000,1.717],[1797004800000,1.692],[1797005700000,2.015],[1797006600000,2.397],[1797007500000,2.595],[1797008400000,2.209],[1797009300000,2.274],[1797010200000,1.872],[1797011100000,2.083],[1797012000000,2.003],[1797012900000,2.261],[1797013800000,2.165],[1797014700000,2.165],[1797015600000,2.165],[1797016500000,2.038],[1797017400000,1.829],[1797018300000,1.894],[1797019200000,1.635],[1797020100000,1.458],[1797021000000,1.292],[1797021900000,1.861],[1797022800000,1.849],[1797023700000,1.865],[1797024600000,1.889],[1797025500000,1.889],[1797026400000,1.889],[1797027300000,1.906],[1797028200000,1.906],[1797029100000,1.906],[1797030000000,1.906],[1797030900000,1.906],[1797031800000,1.907],[1797032700000,1.949],[1797033600000,1.862],[1797034500000,1.843],[1797035400000,1.772],[1797036300000,1.772],[1797037200000,1.888],[1797038100000,1.994],[1797039000000,1.752],[1797039900000,1.944],[1797040800000,1.944],[1797041700000,2.026],[1797042600000,2.015],[1797043500000,1.974],[1797044400000,2.057],[1797045300000,1.945],[1797046200000,1.945],[1797047100000,1.953],[1797048000000,1.953],[1797048900000,1.792],[1797049800000,1.792],[1797050700000,1.792],[1797051600000,1.792],[1797052500000,1.792],[1797053400000,1.792],[1797054300000,1.962],[1797055200000,1.928],[1797056100000,1.978],[1797057000000,1.978],[1797057900000,1.978],[1797058800000,2.004],[1797059700000,2.085],[1797060600000,2.085],[1797061500000,1.726],[1797062400000,1.854],[1797063300000,1.854],[1797064200000,1.854],[1797065100000,1.854],[1797066000000,1.854],[1797066900000,1.853],[1797067800000,1.854],[1797068700000,1.854],[1797069600000,1.854],[1797070500000,1.888],[1797071400000,1.888],[1797072300000,1.871],[1797073200000,1.871],[1797074100000,1.871],[1797075000000,1.854],[1797075900000,1.913],[1797076800000,1.913],[1797077700000,1.913],[1797078600000,1.913],[1797079500000,1.883],[1797080400000,1.883],[1797081300000,1.883],[1797082200000,1.883],[1797083100000,1.883],[1797084000000,1.883],[1797084900000,1.883],[1797085800000,2.133],[1797086700000,2.133],[1797087600000,1.997],[1797088500000,1.997],[1797089400000,1.997],[1797090300000,1.945],[1797091200000,1.778],[1797092100000,1.778],[1797093000000,1.778],[1797093900000,1.875],[1797094800000,1.875],[1797095700000,1.875],[1797096600000,1.875],[1797097500000,1.875],[1797098400000,1.746],[1797099300000,1.746],[1797100200000,1.738],[1797101100000,1.82],[1797102000000,1.66],[1797102900000,1.725],[1797103800000,1.725],[1797104700000,1.725],[1797105600000,1.725],[1797106500000,1.778],[1797107400000,1.778],[1797108300000,1.619],[1797109200000,1.699],[1797110100000,1.67],[1797111000000,1.644],[1797111900000,1.753],[1797112800000,1.753],[1797113700000,1.753],[1797114600000,1.753],[1797115500000,1.785],[1797116400000,1.785],[1797117300000,1.624],[1797118200000,1.643],[1797119100000,1.644],[1797120000000,1.644],[1797120900000,1.631],[1797121800000,1.631],[1797122700000,1.631],[1797123600000,1.631],[1797124500000,1.631],[1797125400000,1.631],[1797126300000,1.631],[1797127200000,1.849],[1797128100000,1.849],[1797129000000,1.849],[1797129900000,1.849],[1797130800000,1.571],[1797131700000,1.571],[1797132600000,1.571],[1797133500000,1.571],[1797134400000,1.571],[1797135300000,1.899],[1797136200000,1.899],[1797137100000,1.899],[1797138000000,1.899],[1797138900000,2.221],[1797139800000,2.221],[1797140700000,2.348],[1797141600000,2.348],[1797142500000,2.47],[1797143400000,2.47],[1797144300000,2.47],[1797145200000,2.47],[1797146100000,2.415],[1797147000000,2.415],[1797147900000,2.413],[1797148800000,2.543],[1797149700000,2.495],[1797150600000,2.404],[1797151500000,2.526],[1797152400000,2.539],[1797153300000,2.573],[1797154200000,2.563],[1797155100000,2.508],[1797156000000,2.521],[1797156900000,2.463],[1797157800000,2.381],[1797158700000,2.215],[1797159600000,2.336],[1797160500000,2.336],[1797161400000,2.336],[1797162300000,2.184],[1797163200000,2.171],[1797164100000,2.239],[1797165000000,2.158],[1797165900000,2.171],[1797166800000,2.171],[1797167700000,2.183],[1797168600000,2.183],[1797169500000,2.395],[1797170400000,2.207],[1797171300000,2.125],[1797172200000,2.152],[1797173100000,1.984],[1797174000000,2.13],[1797174900000,2.213],[1797175800000,1.887],[1797176700000,1.756],[1797177600000,1.756],[1797178500000,1.756],[1797179400000,1.985],[1797180300000,1.856],[1797181200000,1.879],[1797182100000,2.016],[1797183000000,2.016],[1797183900000,2.016],[1797184800000,2.016],[1797185700000,1.922],[1797186600000,1.944],[1797187500000,1.944],[1797188400000,1.944],[1797189300000,2.026],[1797190200000,2.026],[1797191100000,2.026],[1797192000000,2.27],[1797192900000,1.949],[1797193800000,1.949],[1797194700000,2.152],[1797195600000,1.83],[1797196500000,1.975],[1797197400000,2.309],[1797198300000,2.208],[1797199200000,2.208],[1797200100000,2.192],[1797201000000,2.258],[1797201900000,2.263]],"lo":0.507,"hi":3.864,"lo_v":5090.0,"hi_v":5260.0,"night":1.99},{"key":"005930","name":"삼성전자","coin":"xyz:SMSN","unit":"원","approx":false,"tick":100,"dec":0,"prev":175900.0,"prev_label":"12/11","base":132.87,"path":[[1796970600000,0.0],[1796971500000,0.188],[1796972400000,0.143],[1796973300000,-0.06],[1796974200000,0.12],[1796975100000,-0.015],[1796976000000,0.045],[1796976900000,0.218],[1796977800000,-0.105],[1796978700000,0.361],[1796979600000,0.203],[1796980500000,0.226],[1796981400000,0.534],[1796982300000,0.775],[1796983200000,1.498],[1796984100000,1.769],[1796985000000,2.092],[1796985900000,2.152],[1796986800000,2.235],[1796987700000,2.265],[1796988600000,2.514],[1796989500000,2.837],[1796990400000,3.161],[1796991300000,2.679],[1796992200000,2.604],[1796993100000,2.13],[1796994000000,2.311],[1796994900000,2.363],[1796995800000,2.514],[1796996700000,1.949],[1796997600000,1.957],[1796998500000,1.919],[1796999400000,1.791],[1797000300000,1.949],[1797001200000,1.31],[1797002100000,2.288],[1797003000000,2.845],[1797003900000,2.311],[1797004800000,2.469],[1797005700000,2.717],[1797006600000,3.244],[1797007500000,3.018],[1797008400000,3.169],[1797009300000,3.206],[1797010200000,2.74],[1797011100000,3.086],[1797012000000,3.101],[1797012900000,3.251],[1797013800000,3.138],[1797014700000,3.304],[1797015600000,3.206],[1797016500000,2.973],[1797017400000,2.875],[1797018300000,2.875],[1797019200000,2.544],[1797020100000,2.273],[1797021000000,2.228],[1797021900000,2.867],[1797022800000,2.792],[1797023700000,2.943],[1797024600000,3.003],[1797025500000,3.063],[1797026400000,3.086],[1797027300000,3.071],[1797028200000,3.033],[1797029100000,3.033],[1797030000000,3.327],[1797030900000,3.455],[1797031800000,3.056],[1797032700000,3.056],[1797033600000,2.875],[1797034500000,2.86],[1797035400000,2.988],[1797036300000,3.063],[1797037200000,3.372],[1797038100000,3.153],[1797039000000,2.98],[1797039900000,2.92],[1797040800000,3.041],[1797041700000,3.131],[1797042600000,3.176],[1797043500000,3.108],[1797044400000,3.161],[1797045300000,2.988],[1797046200000,3.086],[1797047100000,3.041],[1797048000000,3.026],[1797048900000,2.995],[1797049800000,2.935],[1797050700000,2.928],[1797051600000,3.071],[1797052500000,3.003],[1797053400000,2.958],[1797054300000,3.071],[1797055200000,2.935],[1797056100000,3.056],[1797057000000,3.048],[1797057900000,3.138],[1797058800000,3.138],[1797059700000,3.251],[1797060600000,3.123],[1797061500000,2.852],[1797062400000,2.965],[1797063300000,2.935],[1797064200000,2.958],[1797065100000,2.867],[1797066000000,2.86],[1797066900000,3.116],[1797067800000,2.995],[1797068700000,3.033],[1797069600000,3.071],[1797070500000,3.048],[1797071400000,3.071],[1797072300000,2.943],[1797073200000,2.943],[1797074100000,2.995],[1797075000000,3.108],[1797075900000,3.086],[1797076800000,3.048],[1797077700000,3.093],[1797078600000,3.063],[1797079500000,3.033],[1797080400000,3.041],[1797081300000,2.943],[1797082200000,2.973],[1797083100000,2.943],[1797084000000,3.116],[1797084900000,3.199],[1797085800000,3.364],[1797086700000,3.199],[1797087600000,3.056],[1797088500000,3.108],[1797089400000,3.206],[1797090300000,3.221],[1797091200000,3.214],[1797092100000,3.214],[1797093000000,3.199],[1797093900000,3.236],[1797094800000,3.259],[1797095700000,3.221],[1797096600000,3.191],[1797097500000,3.146],[1797098400000,3.191],[1797099300000,3.214],[1797100200000,3.274],[1797101100000,3.259],[1797102000000,3.123],[1797102900000,3.191],[1797103800000,3.184],[1797104700000,3.191],[1797105600000,3.266],[1797106500000,3.191],[1797107400000,3.161],[1797108300000,3.086],[1797109200000,3.116],[1797110100000,3.093],[1797111000000,3.078],[1797111900000,3.244],[1797112800000,3.221],[1797113700000,3.221],[1797114600000,3.296],[1797115500000,3.274],[1797116400000,3.229],[1797117300000,2.995],[1797118200000,3.033],[1797119100000,3.041],[1797120000000,3.026],[1797120900000,3.101],[1797121800000,3.146],[1797122700000,3.244],[1797123600000,3.176],[1797124500000,3.266],[1797125400000,3.184],[1797126300000,3.214],[1797127200000,3.281],[1797128100000,3.319],[1797129000000,3.357],[1797129900000,3.47],[1797130800000,3.289],[1797131700000,3.357],[1797132600000,3.327],[1797133500000,3.394],[1797134400000,3.296],[1797135300000,3.334],[1797136200000,3.357],[1797137100000,3.379],[1797138000000,3.485],[1797138900000,4.004],[1797139800000,3.959],[1797140700000,3.981],[1797141600000,4.011],[1797142500000,4.094],[1797143400000,4.079],[1797144300000,4.139],[1797145200000,4.169],[1797146100000,4.162],[1797147000000,4.29],[1797147900000,4.388],[1797148800000,4.35],[1797149700000,4.403],[1797150600000,4.29],[1797151500000,4.388],[1797152400000,4.418],[1797153300000,4.463],[1797154200000,4.403],[1797155100000,4.335],[1797156000000,4.305],[1797156900000,4.207],[1797157800000,4.154],[1797158700000,4.019],[1797159600000,3.959],[1797160500000,3.966],[1797161400000,3.876],[1797162300000,3.718],[1797163200000,3.929],[1797164100000,3.763],[1797165000000,3.786],[1797165900000,3.891],[1797166800000,3.936],[1797167700000,3.944],[1797168600000,4.102],[1797169500000,4.034],[1797170400000,4.079],[1797171300000,3.899],[1797172200000,4.102],[1797173100000,4.072],[1797174000000,4.057],[1797174900000,4.102],[1797175800000,3.981],[1797176700000,3.944],[1797177600000,3.868],[1797178500000,3.831],[1797179400000,3.786],[1797180300000,3.65],[1797181200000,3.831],[1797182100000,3.906],[1797183000000,3.891],[1797183900000,3.906],[1797184800000,3.959],[1797185700000,4.079],[1797186600000,4.049],[1797187500000,4.087],[1797188400000,4.042],[1797189300000,4.034],[1797190200000,4.094],[1797191100000,4.154],[1797192000000,4.094],[1797192900000,3.959],[1797193800000,4.011],[1797194700000,4.026],[1797195600000,3.906],[1797196500000,3.906],[1797197400000,3.944],[1797198300000,3.951],[1797199200000,4.011],[1797200100000,3.71],[1797201000000,3.703],[1797201900000,3.914]],"lo":0.455,"hi":5.458,"lo_v":176700,"hi_v":185500,"night":null},{"key":"000660","name":"SK하이닉스","coin":"xyz:SKHX","unit":"원","approx":false,"tick":1000,"dec":0,"prev":1165000.0,"prev_label":"12/11","base":881.02,"path":[[1796970600000,0.0],[1796971500000,0.224],[1796972400000,0.305],[1796973300000,0.35],[1796974200000,0.216],[1796975100000,-0.119],[1796976000000,-0.093],[1796976900000,-0.087],[1796977800000,-0.31],[1796978700000,0.278],[1796979600000,0.018],[1796980500000,0.084],[1796981400000,0.423],[1796982300000,0.822],[1796983200000,1.541],[1796984100000,2.015],[1796985000000,2.202],[1796985900000,2.339],[1796986800000,2.404],[1796987700000,2.507],[1796988600000,2.733],[1796989500000,3.07],[1796990400000,3.426],[1796991300000,2.908],[1796992200000,2.847],[1796993100000,2.363],[1796994000000,2.499],[1796994900000,2.564],[1796995800000,2.611],[1796996700000,2.078],[1796997600000,2.002],[1796998500000,2.006],[1796999400000,1.874],[1797000300000,2.058],[1797001200000,0.924],[1797002100000,2.376],[1797003000000,3.176],[1797003900000,2.729],[1797004800000,2.856],[1797005700000,3.105],[1797006600000,3.774],[1797007500000,3.342],[1797008400000,3.522],[1797009300000,3.741],[1797010200000,3.163],[1797011100000,3.565],[1797012000000,3.605],[1797012900000,3.821],[1797013800000,3.633],[1797014700000,3.865],[1797015600000,3.915],[1797016500000,3.683],[1797017400000,3.583],[1797018300000,3.835],[1797019200000,3.398],[1797020100000,3.018],[1797021000000,2.909],[1797021900000,3.758],[1797022800000,3.873],[1797023700000,3.883],[1797024600000,4.019],[1797025500000,4.102],[1797026400000,4.153],[1797027300000,4.161],[1797028200000,4.192],[1797029100000,4.144],[1797030000000,4.389],[1797030900000,4.63],[1797031800000,4.285],[1797032700000,4.243],[1797033600000,3.953],[1797034500000,3.965],[1797035400000,4.036],[1797036300000,4.129],[1797037200000,4.411],[1797038100000,4.261],[1797039000000,4.202],[1797039900000,4.048],[1797040800000,4.253],[1797041700000,4.32],[1797042600000,4.266],[1797043500000,4.397],[1797044400000,4.2],[1797045300000,4.164],[1797046200000,4.191],[1797047100000,4.188],[1797048000000,4.175],[1797048900000,4.154],[1797049800000,4.117],[1797050700000,4.176],[1797051600000,4.16],[1797052500000,4.08],[1797053400000,4.034],[1797054300000,4.08],[1797055200000,4.021],[1797056100000,4.099],[1797057000000,4.14],[1797057900000,4.258],[1797058800000,4.256],[1797059700000,4.335],[1797060600000,4.138],[1797061500000,3.933],[1797062400000,4.0],[1797063300000,3.944],[1797064200000,3.935],[1797065100000,4.008],[1797066000000,3.947],[1797066900000,4.243],[1797067800000,4.124],[1797068700000,4.079],[1797069600000,4.172],[1797070500000,4.067],[1797071400000,4.086],[1797072300000,3.978],[1797073200000,4.034],[1797074100000,4.075],[1797075000000,4.143],[1797075900000,4.113],[1797076800000,4.093],[1797077700000,4.153],[1797078600000,4.095],[1797079500000,4.09],[1797080400000,4.122],[1797081300000,4.028],[1797082200000,4.124],[1797083100000,4.163],[1797084000000,4.18],[1797084900000,4.239],[1797085800000,4.482],[1797086700000,4.311],[1797087600000,4.146],[1797088500000,4.107],[1797089400000,4.172],[1797090300000,4.129],[1797091200000,4.138],[1797092100000,4.153],[1797093000000,4.128],[1797093900000,4.142],[1797094800000,4.159],[1797095700000,4.096],[1797096600000,4.159],[1797097500000,4.075],[1797098400000,4.129],[1797099300000,4.118],[1797100200000,4.189],[1797101100000,4.144],[1797102000000,4.02],[1797102900000,4.082],[1797103800000,4.066],[1797104700000,4.057],[1797105600000,4.082],[1797106500000,4.124],[1797107400000,4.08],[1797108300000,4.018],[1797109200000,3.993],[1797110100000,4.009],[1797111000000,4.028],[1797111900000,4.149],[1797112800000,4.037],[1797113700000,4.094],[1797114600000,4.088],[1797115500000,4.025],[1797116400000,4.023],[1797117300000,3.691],[1797118200000,3.769],[1797119100000,3.801],[1797120000000,3.739],[1797120900000,3.844],[1797121800000,3.836],[1797122700000,3.958],[1797123600000,3.899],[1797124500000,4.06],[1797125400000,3.97],[1797126300000,3.975],[1797127200000,4.085],[1797128100000,4.145],[1797129000000,4.218],[1797129900000,4.287],[1797130800000,4.176],[1797131700000,4.243],[1797132600000,4.231],[1797133500000,4.261],[1797134400000,4.201],[1797135300000,4.245],[1797136200000,4.243],[1797137100000,4.243],[1797138000000,4.295],[1797138900000,4.836],[1797139800000,4.773],[1797140700000,4.894],[1797141600000,4.928],[1797142500000,5.006],[1797143400000,4.996],[1797144300000,5.044],[1797145200000,5.006],[1797146100000,4.987],[1797147000000,5.168],[1797147900000,5.286],[1797148800000,5.187],[1797149700000,5.311],[1797150600000,5.195],[1797151500000,5.242],[1797152400000,5.246],[1797153300000,5.272],[1797154200000,5.227],[1797155100000,5.101],[1797156000000,5.025],[1797156900000,4.783],[1797157800000,4.69],[1797158700000,4.722],[1797159600000,4.612],[1797160500000,4.594],[1797161400000,4.531],[1797162300000,4.287],[1797163200000,4.456],[1797164100000,4.351],[1797165000000,4.319],[1797165900000,4.54],[1797166800000,4.657],[1797167700000,4.726],[1797168600000,4.79],[1797169500000,4.727],[1797170400000,4.814],[1797171300000,4.703],[1797172200000,4.89],[1797173100000,4.852],[1797174000000,4.737],[1797174900000,4.83],[1797175800000,4.706],[1797176700000,4.604],[1797177600000,4.55],[1797178500000,4.51],[1797179400000,4.464],[1797180300000,4.3],[1797181200000,4.498],[1797182100000,4.549],[1797183000000,4.586],[1797183900000,4.569],[1797184800000,4.621],[1797185700000,4.739],[1797186600000,4.641],[1797187500000,4.708],[1797188400000,4.645],[1797189300000,4.643],[1797190200000,4.642],[1797191100000,4.673],[1797192000000,4.615],[1797192900000,4.485],[1797193800000,4.589],[1797194700000,4.376],[1797195600000,4.266],[1797196500000,4.314],[1797197400000,4.371],[1797198300000,4.431],[1797199200000,4.481],[1797200100000,4.197],[1797201000000,4.238],[1797201900000,4.456]],"lo":1.116,"hi":5.322,"lo_v":1178000,"hi_v":1227000,"night":null}],"sess":{"open":"09:00","close":"15:30","prev_close":"15:30","why":null}}</script>
+
+<div data-panel="brief">
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="jumps">
+      <a class="jump" href="#s-global">간밤</a>
+      <a class="jump" href="#s-dom">국내</a>
+      <a class="jump" href="#s-issue">이슈</a>
+      <a class="jump" href="#s-scen">시나리오</a>
+      <a class="jump" href="#s-score">채점</a>
+    </div>
+    <button id="expandAll" type="button">전부 펼치기</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="tldr">
+    <div class="tt">오늘 한눈에</div>
+<div class="tl"><div class="tn">1</div><div><div class="th">금요일 급락 뒤 간밤 반도체가 반등했습니다</div><div class="tb">SOX +4.24%, 마이크론 +6.62%, 야간선물 +1.99%입니다.</div><details><summary>더 보기</summary><div class="dbody"><p>12/11 코스피 낙폭 5.36%에 비하면 반등 폭은 작습니다.</p></div></details></div></div><div class="tl"><div class="tn">2</div><div><div class="th">주말 추종가도 위쪽으로 조금 더 움직였습니다</div><div class="tb">12/12(토) 06:00 뒤 코스피200 추종가는 +0.41%입니다.</div></div></div><div class="tl"><div class="tn">3</div><div><div class="th">긴축과 AI 자금 우려는 아직 남아 있습니다</div><div class="tb">연준 추가 인상 전망과 데이터센터 자금난 이야기가 이어집니다.</div></div></div>
+  </div>
+
+  <section id="s-global">
+    <div class="sh"><h2>간밤 글로벌</h2><span class="stag">12/11(금) 미국장 마감</span></div>
+    <div class="sum">SOX +4.24%, 나스닥 약 1.1% 반등으로 전날 반도체 낙폭을 대부분 회복했습니다.</div>
+    <div class="tblwrap"><table class="q">
+      <thead><tr><th>종목</th><th class="r">종가</th><th class="r">등락</th></tr></thead>
+<tbody class="st"><tr><td class="nm">K200 야간선물<span class="cd">야간 · 12/12 06:00</span><span class="cd">주간 773.60 대비</span></td><td class="pr num up">789.00</td><td class="ch up num">▲ +1.99%</td></tr><tr><td class="cm" colspan="3">금요일 밤 세션에서 1.99% 올라 낮 낙폭 일부를 줄였습니다. 주말 뉴스는 들어 있지 않습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">SOX<span class="cd">PHLX</span></td><td class="pr num up">9,167.80</td><td class="ch up num">▲ +4.24%</td></tr><tr><td class="cm" colspan="3">4.24% 반등해 전날 낙폭 4.69%를 대부분 회복했습니다.<details><summary>근거</summary><div class="dbody"><p>11월 소비자물가가 전월보다 0.1% 내린 뒤 반도체 저가 매수가 들어왔다는 보도가 있었습니다.</p></div></details></td></tr></tbody><tbody class="st"><tr><td class="nm">엔비디아<span class="cd">NVDA</span></td><td class="pr num up">127.53</td><td class="ch up num">▲ +1.56%</td></tr><tr><td class="cm" colspan="3">1.56% 올랐지만 전날 5.46% 하락에 비하면 반등 폭이 작습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">마이크론<span class="cd">MU</span></td><td class="pr num up">756.75</td><td class="ch up num">▲ +6.62%</td></tr><tr><td class="cm" colspan="3">6.62% 올라 전날 낙폭 3.97%보다 크게 회복했습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">SK하이닉스 ADR<span class="cd">SKHY</span></td><td class="pr num up">128.85</td><td class="ch up num">▲ +3.39%</td></tr><tr><td class="cm" colspan="3">3.39% 올라 원주 −8.12%와 방향이 반대입니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">원달러<span class="cd">USD/KRW</span></td><td class="pr num up">1,327.65</td><td class="ch up num">▲ +0.48%</td></tr><tr><td class="cm" colspan="3">0.48% 올라 원화가 약해졌다는 뜻입니다.</td></tr></tbody>
+    </table></div>
+<div class="refs"><div class="rh">참고 시세</div><div class="fgrid"><div><span class="fk">TSMC</span><span class="fv num up">+2.07%</span><span class="fc num">330.97</span></div><div><span class="fk">DRAM</span><span class="fv num up">+1.84%</span><span class="fc num">40.35</span></div><div><span class="fk">앤트로픽</span><span class="fv num up">+4.68%</span><span class="fc num">121.64</span></div><div><span class="fk">EWY</span><span class="fv num down">−0.38%</span><span class="fc num">142.39</span></div></div></div>
+    <div class="chk soft">
+      <div class="ct">하방 체크</div>
+<div class="cl">연준 추가 인상 전망이 다시 부각되면 금요일 미국 반도체 반등이 이어지지 않을 수 있습니다.</div><details><summary>근거</summary><div class="dbody"><p>연준은 12/9 기준금리를 4.00~4.25%로 올렸고 점도표는 두 차례 추가 인상 여지를 남겼습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section id="s-dom">
+    <div class="sh"><h2>국내 종목 &amp; ETF</h2><span class="stag">12/11 종가</span></div>
+    <div class="sum">12/11 코스피는 5.36% 내린 5,064.32였고 외국인은 3조 842억 원을 팔았습니다.</div>
+    <div class="tblwrap"><table class="q">
+      <thead><tr><th>종목</th><th class="r">종가</th><th class="r">등락</th></tr></thead>
+<tbody class="st"><tr><td class="nm">삼성전자<span class="cd">005930</span></td><td class="pr num down">175,900</td><td class="ch down num">▼ −5.89%</td></tr><tr><td class="cm" colspan="3">5.89% 내렸고 시가 178,300원보다 낮게 끝났습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">SK하이닉스<span class="cd">000660</span></td><td class="pr num down">1,165,000</td><td class="ch down num">▼ −8.12%</td></tr><tr><td class="cm" colspan="3">8.12% 내려 두 종목 가운데 낙폭이 컸습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">SOL AI반도체TOP2<span class="cd">0167A0</span></td><td class="pr num down">11,820</td><td class="ch down num">▼ −7.29%</td></tr><tr><td class="cm" colspan="3">두 종목 급락을 따라 7.29% 내렸습니다.</td></tr></tbody><tbody class="st"><tr><td class="nm">PLUS 글로벌HBM<span class="cd">442580</span></td><td class="pr num down">65,365</td><td class="ch down num">▼ −6.04%</td></tr><tr><td class="cm" colspan="3">6.04% 내렸습니다. 미국 반도체 반등 전에 끝난 장입니다.</td></tr></tbody>
+    </table></div>
+    <div class="flow">
+      <div class="fgrid">
+<div><span class="fk">외국인</span><span class="fv down num">▼ −3조842억</span></div><div><span class="fk">기관</span><span class="fv down num">▼ −6,006억</span></div><div><span class="fk">개인</span><span class="fv up num">▲ +2조7,991억</span></div><div><span class="fk">기타법인</span><span class="fv up num">▲ +8,858억</span></div>
+      </div>
+      <div class="fn">외국인과 기관이 팔고 개인이 2조 7,991억 원을 샀습니다.<details><summary>짚을 것</summary><div class="dbody"><p>SK하이닉스는 외국인이 92만 주, 삼성전자는 581만 주를 팔았습니다.</p></div></details></div>
+    </div>
+    <div class="chk soft">
+      <div class="ct">하방 체크</div>
+<div class="cl">외국인이 12/11에 3조 842억 원을 판 흐름을 이어 가면 시초가 뒤 반등 폭이 줄어들 수 있습니다.</div><details><summary>근거</summary><div class="dbody"><p>기관도 6,006억 원을 팔아 개인과 기타법인만 샀습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section id="s-issue">
+    <div class="sh"><h2>메모리 이슈</h2><span class="stag">강세 2 / 약세 2</span></div>
+    <div class="sum">주말 큰 재료는 못 찾았고, 최근 재료는 12/11(미국) 반도체 반등입니다.</div>
+    <div class="split">
+      <div class="col bull"><h3>▲ 올릴 힘</h3><ul><li><b>미국 반도체 반등</b><span>SOX 4.24%, 마이크론 6.62% 올라 전날 낙폭을 회복했습니다.</span></li><li><b>주말 추종가 상승</b><span>06:00 뒤 코스피200 추종가가 0.41% 더 올랐습니다.</span></li></ul></div>
+      <div class="col bear"><h3>▼ 누를 힘</h3><ul><li><b>외국인 대규모 매도</b><span>12/11 외국인 순매도 3조 842억 원이 이어지면 반등 폭이 줄어듭니다.</span></li><li><b>연준 추가 인상 전망</b><span>연준 점도표가 2027년 말 4.6%로 올라 금리 부담이 남았습니다.</span></li></ul></div>
+    </div>
+<details class="news"><summary>밤사이 뉴스 10건(12/11 15:30~07:45)</summary><div class="dbody"><ol class="nl"><li class="ndt">12/11</li><li><span class="nt num">21:16</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tSWFqMlZMS3NvUm1jdHQyMkxUczlVTUItUDZ4RFpnVnNSVmNtZHNneHhjUkdvV1NlMDlLTS1vTWFJbEZYWGpuOFRMd3lBZkFqUXYwcE5vMFJVQ1E?oc=5" target="_blank" rel="noopener noreferrer">추가 긴축·AI 불안감에 뉴욕증시 급락…트럼프 “연준 때문”</a><span class="ns">KBS 뉴스</span></span></li><li class="ndt">12/12</li><li><span class="nt num">00:44</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeHhBM056Qmo4LU9tZE84M3pDaVMxS3RVV05lamtpWGFNZlozVEZ3bFlQdTZaZ3N4YzBSUnYyRy1pNFhUaEJEeEJucmQ4V2F3ZHRnSmdoV0pCM202R1R6WVV1Um54ZkNTRVlWdWhuYjhkMUpBOWNsb25aaVlPLS05NTB1dkdya1ZxWk44?oc=5" target="_blank" rel="noopener noreferrer">‘AI 부채 공포’에 코스피 5% 급락… 외국인 2.7조 팔아치워</a><span class="ns">조선일보</span></span></li><li class="nmk">12/12 06:00 야간선물 마감</li><li><span class="nt num">08:12</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE8wNEprLThlYldIYnFDUzhnSzhKYy1uNVhRZDVCNmpDS2ZQbXJNdWtKeEtRQTF3azAwejBIZUNjdE9mOTIxeHd5WnlFaXQ4QmoyN0VSNWNyZ0xuVTZFcGJ6VURaQnA?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 반도체 저가매수에 나스닥 1%↑…다우는 약보합</a><span class="ns">서울경제TV</span></span></li><li><span class="nt num">10:00</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RNXUxb3JUelNONTNlZ2xPaUUwMlh4ejQwSXFMdnpvdzRWaHNFaDZlMmpLVjA4ZDc2eVpNbEQ2NkxvVGxiN0hndmNPeGhGQjNqSkHSAVNBVV95cUxPM19Pd0llU1hYZGN4Q2NJbjZKZktmdGxEYTNJSjM1R21UQ1FObHdYSm5ndWFEVEhGVjk0TWs5cWVpTExnd1h0ZFg3YlNHZ1k3LVJQSQ?oc=5" target="_blank" rel="noopener noreferrer">AI 메모리 반도체 호황은 언제 꺾일까 [갭 월드]</a><span class="ns">서울경제</span></span></li><li class="ndt">12/13</li><li><span class="nt num">00:05</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE84cDcxRGNqX2FQYURvTER6d2xnQmlkaElSV2ZyYnVFUWhTNUd5cVJNRmdOXy15UkNkcE44LS0wN21UUGlwbnZQQVRJaTdTdDZpYnUtOEp1RjRFcjZobEtTSmNCSWZnZw?oc=5" target="_blank" rel="noopener noreferrer">엔비디아, AI 서버 안 팔고 빌려준다</a><span class="ns">디일렉</span></span></li><li><span class="nt num">06:00</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5mcGh5R3QzTFNMY29zVzg1OFR0Nmp3RDA2c2pxeGVBdnRaN2ZMT2otb1VEUDlDUXhRa3A4QTFOUGNsTG9rWnZ0LVQ5dmlhU2Zza0o0Xy15bnYwTU5uZ1ZB?oc=5" target="_blank" rel="noopener noreferrer">AI 우려에 5000선 위태로운 코스피…오라클·마이크론에 쏠린 눈</a><span class="ns">뉴스1</span></span></li><li><span class="nt num">17:24</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5RLXhZNmU2VXlXTTZ0VWs3VDdsU1llVWdydWYwd0M3MDR2cGtzeEZFYTlHWnJ3cnZlZkIybTN5UkRfbWpkeFRrZ0RxQ0dPQTJuaHhNMml3?oc=5" target="_blank" rel="noopener noreferrer">삼성 내년 승부처는 에이전틱AI·HBM4</a><span class="ns">매일경제</span></span></li><li><span class="nt num">17:34</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9PTWlpX2NGNjNudUZqR3JRNlk3OUpTSmlGanp2VjFEZFBRbmZCOUc3V2g4RnBWS1MtbjM4YlVZX0NhTXotLTBrZ3I4U1VWc1VaQTVlamh5T1ZScFpLdnNnUm1QQnhrODUxZEE?oc=5" target="_blank" rel="noopener noreferrer">삼성, 하이닉스와 HBM 점유율 격차 1년 만에 ‘한 자릿수’로 추격</a><span class="ns">한겨레</span></span></li><li class="ndt">12/14</li><li><span class="nt num">06:00</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE11VkZSNlBvVVVSME5xb2hmUjdvYldFU2xQeVBUMDkyMFlBWDM5YTM5Y3dkVUJJYWtiUjNvYzBqSVVrLWVSS2RZUWc2bHlzS0p0UXZYTlloaHXSAVRBVV95cUxNY3VtZnBsOHVGT0ZaRFlYaFY0b0M5Qk16ZWM5anFhXzgxblRwRDM1ZXduSXotNC1MY3UxQUE1WnhHazR0cnZfcWVmVHdUc2t0bkUtTjc?oc=5" target="_blank" rel="noopener noreferrer">삼성전자, AI 반도체 공략… SK하이닉스 맹추격</a><span class="ns">세계일보</span></span></li><li><span class="nt num">07:38</span><span class="nb"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1sNWZmZXlZU2RzWUJJLVFQYjZKb1FYMDJfR2NvdjYzakRsekQwaDBodHdNbEFHc2xDZGZ6ZW13Nm50VUtOb3JTMzh3cDZvYTBzSk5EeExyV1NsNUlZeE5XTUtjakFfaHJzYkltTFQ3dzc?oc=5" target="_blank" rel="noopener noreferrer">'K-AI 칩' 날개 달아준 삼성전자…설계·생산·메모리 '삼각동맹' 뜬다</a><span class="ns">연합인포맥스</span></span></li></ol><p class="nn">Google 뉴스 검색으로 모은 제목입니다. 매체가 단 제목 그대로이고 내용은 확인하지 않았습니다.</p></div></details>
+    <div class="chk soft">
+      <div class="ct">하방 체크</div>
+<div class="cl">주말 사이 메모리, AI 업계, 금리 쪽에서 새 큰 재료는 찾지 못했습니다.</div><details><summary>근거</summary><div class="dbody"><p>12/11 미국장에서는 소비자물가 둔화 뒤 반도체 저가 매수가 들어왔다는 보도가 있었습니다.</p><p>엔스케일의 앤트로픽용 데이터센터 공사 중단 이야기는 금요일 미국장에서도 이어졌습니다.</p><p>마이크론 실적 발표는 12/17(미국)로 알려져 있습니다.</p></div></details><details><summary>이슈 출처 2건 · 미확인 1건</summary><div class="dbody"><p>뉴욕 반도체 반등 — 출처 StockStory · 확산 서울경제TV · 확인 stockanalysis, investing</p><p>연준 긴축과 AI 자금 우려 — 출처 Saxo · 확인 출처 없음(미확인)</p></div></details>
+    </div>
+  </section>
+
+  <section id="s-scen">
+    <div class="sh"><h2>장중 시나리오</h2><span class="stag">09:00 → 15:30</span></div>
+    <div class="sum">+2.2% 안팎, 5,090~5,260에서 출발하는 흐름을 기본으로 봅니다.</div>
+
+    <div class="ladder">
+<div class="lv res"><span class="lvl num">5,260.88</span><span class="lvd">1차 저항 — 12/9 종가, 오늘 예상 구간 상단과 같은 수준</span></div><div class="lv now"><span class="lvl num">5,064.32</span><span class="lvd">12/11 종가 — 장중 고가 5,192.66</span></div><div class="lv sup"><span class="lvl num">5,064.08</span><span class="lvd">1차 지지 — 12/11 장중 저가, 실제 거래값</span></div><div class="lv sup2"><span class="lvl num">5,000.00</span><span class="lvd">2차 지지 — 라운드 넘버, 실제 거래값 아님</span></div>
+    </div>
+    <div class="scen">
+<div class="sc base"><div class="st">기본 흐름</div><div class="sch">5,090~5,260 사이 갭상승 출발</div><div class="scb">야간선물 +1.99%와 주말 추종가 +0.41%가 같은 방향입니다. 금요일 낙폭 일부를 줄이며 여는 흐름입니다.</div><div class="sif">유지 조건 — 08:30 무렵 코스피200 추종가가 +1%에서 +3.5% 사이에 머무르면 이 흐름이 유지됩니다.</div></div><div class="sc alt"><div class="st">다른 흐름(조건이 깨질 때)</div><div class="sch">구간 위로 더 높게 열리는 흐름</div><div class="scb">EWY는 거의 그대로였고 ADR은 3.39% 올라 국내 낙폭과 방향이 다릅니다. 이 차이가 더해지면 상단 5,260을 넘을 수 있습니다.</div><div class="sif">전환 신호 — 개장 전 추종가가 +4%보다 높아지면 상단 5,260 위 출발을 확인해야 합니다.</div></div>
+    </div>
+    <details style="margin-top:14px"><summary>전망 근거 자세히</summary><div class="dbody">
+<p>12/11 외국인이 3조 842억 원을 팔았고, 연준은 2027년 말 금리 전망을 4.6%로 올렸습니다. AI 데이터센터 자금 조달 우려도 남아 있습니다.</p><p>11월 소비자물가가 전월보다 0.1% 내린 뒤 SOX가 4.24%, 마이크론이 6.62% 올랐습니다. 야간선물 마감(12/12(토) 06:00) 뒤 코스피200 추종가도 0.41% 올랐습니다.</p><p>중심은 +2.19%입니다. 야간선물 +1.99%에 06:00 뒤 추종가 변화 +0.41%의 절반을 더했습니다. EWY, ADR 시사 갭은 중심에 넣지 않았습니다.</p><p>반폭은 1.73%입니다(0.44 × (1 + 야간선물 1.99%) = 1.32에 주말 추종가 변화 0.41%를 더함). 월요일이라 주말 움직임만큼 넓혔습니다.</p>
+    </div></details>
+    <div class="pts">
+      <div class="pth">오늘 볼 숫자 3</div>
+<div class="pt"><div class="pn">1</div><div><b>코스피 5,260</b><span>12/9 종가이자 오늘 구간 상단입니다. 시초가가 이 위면 간밤 반등이 더 크게 들어왔다는 뜻입니다.</span></div></div><div class="pt"><div class="pn">2</div><div><b>외국인 순매도 규모</b><span>12/11 −3조 842억 원보다 크게 줄면 매도 압력이 약해졌다는 뜻입니다.</span></div></div><div class="pt"><div class="pn">3</div><div><b>SK하이닉스 시초가</b><span>ADR +3.39%와 원주 −8.12% 차이가 시초가에 얼마나 들어오는지 보여 줍니다.</span></div></div>
+    </div>
+    <div class="chk">
+      <div class="ct">하방 체크 · 가장 약한 고리</div>
+<div class="cl">야간선물은 주말 뉴스를 담지 못합니다. 주말 움직임은 추종가 +0.41%에만 들어 있다는 점이 가장 약한 고리입니다.</div><details><summary>근거</summary><div class="dbody"><p>야간선물 마감(12/12(토) 06:00) 뒤 코스피200 추종가는 +0.41%였습니다. 06:00 뒤 한 시간에 1% 넘게 움직인 구간은 없었습니다.</p><p>EWY, ADR 시사 갭이 야간선물보다 크면 구간 위로 열릴 위험이 있습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section id="s-score">
+    <div class="sh"><h2>예측 채점</h2><span class="stag">최근 10회차 · 왼쪽이 최신</span></div>
+    <div class="score">
+<div class="s wait">오늘</div><div class="s hit">12/11</div><div class="s hit">12/10</div><div class="s miss">12/9</div><div class="s miss">12/8</div><div class="s hit">12/7</div><div class="s hit">12/4</div><div class="s hit">12/3</div><div class="s hit">12/2</div><div class="s hit">12/1</div>
+    </div>
+    <div class="legend">녹색 적중 · 회색 빗나감 · 점선 미채점 (적중 = 실제 시초가가 예상 구간 안, 목표 80%)</div>
+    <div class="verdict hit">12/11 회차 — 적중</div>
+    <div class="note">12/11 전망 5,030~5,260은 맞았습니다. 실제 시초가는 5,139.76으로 구간 안이었습니다.</div>
+    <details><summary>맞은 것과 놓친 것 전부 보기</summary><div class="dbody">
+<p>삼성전자 시가 178,300원은 예상 176,800~181,900원 안이었습니다.</p><p>SK하이닉스 시가 1,189,000원은 예상 1,194,000~1,233,000원보다 5,000원 낮아 구간 밖이었습니다.</p><p>10/19 이후 38회 중 30회가 구간 안이었습니다(78.9%).</p>
+    </div></details>
+    <div class="schart" aria-label="최근 회차 예상 구간과 실제 시초가"><svg viewBox="0 0 360 150" role="img" aria-label="최근 16회차 예상 구간과 실제 시초가"><line x1="22" x2="356" y1="128.0" y2="128.0" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="131.0" font-size="9" text-anchor="end" style="fill:var(--tx3)">-13</text><line x1="22" x2="356" y1="118.9" y2="118.9" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="121.9" font-size="9" text-anchor="end" style="fill:var(--tx3)">-11</text><line x1="22" x2="356" y1="109.8" y2="109.8" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="112.8" font-size="9" text-anchor="end" style="fill:var(--tx3)">-9</text><line x1="22" x2="356" y1="100.8" y2="100.8" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="103.8" font-size="9" text-anchor="end" style="fill:var(--tx3)">-7</text><line x1="22" x2="356" y1="91.7" y2="91.7" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="94.7" font-size="9" text-anchor="end" style="fill:var(--tx3)">-5</text><line x1="22" x2="356" y1="82.6" y2="82.6" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="85.6" font-size="9" text-anchor="end" style="fill:var(--tx3)">-3</text><line x1="22" x2="356" y1="73.5" y2="73.5" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="76.5" font-size="9" text-anchor="end" style="fill:var(--tx3)">-1</text><line x1="22" x2="356" y1="64.5" y2="64.5" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="67.5" font-size="9" text-anchor="end" style="fill:var(--tx3)">+1</text><line x1="22" x2="356" y1="55.4" y2="55.4" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="58.4" font-size="9" text-anchor="end" style="fill:var(--tx3)">+3</text><line x1="22" x2="356" y1="46.3" y2="46.3" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="49.3" font-size="9" text-anchor="end" style="fill:var(--tx3)">+5</text><line x1="22" x2="356" y1="37.2" y2="37.2" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="40.2" font-size="9" text-anchor="end" style="fill:var(--tx3)">+7</text><line x1="22" x2="356" y1="28.2" y2="28.2" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="31.2" font-size="9" text-anchor="end" style="fill:var(--tx3)">+9</text><line x1="22" x2="356" y1="19.1" y2="19.1" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="22.1" font-size="9" text-anchor="end" style="fill:var(--tx3)">+11</text><line x1="22" x2="356" y1="10.0" y2="10.0" style="stroke:var(--line)" stroke-width="1"/><text x="18" y="13.0" font-size="9" text-anchor="end" style="fill:var(--tx3)">+13</text><rect x="28.3" y="75.9" width="8.0" height="19.4" rx="2" style="fill:var(--line2)"/><circle cx="32.3" cy="87.5" r="3.6" style="fill:var(--ok)"/><rect x="48.9" y="58.7" width="8.0" height="67.1" rx="2" style="fill:var(--line2)"/><circle cx="52.9" cy="81.6" r="3.6" style="fill:var(--ok)"/><text x="52.9" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">11/23</text><rect x="69.6" y="19.7" width="8.0" height="31.8" rx="2" style="fill:var(--line2)"/><circle cx="73.6" cy="52.5" r="3.2" style="fill:var(--panel);stroke:var(--tx2)" stroke-width="1.8"/><rect x="90.2" y="77.7" width="8.0" height="22.7" rx="2" style="fill:var(--line2)"/><circle cx="94.2" cy="86.9" r="3.6" style="fill:var(--ok)"/><text x="94.2" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">11/25</text><rect x="110.8" y="63.9" width="8.0" height="5.8" rx="2" style="fill:var(--line2)"/><circle cx="114.8" cy="64.4" r="3.6" style="fill:var(--ok)"/><rect x="131.4" y="66.2" width="8.0" height="4.8" rx="2" style="fill:var(--line2)"/><circle cx="135.4" cy="67.3" r="3.6" style="fill:var(--ok)"/><text x="135.4" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">11/27</text><rect x="152.1" y="52.0" width="8.0" height="22.2" rx="2" style="fill:var(--line2)"/><circle cx="156.1" cy="60.0" r="3.6" style="fill:var(--ok)"/><rect x="172.7" y="62.1" width="8.0" height="7.0" rx="2" style="fill:var(--line2)"/><circle cx="176.7" cy="64.3" r="3.6" style="fill:var(--ok)"/><text x="176.7" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">12/1</text><rect x="193.3" y="53.9" width="8.0" height="13.7" rx="2" style="fill:var(--line2)"/><circle cx="197.3" cy="60.5" r="3.6" style="fill:var(--ok)"/><rect x="213.9" y="64.7" width="8.0" height="5.9" rx="2" style="fill:var(--line2)"/><circle cx="217.9" cy="68.5" r="3.6" style="fill:var(--ok)"/><text x="217.9" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">12/3</text><rect x="234.6" y="56.5" width="8.0" height="9.0" rx="2" style="fill:var(--line2)"/><circle cx="238.6" cy="60.7" r="3.6" style="fill:var(--ok)"/><rect x="255.2" y="54.4" width="8.0" height="13.0" rx="2" style="fill:var(--line2)"/><circle cx="259.2" cy="60.4" r="3.6" style="fill:var(--ok)"/><text x="259.2" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">12/7</text><rect x="275.8" y="69.3" width="8.0" height="8.7" rx="2" style="fill:var(--line2)"/><circle cx="279.8" cy="78.6" r="3.2" style="fill:var(--panel);stroke:var(--tx2)" stroke-width="1.8"/><rect x="296.4" y="68.9" width="8.0" height="6.8" rx="2" style="fill:var(--line2)"/><circle cx="300.4" cy="76.4" r="3.2" style="fill:var(--panel);stroke:var(--tx2)" stroke-width="1.8"/><text x="300.4" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">12/9</text><rect x="317.1" y="49.2" width="8.0" height="13.8" rx="2" style="fill:var(--line2)"/><circle cx="321.1" cy="54.9" r="3.6" style="fill:var(--ok)"/><rect x="337.7" y="76.7" width="8.0" height="19.5" rx="2" style="fill:var(--line2)"/><circle cx="341.7" cy="86.9" r="3.6" style="fill:var(--ok)"/><text x="341.7" y="143" font-size="8" text-anchor="middle" style="fill:var(--tx3)">12/11</text></svg><div class="sl">회색 막대 — 예상 구간 · 점 — 실제 시초가 (채움: 구간 안, 테두리만: 구간 밖) · 단위 전일 종가 대비 %</div></div>
+    <div class="cov">10/19 이후 38회 적중(구간 안) 78.9% (30/38, 목표 80%), 평균 구간폭 2.96%p, 개장 왜곡 2회 제외<details><summary>종목, 이전 기록</summary><div class="dbody">종목 10/19 이후 삼성전자 32/40 (80%), SK하이닉스 25/40 (62%)<br>이전 기록 8/24~10/16 22/36 은 구간 계산식이 달라 세지 않음</div></details></div>
+  </section>
+
+
+</div>
+</div><!--/brief-->
+
+<div class="wrap">
+  <section>
+    <div class="sh"><h2>지난 회차</h2></div>
+    <div class="arch"><a href="../archive/2026-12-11.html">12/11 (금)</a> <a href="../archive/2026-12-10.html">12/10 (목)</a> <a href="../archive/2026-12-09.html">12/9 (수)</a> <a href="../archive/">전체 보기</a></div>
+  </section>
+
+  <footer>
+    <details><summary>출처</summary>출처 — 국내 종가, 시가, 수급: KRX 1분봉(12/11)과 한국경제 장마감 대조. 야간선물, 주간선물: 한국투자증권(12/12 06:00). 미국 4종: stockanalysis(12/11 4:00 PM EST), 중계기 대조. SOX, 미국 지수선물: investing. 이슈: StockStory, Saxo.</details>
+    종가는 중계기(KRX)와 한국경제에서 일치했습니다.<details><summary>대조 내역</summary><div class="dbody"><p>원달러는 서울 종가를 찾지 못해 15:29 매매기준율 1,327.65원을 썼습니다.</p><p>ETF 두 종목은 중계기 시가, 종가 봉 일부가 비어 있었고 한국경제 종가와는 일치했습니다.</p></div></details><br>
+    투자 자문이나 매매 권유가 아니며, 모든 판단과 책임은 열람자 본인에게 있습니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function apply(mode){
+    var d=(mode==='dark')||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-jj',d?'dark':'light');
+    root.setAttribute('data-jj-mode',mode);
+    var bs=document.querySelectorAll('.theme button');
+    for(var i=0;i<bs.length;i++){bs[i].setAttribute('aria-pressed',bs[i].dataset.set===mode?'true':'false');}
+  }
+  var saved='system';
+  try{saved=localStorage.getItem('jj-theme')||'system';}catch(e){}
+  apply(saved);
+  var bs=document.querySelectorAll('.theme button');
+  for(var i=0;i<bs.length;i++){
+    bs[i].addEventListener('click',function(){
+      var m=this.dataset.set;
+      try{localStorage.setItem('jj-theme',m);}catch(e){}
+      apply(m);
+    });
+  }
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  var onch=function(){if(root.getAttribute('data-jj-mode')==='system')apply('system');};
+  if(mq.addEventListener)mq.addEventListener('change',onch);else if(mq.addListener)mq.addListener(onch);
+
+  var btn=document.getElementById('expandAll'),open=false;
+  if(btn)btn.addEventListener('click',function(){
+    open=!open;
+    var ds=document.querySelectorAll('details');
+    for(var j=0;j<ds.length;j++){ds[j].open=open;}
+    btn.textContent=open?'전부 접기':'전부 펼치기';
+  });
+})();
+</script>
+<script>
+/* v5 — 대시보드/브리핑 탭 + 예측 → 실시간 차트. 데이터는 #day-data(07:45 스냅샷) + Hyperliquid info API(브라우저에서 직접) */
+(function(){
+  var root=document.documentElement; root.classList.add('js5');
+  var tabs=document.querySelectorAll('.tabs5 button[data-go]'), panels=document.querySelectorAll('[data-panel]');
+  function show(id,push){
+    for(var i=0;i<panels.length;i++)panels[i].hidden=panels[i].getAttribute('data-panel')!==id;
+    for(var j=0;j<tabs.length;j++)tabs[j].setAttribute('aria-selected',tabs[j].getAttribute('data-go')===id?'true':'false');
+    if(push){try{history.replaceState(null,'',id==='brief'?'#brief':location.pathname+location.search);}catch(e){}window.scrollTo(0,0);}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(b)show(b.getAttribute('data-go'),true);});
+  show(location.hash==='#brief'?'brief':'dash',false);
+
+  /* 툴팁 — 가장 가까운 x 의 값 */
+  function bindTips(box,getTips,render){
+    var svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+    function move(ev){
+      var tips=getTips(); if(!tips.length)return;
+      var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sx=(ev.clientX-r.left)*vb.width/r.width,best=null,d=1e9;
+      for(var i=0;i<tips.length;i++){var dd=Math.abs(tips[i].x-sx);if(dd<d){d=dd;best=tips[i];}}
+      tip.innerHTML=render(best); tip.hidden=false; box.classList.add('on');
+      var xh=svg.querySelector('.xh'); if(xh){xh.setAttribute('x1',best.x);xh.setAttribute('x2',best.x);}
+      tip.style.left=Math.max(64,Math.min(r.width-64,best.x*r.width/vb.width))+'px'; tip.style.top='-6px';
+    }
+    function leave(){tip.hidden=true;box.classList.remove('on');}
+    svg.addEventListener('pointermove',move); svg.addEventListener('pointerdown',move); svg.addEventListener('pointerleave',leave);
+  }
+  var sb=document.querySelectorAll('.vizbox[data-tips]');
+  for(var k=0;k<sb.length;k++)(function(box){var t=[];try{t=JSON.parse(box.getAttribute('data-tips'));}catch(e){}
+    bindTips(box,function(){return t;},function(b){var h='<b>'+b.t+'</b>';if(b.c)h+='<br>종가 '+b.c;if(b.b)h+='<br>전망 '+b.b;if(b.o)h+='<br>시초가 '+b.o;if(b.v)h+=' · '+b.v;return h;});})(sb[k]);
+
+  /* ---------- 예측 → 실시간 ---------- */
+  var el=document.getElementById('day-data'); if(!el)return;
+  var D; try{D=JSON.parse(el.textContent);}catch(e){return;}
+  var SS=D.sess||{open:'09:00',close:'15:30',prev_close:'15:30'};   // 그날 정규장 시각(수능일 10:00~16:30 등, 2026-11-19)
+  var API=D.api||'https://api.hyperliquid.xyz/info', S={}, sel=0, liveOK=null, stat=document.getElementById('lvStat');
+  D.ent.forEach(function(e){S[e.key]={pts:[],openPx:null,base:e.base,path:e.path||[],krx:null};});
+  /* KRX 실제 시세 — 중계기를 키 없이 부른다(지인 키는 2026-11-10 없앴다). 중계기가 실패하면 추종가로 그린다 */
+  try{if(/(?:^#|&)k=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search); localStorage.removeItem('jj-relay-key');}catch(e){}
+  var KRX=!!D.relay, krxOK=null, lastIntra=0;
+  if(KRX)setupFeedback();
+  /* 의견 — 글은 중계기 VM 에만 저장되고(저장소엔 안 올림) 토요일 주간 점검 때 읽는다 */
+  function setupFeedback(){
+    var nav=document.querySelector('.tabs5 .in'); if(!nav||document.querySelector('.fb5'))return;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='fb5'; btn.textContent='의견'; btn.setAttribute('aria-haspopup','dialog');
+    nav.appendChild(btn);
+    var wrap=document.createElement('div'); wrap.className='fbs5'; wrap.hidden=true;
+    wrap.innerHTML='<div class="fbk" data-x></div><form class="fbp" role="dialog" aria-modal="true" aria-labelledby="fbT">'+
+      '<div class="fbh"><b id="fbT">의견 보내기</b><button type="button" class="fbc" data-x>닫기</button></div>'+
+      '<p class="fbn">틀린 값, 보고 싶은 것, 예측이 맞았는지 무엇이든 적어 주세요. 운영자와 AI가 읽고 매주 토요일 개선 계획에 반영합니다.</p>'+
+      '<div class="fbg" role="radiogroup" aria-label="분류">'+['제안','오류','예측','기타'].map(function(c,i){
+        return '<label><input type="radio" name="fbcat" value="'+c+'"'+(i?'':' checked')+'><span>'+c+'</span></label>';}).join('')+'</div>'+
+      '<textarea name="t" maxlength="1000" rows="4" placeholder="예) 하이닉스 시가가 증권 앱과 달라요 / 코스닥도 보고 싶어요"></textarea>'+
+      '<div class="fbf"><input name="n" maxlength="20" placeholder="닉네임 (선택)" autocomplete="nickname"><button type="submit">보내기</button></div>'+
+      '<p class="fbm" role="status" aria-live="polite"></p></form>';
+    document.body.appendChild(wrap);
+    var form=wrap.querySelector('form'), ta=form.querySelector('textarea'), nk=form.querySelector('input[name=n]'),
+        msg=wrap.querySelector('.fbm'), sendB=form.querySelector('button[type=submit]');
+    try{nk.value=localStorage.getItem('jj-nick')||'';}catch(e){}
+    function openS(){wrap.hidden=false;msg.textContent='';setTimeout(function(){ta.focus();},30);}
+    function closeS(){wrap.hidden=true;btn.focus();}
+    btn.addEventListener('click',openS);
+    wrap.addEventListener('click',function(e){if(e.target.hasAttribute&&e.target.hasAttribute('data-x'))closeS();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wrap.hidden)closeS();});
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); var t=ta.value.trim(); if(!t){ta.focus();return;}
+      var cur=document.querySelector('.tabs5 button[data-go][aria-selected="true"]'), ck=form.querySelector('input[name=fbcat]:checked');
+      try{localStorage.setItem('jj-nick',nk.value.trim());}catch(e2){}
+      sendB.disabled=true; msg.textContent='보내는 중…';
+      fetch(D.relay+'/v1/feedback',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},   /* text/plain — 사전 요청 없이 보낸다 */
+        body:JSON.stringify({cat:ck?ck.value:'기타',text:t,nick:nk.value.trim(),
+          ctx:{issue:D.issue,tab:cur?cur.getAttribute('data-go'):'',mode:krxOK===false?'krx-fail':'krx',w:String(window.innerWidth),page:location.pathname}})})
+      .then(function(r){
+        if(r.ok){ta.value='';form.querySelector('input[name=fbcat]').checked=true;msg.textContent='받았습니다. 토요일 점검 때 읽겠습니다.';setTimeout(closeS,1600);return;}
+        msg.textContent=r.status===429?'지금은 더 보낼 수 없어요. 잠시 뒤나 내일 다시 보내 주세요.':'보내지 못했어요 (오류 '+r.status+'). 잠시 뒤 다시 시도해 주세요.';
+      },function(){msg.textContent='보내지 못했어요. 연결을 확인하고 다시 시도해 주세요.';})
+      .then(function(){sendB.disabled=false;});
+    });
+  }
+  function now(){return Date.now();}
+  function kstDay(t){var d=new Date(t+9*3600e3);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
+  function hm(t){var d=new Date(t+9*3600e3);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);}
+  var today=kstDay(now()), isToday=today===D.issue, isPast=today>D.issue;
+  function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  function nf(v,d){return v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function sg(p){return (p>0?'+':p<0?'−':'')+Math.abs(p).toFixed(2)+'%';}
+  function tk(e,v){return e.tick?Math.round(v/e.tick)*e.tick:Math.round(v);}
+  function money(e,v){return (e.approx?'≈':'')+nf(tk(e,v),0)+(e.unit||'');}
+  function pctOf(st,px){return (px/st.base-1)*100;}
+  function ivFor(age){return age<3.2*864e5?['1m',6e4]:age<16*864e5?['5m',3e5]:age<50*864e5?['15m',9e5]:null;}
+
+  function fetchBase(e){   // 페이지에 스냅샷이 없을 때 — 직전 영업일 15:30 기준과 장외 경로를 직접 받는다
+    var st=S[e.key]; if(st.base&&st.path.length)return Promise.resolve();
+    return post({type:'candleSnapshot',req:{coin:e.coin,interval:'15m',startTime:D.t_prev-18e5,endTime:Math.min(now(),D.t_snap)}}).then(function(cs){
+      var b=cs.filter(function(c){return c.t+9e5<=D.t_prev;}); if(!b.length)throw new Error('기준 없음');
+      st.base=parseFloat(b[b.length-1].c);
+      st.path=cs.filter(function(c){return c.t+9e5>=D.t_prev&&c.t+9e5<=D.t_snap;}).map(function(c){return [c.t+9e5,pctOf(st,parseFloat(c.c))];});
+    });
+  }
+  function fetchRange(e,from,iv){
+    var st=S[e.key], end=Math.min(now(),D.t_close+6e4);
+    return post({type:'candleSnapshot',req:{coin:e.coin,interval:iv[0],startTime:from,endTime:end}}).then(function(cs){
+      var m={}; st.pts.forEach(function(p){m[p[2]]=p;});
+      cs.forEach(function(c){var t=Math.min(c.t+iv[1],now());m[c.t]=[t,pctOf(st,parseFloat(c.c)),c.t];
+        if(c.t>=D.t_open&&(st.openT==null||c.t<st.openT)){st.openT=c.t;st.openPx=parseFloat(c.o);}});
+      st.pts=Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return a[0]-b[0];});
+    });
+  }
+  function relayGet(path){return fetch(D.relay+path,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  function loadKrx(){
+    if(!KRX)return Promise.resolve();
+    var jobs=[], fresh=isToday&&now()<D.t_close+12e5;
+    if(!lastIntra||(fresh&&now()-lastIntra>6e4)){
+      jobs.push(relayGet('/v1/intraday?date='+D.issue).then(function(r){lastIntra=now();
+        D.ent.forEach(function(e){var it=(r.items||{})[e.key]; if(!it)return; var k=S[e.key].krx||(S[e.key].krx={});
+          k.pts=(it.bars||[]).map(function(b){return [b[0],(b[1]/e.prev-1)*100,b[0]];});
+          k.open=it.open!=null?(it.open/e.prev-1)*100:null;});}));}
+    if(fresh)jobs.push(relayGet('/v1/live').then(function(r){
+      D.ent.forEach(function(e){var it=(r.items||{})[e.key]; if(!it)return; var k=S[e.key].krx||(S[e.key].krx={pts:[]}); k.last=(it.last/e.prev-1)*100;});}));
+    return Promise.all(jobs).then(function(){krxOK=true;},function(){krxOK=false;});
+  }
+  function krxOf(e){var k=S[e.key].krx;return (KRX&&krxOK!==false&&k&&k.pts)?k:null;}
+  function useKrx(e){var k=krxOf(e);return !!(k&&(k.open!=null||(k.last!=null&&(e.key!=='KOSPI'||now()>=D.t_open))||k.pts.some(function(p){return p[0]<=D.t_open;})));}
+  var iv0=ivFor(now()-D.t_snap), lastFull=0;
+  function load(full){
+    if(!iv0)return Promise.reject(new Error('기록 보관 기간 지남'));
+    return Promise.all(D.ent.map(function(e){
+      return fetchBase(e).then(function(){
+        var st=S[e.key], from=(full||!st.pts.length)?D.t_snap:st.pts[st.pts.length-1][2]-2*iv0[1];
+        return fetchRange(e,from,iv0);
+      });
+    }));
+  }
+  function setStat(cls,msg){if(!stat)return;stat.className='lv5 '+cls;stat.innerHTML='<i></i>'+msg;}
+  function tick(){
+    if(document.hidden)return;
+    var full=now()-lastFull>5*6e4; if(full)lastFull=now();
+    var when=isToday&&now()<D.t_close?hm(now())+' 갱신':(isToday?'장 마감':'지난 회차 기록');
+    Promise.all([load(full).then(function(){liveOK=true;},function(){liveOK=false;}),loadKrx()]).then(function(){
+      if(KRX&&krxOK)setStat('ok','KRX · '+when);
+      else if(liveOK)setStat(KRX?'err':'ok',(KRX?'KRX 연결 실패 · 추종가 ':'')+when);
+      else setStat('err',isPast&&!iv0?'지난 회차 · 07:45 값만':'실시간 연결 실패 · 07:45 값');
+      draw();});
+  }
+
+  function sessPts(e){var k=krxOf(e);
+    if(k){var a=k.pts.filter(function(p){return p[0]>D.t_open&&p[0]<=D.t_close+6e4;}); if(a.length)return a;}
+    return S[e.key].pts.filter(function(p){return p[2]>=D.t_open&&p[2]<D.t_close;});}
+  function tailPts(e){var hl=S[e.key].pts.filter(function(p){return p[2]<D.t_open&&p[0]>D.t_snap;}), k=krxOf(e);
+    if(k){var pre=k.pts.filter(function(p){return p[0]<=D.t_open;}); if(pre.length)hl=hl.filter(function(p){return p[0]<pre[0][0];}).concat(pre);}   // NXT 프리마켓(08:00~) 실제가
+    return hl;}
+  function lastPct(e){var st=S[e.key], k=krxOf(e);
+    if(k){if(now()>D.t_close+6e4){var s=sessPts(e); if(s.length)return s[s.length-1][1];}
+      else if(k.last!=null&&(e.key!=='KOSPI'||now()>=D.t_open))return k.last;}
+    if(st.pts.length)return st.pts[st.pts.length-1][1]; if(st.path.length)return st.path[st.path.length-1][1]; return null;}
+  function openPct(e){var st=S[e.key], k=krxOf(e); if(k&&k.open!=null)return k.open; return st.openPx!=null&&st.base?pctOf(st,st.openPx):null;}
+  function band(e,p){return p<e.lo?'아래':p>e.hi?'위':'안';}
+  function bcls(w){return w==='안'?'in':w==='아래'?'lo':'hi';}
+
+  var sel5=document.getElementById('sel5');
+  function tiles(){
+    sel5.innerHTML=D.ent.map(function(e,i){
+      var p=lastPct(e), op=openPct(e), b='';
+      if(e.lo!=null&&p!=null){var w=op!=null?band(e,op):band(e,p);b='<span class="b '+bcls(w)+'">'+(op!=null?'시가 ':'예측 ')+w+'</span>';}
+      return '<button type="button" role="tab" aria-selected="'+(i===sel)+'" data-i="'+i+'"><span class="n">'+e.name+'</span>'+
+        '<span class="v num">'+(p==null?'—':(e.approx&&!useKrx(e)?'≈':'')+nf(tk(e,e.prev*(1+p/100)),0))+'</span>'+
+        '<span class="c num '+(p==null?'':p<0?'down':p>0?'up':'')+'">'+(p==null?'미확보':(p<0?'▼ ':p>0?'▲ ':'')+sg(p))+'</span>'+b+'</button>';
+    }).join('');
+  }
+  sel5.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;sel=+b.getAttribute('data-i');draw();});
+
+  var svg=document.getElementById('daySvg'), tipsNow=[], zA=0, zB=1;   // 확대 창 — 그래프 가로폭 중 보이는 비율 [zA,zB]
+  function draw(){
+    tiles();
+    var e=D.ent[sel], st=S[e.key], W=360,H=236,L=34,R=58,T=20,B=22, PW=W-L-R, xo=L+PW*0.45;
+    var xb=xo;
+    function X0(t){ if(t<=D.t_open)return L+Math.max(0,(t-D.t_prev))/(D.t_open-D.t_prev)*(xb-L);
+      return xb+(Math.min(t,D.t_close)-D.t_open)/(D.t_close-D.t_open)*(L+PW-xb); }
+    function X(t){return L+((X0(t)-L)/PW-zA)/(zB-zA)*PW;}
+    function inX(x){return x>=L-0.5&&x<=L+PW+0.5;}
+    zoomGeo={L:L,PW:PW};
+    var pre=st.path, tail=tailPts(e), ses=sessPts(e), last=lastPct(e);
+    if(pre.length&&tail.length)tail=[pre[pre.length-1]].concat(tail);
+    var ys=[0].concat(pre.map(function(p){return p[1];}),tail.map(function(p){return p[1];}),ses.map(function(p){return p[1];}));
+    if(e.lo!=null)ys.push(e.lo,e.hi); if(e.night!=null)ys.push(e.night);
+    var lo=Math.min.apply(null,ys)-0.3, hi=Math.max.apply(null,ys)+0.3, sp=hi-lo, step=sp>12?4:sp>8?2:sp>4?1:0.5;
+    lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+    function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B);}
+    function line(pts,cls){if(pts.length<2)return '';return '<polyline class="'+cls+'" points="'+pts.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1);}).join(' ')+'"/>';}
+    var xs=X(D.t_open), xe=X(D.t_close);
+    var o=['<defs><clipPath id="dayClip"><rect x="'+L+'" y="'+(T-8)+'" width="'+PW+'" height="'+(H-T+8-B)+'"/></clipPath></defs><g clip-path="url(#dayClip)">',
+      '<rect class="sess" x="'+xs+'" y="'+T+'" width="'+(xe-xs)+'" height="'+(H-T-B)+'" rx="4"/>'];
+    for(var g=lo;g<=hi+1e-9;g+=step){var z=Math.abs(g)<1e-9;
+      o.push('<line x1="'+L+'" x2="'+(L+PW)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" class="'+(z?'base':'grid')+'"/>');
+      o.push('<text x="'+(L-5)+'" y="'+(Y(g)+3.5)+'" class="tick" text-anchor="end">'+(z?'0':(g>0?'+':'')+g)+'</text>');}
+    xo=xs;
+    var xn=X(D.t_night); o.push('<line x1="'+xn+'" x2="'+xn+'" y1="'+T+'" y2="'+(H-B)+'" class="vmark"/>');
+    if(e.lo!=null){var bx1=X(D.t_snap), bx2=X(D.t_open+18e5);
+      o.push('<rect class="bandnow" x="'+bx1+'" y="'+Y(e.hi)+'" width="'+(bx2-bx1)+'" height="'+Math.max(2,Y(e.lo)-Y(e.hi))+'" rx="2"/>');
+      o.push('<text x="'+((bx1+bx2)/2)+'" y="'+(Y(e.hi)-4)+'" class="lab strong" text-anchor="middle">예측</text>');}
+    o.push('<line x1="'+xo+'" x2="'+xo+'" y1="'+(T-6)+'" y2="'+(H-B)+'" class="div9"/>');
+    o.push('<text x="'+(xo-4)+'" y="'+(T-8)+'" class="lab" text-anchor="end">장외</text><text x="'+(xo+4)+'" y="'+(T-8)+'" class="lab">장중</text>');
+    o.push(line(pre,'pre')); o.push(line(tail,'tail'));
+    if(e.night!=null){var nx=X(D.t_night),ny=Y(e.night);
+      o.push('<path class="night" d="M'+nx+' '+(ny-5)+'L'+(nx+5)+' '+ny+'L'+nx+' '+(ny+5)+'L'+(nx-5)+' '+ny+'Z"/><text x="'+(nx<L+70?nx+7:nx-7)+'" y="'+(ny+3.5)+'" class="lab" text-anchor="'+(nx<L+70?'start':'end')+'" style="paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round">야간 '+hm(D.t_night)+' '+sg(e.night)+'</text>');}
+    var col=(last!=null&&last<0)?'dn':'upl';
+    if(ses.length){
+      o.push(line(ses,'ses '+col));
+      var op=openPct(e); if(op!=null)o.push('<circle class="open '+col+'" cx="'+X(D.t_open)+'" cy="'+Y(op)+'" r="4.5"/>');
+      var ep=ses[ses.length-1]; o.push('<circle class="end '+col+'" cx="'+X(ep[0])+'" cy="'+Y(ep[1])+'" r="4"/>');
+      o.push('<text x="'+(X(ep[0])+7)+'" y="'+(Y(ep[1])+3.5)+'" class="lab">'+sg(ep[1])+'</text>');
+    }else{
+      o.push('<text x="'+((xo+L+PW)/2)+'" y="'+((T+H-B)/2)+'" class="ph" text-anchor="middle">'+(isPast&&!liveOK?'장중 기록 없음':SS.open+' 개장 후 실시간')+'</text>');
+      var lp=tail.length?tail[tail.length-1]:(pre.length?pre[pre.length-1]:null);
+      if(lp)o.push('<circle class="end '+(lp[1]<0?'dn':'upl')+'" cx="'+X(lp[0])+'" cy="'+Y(lp[1])+'" r="3.5"/>');
+    }
+    o.push('</g>');
+    [[D.t_prev,SS.prev_close],[D.t_night,hm(D.t_night)],[D.t_open,SS.open],[D.t_open+108e5,hm(D.t_open+108e5)],[D.t_close,SS.close]].forEach(function(a){
+      if(a[0]===D.t_night&&Math.abs(X(D.t_open)-X(a[0]))<30)return;   // 06:00 눈금은 09:00 과 붙는다 — 시각은 야간 표식 글자에 있다
+      if(inX(X(a[0])))o.push('<text x="'+X(a[0])+'" y="'+(H-6)+'" class="tick" text-anchor="middle">'+a[1]+'</text>');});
+    if(zB-zA<0.999)o.push('<text x="'+(L+PW)+'" y="'+(T-8)+'" class="lab" text-anchor="end">더블클릭: 원래대로</text>');
+    o.push('<line class="xh" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'"/>');
+    svg.innerHTML=o.join('');
+    svg.setAttribute('aria-label',e.name+(e.lo!=null?' 예측 구간 '+sg(e.lo)+' ~ '+sg(e.hi):'')+(last!=null?', 현재 '+sg(last):''));
+    tipsNow=pre.concat(tail.slice(1),ses).map(function(p){return {x:X(p[0]),t:hm(p[0]),p:p[1]};}).filter(function(b){return inX(b.x);});
+    var vt=document.getElementById('verd5'), op2=openPct(e), h=e.prev_label+' 종가 <b class="num">'+nf(e.prev,e.dec||0)+'</b>';
+    if(e.lo!=null)h+=' · 예측 <b class="num">'+nf(e.lo_v,0)+' ~ '+nf(e.hi_v,0)+'</b> ('+sg(e.lo)+' ~ '+sg(e.hi)+')';
+    var kx=useKrx(e);
+    if(op2!=null)h+=' · 시가'+(kx?'':'(추종가)')+' <b class="num">'+sg(op2)+'</b> → 구간 <b>'+band(e,op2)+'</b>';
+    else if(last!=null&&e.lo!=null)h+=' · '+(kx?'지금(NXT)':liveOK?'지금 추정':'07:45 추정')+' <b class="num">'+sg(last)+'</b> → 구간 '+band(e,last);
+    if(kx&&e.key!=='KOSPI'&&now()>D.t_close+6e4&&ses.length)h+=' · 종가는 KRX 기준입니다(15:40 이후 NXT 애프터마켓 가격은 반영하지 않음)';
+    if(e.approx&&!kx)h+=' · 코스피200 추종가 기준이라 지수와 차이가 있습니다';
+    vt.innerHTML=h;
+  }
+  /* 확대·축소 — PC 마우스 휠(커서 위치 기준), 드래그로 이동, 더블클릭으로 원래대로. 터치 화면은 그대로 둔다 */
+  var zoomGeo=null, fine=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches), drag=null;
+  function setZ(a,b){var w=Math.max(0.08,Math.min(1,b-a)); a=Math.max(0,Math.min(1-w,a)); zA=a; zB=a+w; draw();}
+  function fracAt(ev){var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,g=zoomGeo||{L:34,PW:268};
+    var x=(ev.clientX-r.left)*vb.width/r.width; return Math.max(0,Math.min(1,(x-g.L)/g.PW));}
+  if(fine){
+    svg.addEventListener('wheel',function(ev){ev.preventDefault();
+      var f=fracAt(ev), c=zA+f*(zB-zA), w=(zB-zA)*(ev.deltaY<0?0.8:1.25); setZ(c-f*w,c-f*w+w);},{passive:false});
+    svg.addEventListener('dblclick',function(){setZ(0,1);});
+    svg.addEventListener('pointerdown',function(ev){if(ev.pointerType==='mouse'&&zB-zA<0.999){drag={x:ev.clientX,a:zA,b:zB};try{svg.setPointerCapture(ev.pointerId);}catch(e){}}});
+    svg.addEventListener('pointermove',function(ev){if(!drag)return; var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,
+      d=(ev.clientX-drag.x)*vb.width/r.width/zoomGeo.PW*(drag.b-drag.a); setZ(drag.a-d,drag.b-d);});
+    svg.addEventListener('pointerup',function(){drag=null;});
+  }
+  bindTips(document.getElementById('dayBox'),function(){return tipsNow;},function(b){
+    var e=D.ent[sel];return '<b>'+b.t+'</b><br>'+sg(b.p)+' · '+money(e,e.prev*(1+b.p/100));});
+
+  draw(); tick();
+  if(isToday&&now()<D.t_close+12e5){
+    setInterval(tick,15000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+  }
+})();
+</script>
+</body>
+</html>
