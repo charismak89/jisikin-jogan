@@ -15,13 +15,17 @@
 event_calendar.json(2026-12-08, 일정탭, 일본은행, MSCI 리뷰, 반도체 행사)도 같이 검사한다.
   kind 는 BOJ, MSCI, EVENT. date(현지 날짜), end(있으면 date 이후), title, src(https), unverified(있으면 true/false).
   주간 4주 대조 대상이 아니다(앞으로 28일 목록에 넣지 않는다). 연 1회 채우고, 마지막 일정이 60일 안이면 경고한다.
+  EARN(2026-12-14, 해외 주요종목 실적일, 스펙 docs/specs/2026-12-14-us-earnings.md): ticker 는 earn_watch 목록 안, when 은 amc 또는 bmo,
+  added(넣은 날)는 YYYY-MM-DD. 끝에 '확인할 실적일'(주간 점검이 IR 공지를 찾을 종목), '누락 의심', '늦은 반영'과
+  Finnhub 전환 권고 줄을 낸다. 권고 기준: track_from 뒤 최근 90일에 누락 의심 1건 이상 또는 늦은 반영(발표 3일 전 안에 넣음) 2건 이상.
 """
 import io, json, re, sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 FN = 'macro_events.json'
-XFN, XK = 'event_calendar.json', ('BOJ', 'MSCI', 'EVENT')
+XFN, XK = 'event_calendar.json', ('BOJ', 'MSCI', 'EVENT', 'EARN')
+LATE_DAYS, RECO_DAYS = 3, 90   # 늦은 반영: 발표 3일 전 안에 넣음. 권고는 최근 90일
 ET, KST = ZoneInfo('America/New_York'), ZoneInfo('Asia/Seoul')
 US, KR = ('FOMC', 'CPI', 'JOBS'), ('BOK',)
 D_RE, DT_RE = re.compile(r'\d{4}-\d{2}-\d{2}'), re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}')
@@ -63,10 +67,22 @@ def check_extra(doc):
     """event_calendar.json 검사. 날짜는 모두 현지 date"""
     bad, items = [], doc.get('items')
     if not isinstance(items, list) or not items: return ['%s items 가 비었음' % XFN]
+    watch = (doc.get('earn_watch') or {}).get('items') or []
+    tick = [x.get('ticker') for x in watch if isinstance(x, dict)]
+    if len(tick) != len(watch) or len(set(tick)) != len(tick) or not all(tick): bad.append(XFN + ' earn_watch 종목이 객체가 아니거나 ticker 가 비었거나 겹침')
+    for x in watch:
+        if not isinstance(x, dict): continue
+        m = x.get('months')
+        if m is not None and not (isinstance(m, list) and m and all(isinstance(v, int) and 1 <= v <= 12 for v in m)): bad.append('%s earn_watch %s months 는 1~12 목록 또는 null' % (XFN, x.get('ticker')))
+        if x.get('ir') is not None and not str(x['ir']).startswith('https://'): bad.append('%s earn_watch %s ir 이 https 주소가 아님' % (XFN, x.get('ticker')))
     for i, e in enumerate(items):
         if not isinstance(e, dict): bad.append('%s %d번 항목이 객체가 아님' % (XFN, i + 1)); continue
         w = '%s %d번(%s %s)' % (XFN, i + 1, e.get('kind'), e.get('date'))
-        if e.get('kind') not in XK: bad.append(w + ' kind 가 BOJ, MSCI, EVENT 가 아님'); continue
+        if e.get('kind') not in XK: bad.append(w + ' kind 가 BOJ, MSCI, EVENT, EARN 이 아님'); continue
+        if e['kind'] == 'EARN':
+            if e.get('ticker') not in tick: bad.append(w + ' ticker 가 earn_watch 에 없음')
+            if 'when' in e and e['when'] not in ('amc', 'bmo'): bad.append(w + ' when 은 amc 또는 bmo')
+            if 'added' in e and not (isinstance(e['added'], str) and D_RE.fullmatch(e['added'])): bad.append(w + ' added 형식이 YYYY-MM-DD 가 아님')
         if not e.get('title'): bad.append(w + ' title 없음')
         if not str(e.get('src', '')).startswith('https://'): bad.append(w + ' src 가 https 주소가 아님')
         if 'unverified' in e and not isinstance(e['unverified'], bool): bad.append(w + ' unverified 는 true/false')
@@ -79,6 +95,39 @@ def check_extra(doc):
         except ValueError: bad.append(w + ' date, end 형식이나 순서가 틀림')
     if not bad and [e['date'] for e in items] != sorted(e['date'] for e in items): bad.append(XFN + ' 항목이 날짜순이 아님')
     return bad
+
+def _month(d, n):
+    """d 가 든 달에서 n 달 뒤 1일"""
+    y, m = divmod(d.year * 12 + d.month - 1 + n, 12)
+    return date(y, m + 1, 1)
+
+def earn_report(doc, today):
+    """실적일 점검 → (확인할 종목, 누락 의심, 늦은 반영, 권고 여부). 날짜는 문자열 비교"""
+    ew = doc.get('earn_watch') or {}
+    watch, t0 = ew.get('items') or [], date.fromisoformat(ew.get('track_from') or '2100-01-01')
+    earn = [e for e in doc.get('items') or [] if e.get('kind') == 'EARN']
+    has = lambda t, a, b: any(e.get('ticker') == t and a.isoformat() <= e['date'] < b.isoformat() for e in earn)
+    todo, missed = [], []
+    for x in watch:
+        t, ms = x['ticker'], x.get('months')
+        if not ms:
+            if not any(e.get('ticker') == t and e['date'] >= today.isoformat() for e in earn): todo.append('%s(발표 달 모름)' % t)
+            continue
+        # 지난달, 이번 달, 다음 달 중 발표 달이 있는데 그 석 달 안에 줄이 없으면 확인 대상(그달 초에 내는 종목이 발표 달에 빠지지 않게)
+        ks = (-1, 0, 1) if _month(today, -1) >= _month(t0, 0) else (0, 1)   # track_from 앞 달은 보지 않는다
+        if any(_month(today, k).month in ms for k in ks) and not has(t, _month(today, ks[0]), _month(today, 2)): todo.append(t)
+        # 지난 발표 달: 그 달과 다음 달 안에 줄이 없고, 다음 달까지 끝났으면 누락 의심
+        for k in range(1, 5):
+            m0 = _month(today, -k)
+            if m0.month not in ms or m0 < t0 or _month(m0, 2) > today or (today - _month(m0, 2)).days > RECO_DAYS: continue
+            if not has(t, m0, _month(m0, 2)): missed.append('%s %d월' % (t, m0.month))
+    late = []
+    for e in earn:
+        if not e.get('added') or e['added'] < t0.isoformat() or not 0 <= (today - date.fromisoformat(e['date'])).days <= RECO_DAYS: continue
+        gap = (date.fromisoformat(e['date']) - date.fromisoformat(e['added'])).days
+        if gap < 0: missed.append('%s %s(발표 뒤 넣음)' % (e['ticker'], e['date']))   # 뒤늦게 채운 실적은 90일 동안 누락으로 남긴다
+        elif gap < LATE_DAYS: late.append(e['ticker'] + ' ' + e['date'])
+    return todo, missed, late, bool(missed) or len(late) >= 2
 
 def write(doc):
     for e in doc.get('items') or []:
@@ -101,6 +150,28 @@ def selftest():
     xcases = [([ok], 0), ([dict(ok, kind='ECB')], 1), ([dict(ok, end='2027-01-20')], 1), ([dict(ok, date=20270122)], 1),
               (['문자열'], 1), ([dict(ok, date='2027-02-01'), ok], 1), ([dict(ok, unverified='y')], 1)]
     bad += ['check_extra %r 오류 %d건(기대 %d)' % (it, len(check_extra({'items': it})), n) for it, n in xcases if (len(check_extra({'items': it})) > 0) != (n > 0)]
+    # 실적일(EARN)
+    W = {'track_from': '2026-12-19', 'items': [{'ticker': 'MU', 'name': '마이크론', 'months': [3, 6, 9, 12], 'ir': 'https://x'},
+                                               {'ticker': 'ANT', 'name': '앤트로픽', 'months': None, 'ir': None}]}
+    E = {'kind': 'EARN', 'date': '2027-03-18', 'when': 'amc', 'ticker': 'MU', 'title': 't', 'src': 'https://x', 'added': '2027-03-01'}
+    ecases = [([E], 0), ([dict(E, ticker='NVDA')], 1), ([dict(E, when='pm')], 1), ([dict(E, added='3/1')], 1)]
+    bad += ['EARN 검사 %r 기대 %d' % (it, n) for it, n in ecases if (len(check_extra({'earn_watch': W, 'items': it})) > 0) != (n > 0)]
+    if not check_extra({'earn_watch': {'items': [W['items'][0], W['items'][0]]}, 'items': [E]}): bad.append('earn_watch 겹침을 못 잡음')
+    rcases = [  # (오늘, 줄, 확인할, 누락, 늦음 수, 권고)
+        ('2027-02-10', [], ['MU', 'ANT(발표 달 모름)'], [], 0, False),   # 다음 달이 3월 → 확인할. 12월은 track_from(12/19) 앞이라 누락으로 안 셈               # 다음 달이 3월 → 확인할
+        ('2027-02-10', [E], ['ANT(발표 달 모름)'], [], 0, False),                    # 3월 줄이 있으면 빠짐
+        ('2027-05-02', [], ['MU', 'ANT(발표 달 모름)'], ['MU 3월'], 0, True),                                # 3~4월에 줄 없음 → 누락 의심, 권고
+        ('2027-05-02', [E], ['MU', 'ANT(발표 달 모름)'], [], 0, False),                                      # 3/18 에 17일 전 넣음 → 정상
+        ('2027-03-20', [dict(E, added='2027-03-17')], ['ANT(발표 달 모름)'], [], 1, False),           # 1일 전 → 늦음 1건, 권고 아님
+        ('2027-03-20', [dict(E, added='2027-03-17'), dict(E, date='2027-03-19', added='2027-03-19')], ['ANT(발표 달 모름)'], [], 2, True),
+        ('2027-04-03', [], ['MU', 'ANT(발표 달 모름)'], [], 0, False),             # 3월 발표 달이 지났어도 4월에는 아직 확인 대상(누락은 5월부터)
+        ('2027-04-03', [dict(E, added='2027-03-25')], ['ANT(발표 달 모름)'], ['MU 2027-03-18(발표 뒤 넣음)'], 0, True)]
+    for td, it, want_todo, want_miss, n_late, reco in rcases:
+        got = earn_report({'earn_watch': W, 'items': it}, date.fromisoformat(td))
+        exp = (want_todo, want_miss, n_late, reco)
+        if (got[0], got[1], len(got[2]), got[3]) != exp: bad.append('earn_report %s %r → %r (기대 %r)' % (td, it, (got[0], got[1], len(got[2]), got[3]), exp))
+    g = earn_report({'earn_watch': W, 'items': []}, date(2026, 12, 20))
+    if g[1] or g[3] or 'MU' not in g[0]: bad.append('earn_report track_from 앞 → %r' % (g,))
     print('MACROCHECK TEST ' + ('PASS' if not bad else 'FAIL — ' + '; '.join(bad)))
     return 1 if bad else 0
 
@@ -125,9 +196,14 @@ def main():
         print('경고 — 마지막 일정이 60일 안이다. 다음 해 FOMC, 금통위, CPI, 고용 일정을 채울 것')
     if xdoc is not None:
         xs = xdoc['items']; xl = max(e.get('end') or e['date'] for e in xs)
-        print('%s: %d건(날짜 미확인 %d건), 마지막 %s. 주간 대조 대상 아님' % (XFN, len(xs), sum(1 for e in xs if e.get('unverified')), xl))
+        print('%s: %d건(날짜 미확인 %d건), 마지막 %s. 주간 대조 대상 아님(실적 EARN 제외)' % (XFN, len(xs), sum(1 for e in xs if e.get('unverified')), xl))
         if date.fromisoformat(xl) < date.today() + timedelta(days=60):
             print('경고 — %s 마지막 일정이 60일 안이다. 다음 해 일본은행, MSCI, 행사 일정을 채울 것' % XFN)
+        if xdoc.get('earn_watch'):
+            todo, missed, late, reco = earn_report(xdoc, date.today())
+            print('확인할 실적일: ' + (', '.join(todo) if todo else '없음'))
+            print('누락 의심: %s · 늦은 반영(발표 %d일 전 안): %s' % (', '.join(missed) or '없음', LATE_DAYS, ', '.join(late) or '없음'))
+            if reco: print('권고 — 최근 %d일 실적일 누락 의심 %d건, 늦은 반영 %d건. Finnhub 전환(스펙 docs/specs/2026-12-14-us-earnings.md 부록 B)을 계획 번호로 올릴 것' % (RECO_DAYS, len(missed), len(late)))
     return 0
 
 if __name__ == '__main__':
