@@ -113,15 +113,20 @@ def earn_report(doc, today):
         if not ms:
             if not any(e.get('ticker') == t and e['date'] >= today.isoformat() for e in earn): todo.append('%s(발표 달 모름)' % t)
             continue
-        if (today.month in ms or _month(today, 1).month in ms) and not has(t, _month(today, 0), _month(today, 2)): todo.append(t)
+        # 지난달, 이번 달, 다음 달 중 발표 달이 있는데 그 석 달 안에 줄이 없으면 확인 대상(그달 초에 내는 종목이 발표 달에 빠지지 않게)
+        ks = (-1, 0, 1) if _month(today, -1) >= _month(t0, 0) else (0, 1)   # track_from 앞 달은 보지 않는다
+        if any(_month(today, k).month in ms for k in ks) and not has(t, _month(today, ks[0]), _month(today, 2)): todo.append(t)
         # 지난 발표 달: 그 달과 다음 달 안에 줄이 없고, 다음 달까지 끝났으면 누락 의심
         for k in range(1, 5):
             m0 = _month(today, -k)
             if m0.month not in ms or m0 < t0 or _month(m0, 2) > today or (today - _month(m0, 2)).days > RECO_DAYS: continue
             if not has(t, m0, _month(m0, 2)): missed.append('%s %d월' % (t, m0.month))
-    late = [e['ticker'] + ' ' + e['date'] for e in earn if e.get('added') and e['added'] >= t0.isoformat()
-            and 0 <= (today - date.fromisoformat(e['date'])).days <= RECO_DAYS
-            and (date.fromisoformat(e['date']) - date.fromisoformat(e['added'])).days < LATE_DAYS]
+    late = []
+    for e in earn:
+        if not e.get('added') or e['added'] < t0.isoformat() or not 0 <= (today - date.fromisoformat(e['date'])).days <= RECO_DAYS: continue
+        gap = (date.fromisoformat(e['date']) - date.fromisoformat(e['added'])).days
+        if gap < 0: missed.append('%s %s(발표 뒤 넣음)' % (e['ticker'], e['date']))   # 뒤늦게 채운 실적은 90일 동안 누락으로 남긴다
+        elif gap < LATE_DAYS: late.append(e['ticker'] + ' ' + e['date'])
     return todo, missed, late, bool(missed) or len(late) >= 2
 
 def write(doc):
@@ -153,14 +158,15 @@ def selftest():
     bad += ['EARN 검사 %r 기대 %d' % (it, n) for it, n in ecases if (len(check_extra({'earn_watch': W, 'items': it})) > 0) != (n > 0)]
     if not check_extra({'earn_watch': {'items': [W['items'][0], W['items'][0]]}, 'items': [E]}): bad.append('earn_watch 겹침을 못 잡음')
     rcases = [  # (오늘, 줄, 확인할, 누락, 늦음 수, 권고)
-        ('2027-02-10', [], ['MU', 'ANT(발표 달 모름)'], [], 0, False),               # 다음 달이 3월 → 확인할. 12월은 track_from(12/19) 앞이라 누락으로 안 셈               # 다음 달이 3월 → 확인할
+        ('2027-02-10', [], ['MU', 'ANT(발표 달 모름)'], [], 0, False),   # 다음 달이 3월 → 확인할. 12월은 track_from(12/19) 앞이라 누락으로 안 셈               # 다음 달이 3월 → 확인할
         ('2027-02-10', [E], ['ANT(발표 달 모름)'], [], 0, False),                    # 3월 줄이 있으면 빠짐
         ('2027-05-02', [], ['MU', 'ANT(발표 달 모름)'], ['MU 3월'], 0, True),                                # 3~4월에 줄 없음 → 누락 의심, 권고
         ('2027-05-02', [E], ['MU', 'ANT(발표 달 모름)'], [], 0, False),                                      # 3/18 에 17일 전 넣음 → 정상
         ('2027-03-20', [dict(E, added='2027-03-17')], ['ANT(발표 달 모름)'], [], 1, False),           # 1일 전 → 늦음 1건, 권고 아님
         ('2027-03-20', [dict(E, added='2027-03-17'), dict(E, date='2027-03-19', added='2027-03-19')], ['ANT(발표 달 모름)'], [], 2, True),
-        ('2026-12-20', [], [], [], 0, False)]                                       # track_from 앞 달은 누락으로 안 셈(12월은 확인할에 MU)
-    for td, it, want_todo, want_miss, n_late, reco in rcases[:-1]:
+        ('2027-04-03', [], ['MU', 'ANT(발표 달 모름)'], [], 0, False),             # 3월 발표 달이 지났어도 4월에는 아직 확인 대상(누락은 5월부터)
+        ('2027-04-03', [dict(E, added='2027-03-25')], ['ANT(발표 달 모름)'], ['MU 2027-03-18(발표 뒤 넣음)'], 0, True)]
+    for td, it, want_todo, want_miss, n_late, reco in rcases:
         got = earn_report({'earn_watch': W, 'items': it}, date.fromisoformat(td))
         exp = (want_todo, want_miss, n_late, reco)
         if (got[0], got[1], len(got[2]), got[3]) != exp: bad.append('earn_report %s %r → %r (기대 %r)' % (td, it, (got[0], got[1], len(got[2]), got[3]), exp))
@@ -190,7 +196,7 @@ def main():
         print('경고 — 마지막 일정이 60일 안이다. 다음 해 FOMC, 금통위, CPI, 고용 일정을 채울 것')
     if xdoc is not None:
         xs = xdoc['items']; xl = max(e.get('end') or e['date'] for e in xs)
-        print('%s: %d건(날짜 미확인 %d건), 마지막 %s. 주간 대조 대상 아님' % (XFN, len(xs), sum(1 for e in xs if e.get('unverified')), xl))
+        print('%s: %d건(날짜 미확인 %d건), 마지막 %s. 주간 대조 대상 아님(실적 EARN 제외)' % (XFN, len(xs), sum(1 for e in xs if e.get('unverified')), xl))
         if date.fromisoformat(xl) < date.today() + timedelta(days=60):
             print('경고 — %s 마지막 일정이 60일 안이다. 다음 해 일본은행, MSCI, 행사 일정을 채울 것' % XFN)
         if xdoc.get('earn_watch'):
