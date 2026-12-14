@@ -3,9 +3,12 @@
 //  - 시장 일정: 휴장(holidays.json), 장 시간 변경(market_hours.json), 코스피200 만기(둘째 목요일, 휴장이면 앞 영업일). 회차가 이미 쓰는 파일이다.
 //  - 종목 일정: 중계기 /v1/events(DART 공시: IR 개최, 잠정실적, 배당 기준일과 지급일). 관심 그룹 전체의 국내 종목 + 삼성전자, SK하이닉스.
 //  - 해외 일정(2026-12-08, 7.13 메인 전환, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'): event_calendar.json(일본은행, MSCI 분기 리뷰, 반도체 행사). 공식 페이지로 날짜를 확인 못 한 항목은 '날짜 미확인'. 행사는 흐린 점의 '행사' 분류.
+//  - 해외 실적일(2026-12-14 실험실, 사용자 결정 'IR 공지를 주간 점검이 기록'): event_calendar.json 의 EARN(주요종목 12, 미국 현지 날짜).
+//    amc(장 마감 뒤)는 한국 다음날로 옮긴다. 미니앱에는 넣지 않는다(LAB && !TOSS). 스펙 docs/specs/2026-12-14-us-earnings.md
 //  - 경제 일정(2026-12-07, 7.11 메인 전환, 사용자 결정 "CPI, 고용지표까지 한 번에"): macro_events.json(FOMC, 금통위, 미국 CPI, 고용). 미국 일정은 macrocheck.py 가 채운 한국시간(kst)으로 둔다.
 import { useEffect, useMemo, useState } from 'react'
 import { TOSS, RELAY_OFF } from './toss'
+import { LAB } from './lab'
 import type { DayData } from '../types'
 import { kstDay } from '../lib/fmt'
 import { site } from '../lib/site'
@@ -36,13 +39,20 @@ function macroEvents(j: { items?: Macro[] }): Ev[] {
     return [{ date: at.slice(0, 10), kind: 'ECO' as Kind, title: m.title, time: at.slice(11, 16) || undefined, note: m.note, src: !TOSS && m.src?.startsWith('https://') ? m.src : undefined, name: SRC_L[m.kind] }]
   })
 }
-interface Extra { kind: string; date: string; end?: string; title: string; note?: string; src?: string; unverified?: boolean }
+interface Extra { kind: string; date: string; end?: string; title: string; note?: string; src?: string; unverified?: boolean; when?: string }
 /** event_calendar.json → 일정. 일본은행은 경제, MSCI 는 시장, 행사는 행사 분류. 기간 행사는 첫날에만 '~끝날'로 둔다 */
-const XK: Record<string, [Kind, string]> = { BOJ: ['ECO', '일본은행 일정'], MSCI: ['MKT', 'MSCI 일정'], EVENT: ['EVT', '행사 공식 사이트'] }
+const XK: Record<string, [Kind, string]> = { BOJ: ['ECO', '일본은행 일정'], MSCI: ['MKT', 'MSCI 일정'], EVENT: ['EVT', '행사 공식 사이트'], EARN: ['EARN', '회사 IR'] }
+// 해외 실적(EARN): 미국 장 마감 뒤(amc)는 한국 시각으로 다음날 아침(05~06시)이라 하루 뒤로, 장 시작 전(bmo)은 그날 밤이라 그대로 둔다
+const WHEN: Record<string, string> = { amc: '미국 장 마감 뒤', bmo: '미국 장 시작 전' }
 function extraEvents(j: { items?: Extra[] }): Ev[] {
   return (j.items || []).flatMap((x) => {
     const k = XK[x.kind]
     if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) return []
+    if (x.kind === 'EARN') {
+      if (!LAB || TOSS) return []
+      const note = [x.when && WHEN[x.when], x.note].filter(Boolean).join(', ')
+      return [{ date: x.when === 'amc' ? addDays(x.date, 1) : x.date, kind: k[0], title: x.title, note: note || undefined, src: x.src?.startsWith('https://') ? x.src : undefined, srcL: k[1] }]
+    }
     const end = x.end && x.end > x.date ? `~${+x.end.slice(5, 7)}/${+x.end.slice(8)}` : ''
     const note = [end, x.note, x.unverified ? '날짜 미확인' : ''].filter(Boolean).join(', ')
     return [{ date: x.date, kind: k[0], title: x.title, note: note || undefined, src: !TOSS && x.src?.startsWith('https://') ? x.src : undefined, srcL: k[1] }]

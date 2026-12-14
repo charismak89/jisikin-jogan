@@ -1,7 +1,25 @@
 {
  "_note": "해외 중앙은행, 지수 리뷰, 반도체 행사 일정(2026-12-08, 사용자 결정 '1단계: 만기, MSCI, BOJ, 행사 3개'). 일정탭이 읽는다(2026-12-08 7.13 메인 전환). macro_events.json 과 따로 둔 까닭: 모의투자, 코인 집사가 macro_events.json 을 읽고, 주간 4주 대조(WEEKLY 2-1) 대상이 아니다. 모든 날짜는 현지 날짜(date, 끝나는 날은 end). 공식 페이지에서 날짜를 확인하지 못한 항목은 unverified: true 로 두고 화면에 '날짜 미확인'을 붙인다. 점검은 연 1회(마지막 일정이 60일 안이면 macrocheck.py 가 경고) 또는 사람이 공식 페이지를 볼 때 unverified 를 지운다. 코스피200 만기는 화면이 둘째 목요일 규칙으로 계산하므로 여기 넣지 않는다. 증권사 자료는 출처로 쓰지 않는다(src 는 공식 페이지만).",
+ "_note_earn": "해외 주요종목 실적일(2026-12-14, 사용자 결정 'IR 공지를 주간 점검이 기록, 부족하면 Finnhub 권고'). kind EARN, date 는 미국 현지 날짜(TSM 은 대만 날짜), when 은 amc(장 마감 뒤, 화면은 한국 다음날) 또는 bmo(장 시작 전, 같은 날), 없으면 같은 날. 회사 IR 공지나 회사 보도자료로 확인한 날짜만 넣는다(추정 날짜는 넣지 않는다). added 는 파일에 넣은 날(한국). 지난 실적 줄은 지우지 않는다(누락, 늦은 반영 계산에 쓴다). earn_watch.months 는 회사가 보통 실적을 내는 달(가정, 과거 발표 패턴). macrocheck.py 가 이번 달과 다음 달이 발표 달인데 줄이 없는 종목을 '확인할 실적일'로 낸다. 기준은 docs/specs/2026-12-14-us-earnings.md",
  "checked": "2026-12-08",
+ "earn_watch": {"track_from": "2026-12-19", "items": [
+  {"ticker": "NVDA", "name": "엔비디아", "months": [2, 5, 8, 11], "ir": "https://investor.nvidia.com"},
+  {"ticker": "MU", "name": "마이크론", "months": [3, 6, 9, 12], "ir": "https://investors.micron.com"},
+  {"ticker": "TSM", "name": "TSMC", "months": [1, 4, 7, 10], "ir": "https://investor.tsmc.com"},
+  {"ticker": "AVGO", "name": "브로드컴", "months": [3, 6, 9, 12], "ir": "https://investors.broadcom.com"},
+  {"ticker": "SNDK", "name": "샌디스크", "months": [1, 5, 8, 11], "ir": "https://investor.sandisk.com"},
+  {"ticker": "GOOGL", "name": "알파벳", "months": [1, 4, 7, 10], "ir": "https://abc.xyz/investor/"},
+  {"ticker": "MSFT", "name": "마이크로소프트", "months": [1, 4, 7, 10], "ir": "https://www.microsoft.com/en-us/investor"},
+  {"ticker": "META", "name": "메타", "months": [1, 4, 7, 10], "ir": "https://investor.atmeta.com"},
+  {"ticker": "AMZN", "name": "아마존", "months": [1, 4, 7, 10], "ir": "https://ir.aboutamazon.com"},
+  {"ticker": "CRWV", "name": "코어위브", "months": [2, 5, 8, 11], "ir": "https://investors.coreweave.com"},
+  {"ticker": "ANT", "name": "앤트로픽", "months": null, "ir": null, "note": "2026-11-19 상장. 발표 달과 IR 주소를 첫 실적 공지 때 채운다"},
+  {"ticker": "ORCL", "name": "오라클", "months": [3, 6, 9, 12], "ir": "https://investor.oracle.com"}
+ ]},
  "items": [
+  {"kind": "EARN", "date": "2026-12-09", "when": "amc", "ticker": "AVGO", "title": "브로드컴 실적", "note": "FY26 4분기", "src": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"},
+  {"kind": "EARN", "date": "2026-12-14", "when": "amc", "ticker": "ORCL", "title": "오라클 실적", "note": "FY27 2분기", "src": "https://investor.oracle.com", "added": "2026-12-14"},
+  {"kind": "EARN", "date": "2026-12-17", "when": "amc", "ticker": "MU", "title": "마이크론 실적", "note": "FY27 1분기", "src": "https://investors.micron.com", "added": "2026-12-14"},
   {"kind": "BOJ", "date": "2027-01-22", "title": "일본은행 금리 결정", "note": "1/21~22 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"},
   {"kind": "MSCI", "date": "2027-02-09", "title": "MSCI 분기 리뷰 발표", "note": "3/1 반영", "src": "https://www.msci.com/index-review"},
   {"kind": "EVENT", "date": "2027-02-17", "end": "2027-02-19", "title": "세미콘 코리아 2027", "note": "서울 코엑스", "src": "https://www.semiconkorea.org/"},
