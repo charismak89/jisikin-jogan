@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """아침 회차 감시(2026-12-11, KK 요청 "아침 회차가 안 만들어지면 바로 알게").
 
-평일 아침 GitHub Actions(.github/workflows/morning-check.yml)가 돌린다. 오늘(KST) 회차의
+평일 아침 GitHub Actions(.github/workflows/morning-check.yml)가 돌린다. 마감(08:15 KST)이 지난 가장 최근 영업일 회차의
 day.json 이 main 과 사이트(GitHub Pages, 미니앱이 읽는 주소) 양쪽에 올라왔는지 본다.
 주말과 holidays.json 휴장일은 건너뛴다. 결과를 GITHUB_OUTPUT 의 status(ok, skip, alert)와
 알림 본문 파일로 남기고, 이슈 생성과 실패 표시는 워크플로가 한다. 파일을 고치지 않는다.
@@ -57,10 +57,13 @@ def is_day(x):
         return False
 
 
-def target_day(now):
-    """확인할 회차 날짜. 마감(CUTOFF) 전이면 전날, 아니면 오늘(KST)."""
+def target_day(now, holidays):
+    """확인할 회차 날짜: 마감(CUTOFF)이 지난 가장 최근 영업일(KST). 주말과 holidays.json 휴장일은 건너뛴다.
+    예약이 하루 넘게 늦어 토요일이나 다음 날에 돌아도 빠진 영업일을 본다."""
     d = now.date()
     if now.time() < CUTOFF:
+        d -= datetime.timedelta(days=1)
+    while d.weekday() >= 5 or d.isoformat() in holidays:
         d -= datetime.timedelta(days=1)
     return d.isoformat()
 
@@ -78,17 +81,21 @@ def main():
     ap.add_argument('--body', default=os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'morning_alert.md'), help='알림 본문을 쓸 파일')
     a = ap.parse_args()
 
-    now = datetime.datetime.fromisoformat(a.now).replace(tzinfo=KST) if a.now else datetime.datetime.now(KST)
-    day = a.date or target_day(now)
-    print('[morning_check] 실행 시각 %s KST, 확인할 회차 %s' % (now.strftime('%Y-%m-%d %H:%M'), day))
-    d = datetime.date.fromisoformat(day)
     status, lines = 'ok', []
-
     try:
         holidays = json.load(open(a.holidays, encoding='utf-8'))
     except Exception as e:
         holidays = {}
         lines.append('- holidays.json 을 못 읽어 휴장일 판단 없이 확인함(%s)' % e)
+
+    if a.now:
+        now = datetime.datetime.fromisoformat(a.now)
+        now = now.astimezone(KST) if now.tzinfo else now.replace(tzinfo=KST)
+    else:
+        now = datetime.datetime.now(KST)
+    day = a.date or target_day(now, holidays)
+    print('[morning_check] 실행 시각 %s KST, 확인할 회차 %s' % (now.strftime('%Y-%m-%d %H:%M'), day))
+    d = datetime.date.fromisoformat(day)
 
     if d.weekday() >= 5:
         status, msg = 'skip', '%s 주말, 확인 생략' % day
@@ -119,7 +126,7 @@ def main():
                 elif any(b.startswith('claude/publish-') for b in br):
                     why = '회차는 통과했지만 main push 가 거부돼 publish 브랜치에 있습니다. 그 브랜치 PR 을 머지하면 됩니다.'
                 else:
-                    why = '오늘 회차 브랜치가 없습니다. 07:45 루틴이 돌지 않았거나 중간에 멈췄습니다(사용량 한도, 루틴 꺼짐 등). 관리 세션에서 list_triggers 로 last_run 을 보고, 필요하면 회차를 다시 돌립니다.'
+                    why = '그 날짜(%s) 회차 브랜치가 없습니다. 07:45 루틴이 돌지 않았거나 중간에 멈췄습니다(사용량 한도, 루틴 꺼짐 등). 관리 세션에서 list_triggers 로 last_run 을 보고, 필요하면 회차를 다시 돌립니다.' % day
                 lines.append('- 그 날짜 회차 브랜치: %s' % (', '.join(br) or '없음'))
             else:
                 why = 'main 에는 올라갔지만 사이트에 아직 반영되지 않았습니다. GitHub Pages 배포(Actions 의 pages build and deployment)를 확인합니다.'
