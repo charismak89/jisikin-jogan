@@ -1,147 +1,147 @@
 {
  "schema": 1,
  "ok": true,
- "issue_date": "2026-12-16",
- "date": "2026-12-15",
- "fetched_at": "2026-12-16T07:45:59+09:00",
+ "issue_date": "2026-12-17",
+ "date": "2026-12-16",
+ "fetched_at": "2026-12-17T07:45:50+09:00",
  "prices": {
   "KOSPI": {
-   "close": 5010.04,
-   "open": 5105.12,
-   "open_date": "2026-12-15",
-   "high": 5105.4,
-   "low": 4899.99,
+   "close": 5039.69,
+   "open": 4883.31,
+   "open_date": "2026-12-16",
+   "high": 5079.62,
+   "low": 4862.12,
    "src": "toss-index"
   },
   "KOSDAQ": {
-   "close": 740.52,
-   "open": 735.38,
-   "open_date": "2026-12-15",
-   "high": 740.66,
-   "low": 715.98,
+   "close": 732.52,
+   "open": 731.76,
+   "open_date": "2026-12-16",
+   "high": 736.87,
+   "low": 723.65,
    "src": "toss-index"
   },
   "005930": {
-   "close": 171700.0,
-   "open": 174500.0,
-   "open_date": "2026-12-15",
-   "high": 176400.0,
-   "low": 169400.0,
+   "close": 174000.0,
+   "open": 167500.0,
+   "open_date": "2026-12-16",
+   "high": 175100.0,
+   "low": 166700.0,
    "src": "krx-1m",
    "complete": true
   },
   "000660": {
-   "close": 1155000.0,
-   "open": 1181000.0,
-   "open_date": "2026-12-15",
-   "high": 1192000.0,
-   "low": 1115000.0,
+   "close": 1176000.0,
+   "open": 1110000.0,
+   "open_date": "2026-12-16",
+   "high": 1199000.0,
+   "low": 1101000.0,
    "src": "krx-1m",
    "complete": true
   },
   "0167A0": {
-   "close": 11755.0,
-   "open": 11910.0,
-   "open_date": "2026-12-15",
-   "high": 11935.0,
-   "low": 11410.0,
+   "close": 12050.0,
+   "open": 11405.0,
+   "open_date": "2026-12-16",
+   "high": 12190.0,
+   "low": 11285.0,
    "src": "krx-1m",
    "complete": false
   },
   "442580": {
-   "close": 66555.0,
-   "open": 67010.0,
-   "open_date": "2026-12-15",
-   "high": 67020.0,
-   "low": 65200.0,
+   "close": 67550.0,
+   "open": 64810.0,
+   "open_date": "2026-12-16",
+   "high": 68050.0,
+   "low": 64265.0,
    "src": "krx-1m",
    "complete": false
   },
   "NVDA": {
-   "close": 119.13,
-   "date": "2026-12-15",
+   "close": 123.28,
+   "date": "2026-12-16",
    "src": "toss-1d"
   },
   "MU": {
-   "close": 743.75,
-   "date": "2026-12-15",
+   "close": 800.45,
+   "date": "2026-12-16",
    "src": "toss-1d"
   },
   "EWY": {
-   "close": 119.32,
-   "date": "2026-12-15",
+   "close": 123.53,
+   "date": "2026-12-16",
    "src": "toss-1d"
   },
   "SKHY": {
-   "close": 117.45,
-   "date": "2026-12-15",
+   "close": 128.29,
+   "date": "2026-12-16",
    "src": "toss-1d"
   },
   "USDKRW": {
-   "close": 1344.55,
-   "asof": "2026-12-15T15:29",
+   "close": 1349.8,
+   "asof": "2026-12-16T15:30",
    "src": "toss-fx-1530",
    "approx": true
   },
   "K200N": {
-   "close": 748.15,
-   "pct_screen": -1.59,
-   "asof": "12/16 06:00",
+   "close": 791.25,
+   "pct_screen": 3.37,
+   "asof": "12/17 06:00",
    "src": "kis-night",
    "code": "A01703",
    "name": "F 202703"
   },
   "K200F": {
-   "close": 760.2,
+   "close": 765.45,
    "src": "kis-day"
   }
  },
  "errors": [],
  "ref": {
   "TSM": {
-   "close": 317.41,
-   "date": "2026-12-15",
-   "prev_close": 323.2,
-   "pct": -1.79,
+   "close": 333.4,
+   "date": "2026-12-16",
+   "prev_close": 317.41,
+   "pct": 5.04,
    "src": "toss-1d"
   },
   "DRAM": {
-   "close": 38.47,
-   "date": "2026-12-15",
-   "prev_close": 39.39,
-   "pct": -2.34,
+   "close": 41.41,
+   "date": "2026-12-16",
+   "prev_close": 38.5,
+   "pct": 7.56,
    "src": "toss-1d"
   },
   "ANT": {
-   "close": 129.22,
-   "date": "2026-12-15",
-   "prev_close": 123.21,
-   "pct": 4.88,
+   "close": 131.4,
+   "date": "2026-12-16",
+   "prev_close": 129.22,
+   "pct": 1.69,
    "src": "toss-1d"
   }
  },
  "flow": {
-  "foreign": -30683,
-  "inst": 3423,
-  "retail": 19561,
-  "other": 7699,
-  "updatedAt": "2026-12-15T20:06:03.000+09:00",
+  "foreign": -8017,
+  "inst": 2305,
+  "retail": -3626,
+  "other": 9337,
+  "updatedAt": "2026-12-16T20:06:03.000+09:00",
   "final": true
  },
  "stock_flow": {
   "005930": {
-   "foreign": -4620120,
-   "inst": 1108293,
-   "retail": 3852149,
-   "other": -454906,
-   "updatedAt": "2026-12-16T06:50:04.000+09:00"
+   "foreign": -1030249,
+   "inst": 720203,
+   "retail": 322550,
+   "other": -9508,
+   "updatedAt": "2026-12-17T06:50:04.000+09:00"
   },
   "000660": {
-   "foreign": -787434,
-   "inst": -181901,
-   "retail": 266985,
-   "other": 699615,
-   "updatedAt": "2026-12-16T06:50:12.000+09:00"
+   "foreign": -255951,
+   "inst": -129904,
+   "retail": -367733,
+   "other": 753374,
+   "updatedAt": "2026-12-17T06:50:12.000+09:00"
   }
  },
  "hours": {
@@ -152,20 +152,10 @@
   "src": "toss-calendar"
  },
  "calendar": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "errors": [],
   "kr": {
    "previousBusinessDay": {
-    "date": "2026-12-15",
-    "open": true,
-    "hours": {
-     "open": "09:00",
-     "close": "15:30",
-     "auction": "15:20",
-     "pre": true
-    }
-   },
-   "today": {
     "date": "2026-12-16",
     "open": true,
     "hours": {
@@ -175,8 +165,18 @@
      "pre": true
     }
    },
-   "nextBusinessDay": {
+   "today": {
     "date": "2026-12-17",
+    "open": true,
+    "hours": {
+     "open": "09:00",
+     "close": "15:30",
+     "auction": "15:20",
+     "pre": true
+    }
+   },
+   "nextBusinessDay": {
+    "date": "2026-12-18",
     "open": true,
     "hours": {
      "open": "09:00",
@@ -188,15 +188,15 @@
   },
   "us": {
    "previousBusinessDay": {
-    "date": "2026-12-15",
-    "open": true
-   },
-   "today": {
     "date": "2026-12-16",
     "open": true
    },
-   "nextBusinessDay": {
+   "today": {
     "date": "2026-12-17",
+    "open": true
+   },
+   "nextBusinessDay": {
+    "date": "2026-12-18",
     "open": true
    }
   }

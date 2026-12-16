@@ -1,86 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-16",
- "fetched_at": "2026-12-16T07:46:00+09:00",
- "from": "12/15 15:30",
- "to": "12/16 07:45",
+ "issue_date": "2026-12-17",
+ "fetched_at": "2026-12-17T07:45:51+09:00",
+ "from": "12/16 15:30",
+ "to": "12/17 07:45",
  "items": [
   {
-   "at": "12/15 15:55",
-   "ms": 1797317700000,
-   "t": "코스피, 5000선 ‘턱걸이’ 마감...삼성전자 2%, SK하이닉스 3% 하락",
-   "src": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZExvdDZZaVRIR1FjSm9TVU0wdzU0M2NmWXFjQkZlRTdtdXJGR1pib3B4ZDBfa001SS15YTNCaGxoWjhBS0RqWXVzbFBXR1UwdXlnOFlUdGdiLVRZbDh1VTZ5SXZ5SklwN3hOcXZxeDRwSkJRQ2hKdkpXU1dBR3hYczVqdF9xZmtF0gGcAUFVX3lxTE5Ja2wxbHFQMjRPMlVHMmU1TWlLYUF2OXVqeDU4WEdiVjFJYkZib0pDNFdoYWlYRGNqY2dCTUthOWpubUpaNTZlTTNpZUd4bE03cERNdDZiN1oteC1faWMyOGU5VzVsYTUyd25UZWg1bngyeVYzYUdkdWt3N0NMZjlna19xdmo1aTZCNUVRZGVnVkk3MXhxNlUwT0lvYQ?oc=5"
-  },
-  {
-   "at": "12/15 18:11",
-   "ms": 1797325887000,
-   "t": "LG이노텍, 반도체 기판에 3조 ‘통 큰 투자’…AI 가속기·서버 시장 공략",
-   "src": "대한경제",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBnZDA4TzNjZDdfTG1zR2FKeFBhQWp1ZEJUa1dCb2t0U2JtSGxidEc0X295TzFfLTNLV2twT0tIR1AzeEJmRkRvbXZyWE1fbFE4amNiSHZuTjVueFVuZkl1eENFX1BMZWR6SWwxMGdtaS1rellz?oc=5"
-  },
-  {
-   "at": "12/15 20:28",
-   "ms": 1797334080000,
-   "t": "SK하이닉스 일본에 반도체 공장 짓나…“확정된 사항 없어”",
-   "src": "경향신문",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VTWJuS2tsaVdYaVZsZi1yQWcyY21Jd1pHWUU0azlMVHBabmNTX3RnU3RJMDVvS2hvY21FNC1oNFB2LXZUZV8tT0pKOXhWUDc1di13a1FVaWYxZ9IBX0FVX3lxTE1Pb0Rob3FjUEQwRHFtYy02SzVhbnBWUHE2MzdKaVRfcHFTbkluYUxkNDNxUnlyUTJ5bVZoMWVnRFNUbVBwYlNyU1VGNVR3bldJLXlWaU9XYkwxMDRIVUNN?oc=5"
-  },
-  {
-   "at": "12/15 21:31",
-   "ms": 1797337915000,
-   "t": "SEMI, 올해 반도체 장비 시장 35% 성장 전망…D램 장비 65%↑",
-   "src": "디일렉",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ENm9yazNpZDBYUUZSRTlhb0NrRkVDQ2RhWGFvZU1tbGVsVGpibG5GcEJSSnRTeWFqX3p2MlUyOUVlQlN5T1JKNTkwZTdjZFRCWFdkaXM1aW85QUFtNThnLXhfT3lEQQ?oc=5"
-  },
-  {
-   "at": "12/15 23:38",
-   "ms": 1797345534000,
-   "t": "[속보] 뉴욕증시, AI 투자심리 회복에 상승 출발…나스닥 0.9%↑",
+   "at": "12/16 15:44",
+   "ms": 1797403495000,
+   "t": "삼성전자·SK하이닉스, AI 우려 딛고 동반 1%대 반등[핫스탁](종합)",
    "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCUGFTaXd0SFVOb3NmTnFqdi1xcEt1T2lUWU5ZRnd1TzI4dVlFYUJWS0hRb2NlREl2NWsxUjRodWZjNElhOVNQT2FGTzM0Tkx4X1hvYTQzNUFOdEd5MDdNMdIBeEFVX3lxTE1EWVRKM2pwOGdHemlGNlRacW5taXAtVGNPWFFldmFxWmZtY05LRlFnREN0a0EteElHQ2lYbTN0b3pKX0RWMTFTVExzQVNVV2JfMGM5czF1dFlxUjdKeGRCYWFialhQWFlBeHdBaGFsQ1ppdUtmcHJvdw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5aWnZhRmpJc2l4REU0T3Z6dkdQTzNDLXVnQ0hhbmlPd1pyNmNIZFo5YmpYTGRrV0oxaU4tTDIyM2JoalZQcmdaQzBFRi1VSlM1RExOd1JSN0NyX2k1MFl6V9IBeEFVX3lxTE9fekIzZ1NIM1Q5YVlvMkNIUm1kSjNYS1A1VkJhSWdGb1dPMHhDNk9kNTRrbzg4bXRWbG9oYUtYejQxUkxQNFBWaWRkbXluLU9ESXRadGszX0pNcUc0YUxpRWkxd0JNUDdabDAybHZMREhWMWtSbVAwTw?oc=5"
   },
   {
-   "at": "12/16 00:02",
-   "ms": 1797346920000,
-   "t": "AI규제·美 물가 경계 속 외국인 1.3조 '팔자'…코스피 5000 밑으로",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vVUdDcE1xRmdKWXpKR3pCQVRtdmdFV0NoeVk5MGJDeW5xQmFKeko4cHowTUlCM1ptNnl1STM4dDZYN3pJZDVzR2FWa1hZOXRFcDlkamUyQ0l6ZmVtZVJIUnFPQTVQckk20gFuQVVfeXFMT1JFNVdXTlhWR295YkpnSl9nVHdKX0ttRmFiN0tCZ0pBeU95d3drUExnSGxrY1lyUGpEeWtmdXplaWp1TmVvWHNndXNnaG91bEVVM2o1U0NFSE9XcFFmUEszZnZhOHo4TnkxTHFtQVE?oc=5"
+   "at": "12/16 18:20",
+   "ms": 1797412811000,
+   "t": "TSMC, '삼성 안방' 텍사스에 반도체공장 짓는다",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9BMkpiZUVMZHNLN0hjbVB5aFpCbnJSUUR6QVBJLUlQWGhHR1ppZzZtaVF1bEZWMTY3VmJhR21JSk5sNjlKVkNHV3B3OEx3Wk1PNlBnSF93Wm4xdw?oc=5"
   },
   {
-   "at": "12/16 03:03",
-   "ms": 1797357801000,
-   "t": "엔비디아 19개월 만 최저가, 은행주도 털썩...S&P 7000선 붕괴[뉴욕마감]",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9QQ2R1WHZzSjVVVWR2WXdDSF91aktiRng4My1YZlZqU0d0bG9RVjBoQlR6VXZuTFIzTnJUOXIzRm14M0E4ZXV6aFR6cGdJSmp2Nnk4ZjF4bjlzeEJkQXVIeUROVVdQbi1m0gFuQVVfeXFMTmhjOFBWTy1WWF9Bam55dVY3dUhQMm92LWpKZjhhNmd4U2ZVSmc4UlBSNjAtRFBNN2VEM2NjOVFHajJ1Zmg2SHh1Rm5jSFVjUmx1UHVZX2RtNGNLT2llQkd5NDRnR2xZN3ZXSHQ0a0E?oc=5"
+   "at": "12/16 21:19",
+   "ms": 1797423562000,
+   "t": "美 뉴욕주 검찰도 엔비디아 조사…젠슨 황 혼외관계 의혹 확대",
+   "src": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBScVFjTlhpSTJrQ1RoVVVVSGl6QmtzTTJCb2tjMFhHQ01tRjlqdjRIS0JGMzFFOEJQN0RjRzFMcnl5M3AzbzRTdjcyTzZxRHk3ZThCcFltZ25Pd9IBWEFVX3lxTFB5eVJnekZZaVk2VUx3VDFEcDZ2dHhBLVlPdV9MSmd1UEtjR3pQYmh2TzNZMEJUVHl1NmFpRDZJNklqYjl5aFpTTGtxVzlIa2FkYXBkX25aZWE?oc=5"
   },
   {
-   "at": "12/16 04:18",
-   "ms": 1797362320000,
-   "t": "[마이애미 G20]시진핑·네덜란드 총리 회동…\"무역·반도체 논의\"",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5FdzBzQXJEZ0NKYjhCZHotMTQtWTVrMTUwNnlYb0Z0VjVlQjU4WTd6SlBfS0pkZ1dNdW1EOXg1dm1aaWh0LWpJaXFUVWdibGI0YjlQX1I2cWZaSEVyUlRKb9IBeEFVX3lxTFBhbXA1WENjUFYzODNrd2hQcUh2a202SlBTc1JEMV9xekhkc3gtSTBHamxRbzNINGpHTEd0OFJFSVNsNWMyUnFmSl82YWlwQ29aYXN3MWQ1eGZoZjVFZml0a09fbEhHVlY4dFVqd3dLdVV4LWl4NF91cQ?oc=5"
+   "at": "12/16 21:42",
+   "ms": 1797424956000,
+   "t": "美 뉴욕주 검찰도 엔비디아 조사…이사회·경영진 겨냥",
+   "src": "이데일리",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNkNaVFV0dTNEQ0N6N3RMV2hzdXFpRlFMUzZETU82R1dsZEZWazdDTTlXSV9YdkpPUmgwUWNLMmJjMUlURktRRXppOE5GTEZoTUl5MUZJQzNBanI2X0RsSDNra0NUenFpU0xORHdQTGpMZFJXaFdnanY1TzctSjlGWQ?oc=5"
   },
   {
-   "at": "12/16 06:30",
-   "ms": 1797370206000,
-   "t": "다우 1.62%↓·나스닥 올해 상승분 반납…엔비디아 고점 대비 반토막[뉴욕마감]",
+   "at": "12/16 23:34",
+   "ms": 1797431640000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...트럼프 中 반도체 수출 확대 시사에 동반 강세",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE11bzFvNXRhUC1aRmc5QWhpR0lDR3N5d3VCZkF5eWtOZlpOakFpVUpYaDhxU1Q4SUZrNXJCOWxHZlZMU1d4UmtUZUo3LTVxQWxFcmJwc2Mxdy1TRmFZ?oc=5"
+  },
+  {
+   "at": "12/16 23:41",
+   "ms": 1797432108000,
+   "t": "[뉴욕개장] AI 관련주 강세에 상승 출발…나스닥 1.05%↑",
    "src": "뉴스1",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4UEo5SW9LR3FMMlh4ZXhDOEVhM0hYZnNUTzRtZzc5S2tLUm0zVEIxTTZESWZyZERyMWNycHpWc1VaZjBZd2huMzctQVJqQllrQW54V1RVY1l3T3VJRzR6dTZGUGlNQkk?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhaXUyVVF1RGVIcHlMbm5IdDhLSzVJZVM0aWVkX0dscWoySG5Ydm1sOFgxWFltWWF2OGFvVmI5V09zZU5rZVRyUjhkUGtma2luTjd1dGZYakg?oc=5"
   },
   {
-   "at": "12/16 07:14",
-   "ms": 1797372864000,
-   "t": "다우·나스닥 올해 상승분 반납…긴축ㆍAI투자 우려[뉴욕마감]",
-   "src": "MTN 머니투데이방송",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5CNkV1NUJ2Z2RpZER3VFFJejJzOTBHZU5PMUFleFFiQXBlZW84cFp2NUVhVFVPR01MQWlqU1FoOUxVRTE3a2NuUnFzTWx2end0bTladnhZa3ltWG96NWJr?oc=5"
+   "at": "12/17 02:07",
+   "ms": 1797440866000,
+   "t": "삼성, 美에 'AI 반도체 턴키' 거점 구축…메모리 생산은 언급 안 했다",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUNHYyTmdZWmE5eTBPRURGMkpJc1VOWXF5eTR1ZmYtaHNBZ08zU0hDWEhJWEh3RUlBQ1J4ZHJ6dl9hWWVFblR5NmhnLThVNTRSOTNuUE1yQ1Q0dw?oc=5"
+  },
+  {
+   "at": "12/17 03:55",
+   "ms": 1797447310000,
+   "t": "삼성전자, 美 투자 180조원으로 확대…TSMC와 '텍사스 대전'",
+   "src": "이데일리",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdUpwSUN1dk5uZGkxZkV2SmNVQVJvQjZqcVpyeUhmdjdIbmgyOTQ2b0pFLTJyano3d2FJMmh6S1ZjYWpybERZWGk4QVZKek8xWGFiRERfamJCcFBmcURoZE1TRHBHSkZtZjMyREZRRGp3ZFRtX3dwZU9WdjcwUi1Hcw?oc=5"
+  },
+  {
+   "at": "12/17 07:22",
+   "ms": 1797459732000,
+   "t": "[뉴욕증시 마감] 반도체株 겹호재에 일제히 상승…나스닥 1.48%↑",
+   "src": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1IVEc5MFNuNVgyckZkemFrRXFRRVhfcUowX29fZjh2M1gyREN0SjQxQ25RRkZQbWV5d3VqSXVJaFNkdkFnckZJQ09GSUpFZ0dfU2k1bmRyWTV4QdIBWEFVX3lxTE1Wbzk5QjVtNFl5LUJQeUc1VWJhWUdrRFBmMVBGZlZWZzU5Y2d0MWNWRHg3N0dEUE10RUZGM0V6LXBWTFMyaEwxLVNqQlVBZEJYUGdPSTM5clA?oc=5"
+  },
+  {
+   "at": "12/17 07:31",
+   "ms": 1797460260000,
+   "t": "애플·마이크론 85억달러 계약에 반도체주 반등… 나스닥 1.5% 올라",
+   "src": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTmFnNGg3Q2FvbUZha2tyTmlIWEczSGVCeFBvUkFEUFRFUVVkV29uQ2l2OWZYUHNBMmRHODdmaExCcnJTdGpxNTg0eGhneC1BR2o2TDdPd3VOUk5TUFNpVkVILWhwdVMwbWYwTnYtV1VNNkxYamo0aldRdURHdG9lV0dQNGlUMWxn?oc=5"
   }
  ],
- "errors": [
-  "삼성전자 when:1d HTTP Error 429: Too Many Requests",
-  "SK하이닉스 when:1d HTTP Error 429: Too Many Requests",
-  "엔비디아 when:1d HTTP Error 429: Too Many Requests"
- ],
- "pool": 241,
+ "errors": [],
+ "pool": 399,
  "ok": true
 }
