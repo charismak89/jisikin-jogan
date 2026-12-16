@@ -1,5 +1,6 @@
 name: morning-check
 # 아침 회차 감시(2026-12-11). 평일 08:20 KST 에 오늘 회차의 day.json 이 main 과 사이트에 있는지 본다.
+# 예약이 늦어 08:15 KST 전에 돌면 전날 회차를 본다(2026-12-16, 새벽 실행 거짓 경보 #196).
 # 없으면 이슈(라벨 morning-alert)를 열고 실행을 실패로 표시한다. 이슈 알림과 실패 메일이 KK 에게 간다.
 # 정상인 날은 열린 morning-alert 이슈를 닫는다. 회차 파일은 고치지 않는다(읽기만).
 on:
@@ -23,7 +24,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: 오늘 회차 확인
+      - name: 회차 확인
         id: c
         run: python3 scripts/morning_check.py --body "$RUNNER_TEMP/morning_alert.md" ${{ inputs.force_alert && '--force-alert' || '' }}
       - name: 알림 이슈 열기
