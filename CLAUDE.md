@@ -73,9 +73,11 @@
 ## 위임 규칙
 - 급한 일, 몇 번이면 끝나는 작은 일, 결정과 원본 수정은 메인이 직접 한다.
 - 여러 파일을 뒤져 위치를 찾는 일은 finder에게 맡긴다.
-- 코드 수정이 끝나면 PR 을 열기 전에 reviewer에게 검수를 맡기고, [반드시 수정] 항목을 고친 뒤 나에게 보고한다. 커밋과 브랜치 push 는 검수 전에 해도 된다(클라우드 환경의 Stop hook 이 커밋을 요구한다). reviewer 는 `origin/main...HEAD` 와 `HEAD` 를 둘 다 본다.
+- 코드 수정이 끝나면 PR 을 열기 전에 reviewer에게 검수를 맡기고, [반드시 수정] 항목을 고친 뒤 나에게 보고한다. reviewer 는 작업 맥락 없이 새로 띄우는 적대적 리뷰어다. 위임 메시지에 "잘 됐다", "확인했다" 같은 자기 평가는 넣지 않는다. 바꾼 내용, `spec:` 경로, 내 결정, 시험 실행 명령과 출력은 넣는다. 찾은 문제와 처리 결과는 PR 본문과 나에게 하는 보고에 같이 쓴다. 커밋과 브랜치 push 는 검수 전에 해도 된다(클라우드 환경의 Stop hook 이 커밋을 요구한다). reviewer 는 `origin/main...HEAD` 와 `HEAD` 를 둘 다 본다.
 - 회차 경로(`fetch_*.py`, `score.py`, `render.py`, `datacheck.py`, `analyze.py`, `sources.json`, `calibration.json`, `RUNBOOK.md`, `WEEKLY.md`)를 바꾼 PR 은 머지 전에 routine-reviewer 로도 검토한다.
 - 미니앱 화면 문구(`web/src/labs/`, `web/toss.html`), 콘솔 등록 문구(`docs/appintoss/store.md`), `docs/appintoss/policy.md` 를 바꾼 PR 은 머지 전에 policy-reviewer 로도 검토하고 `policy-reviewer:` 줄을 남긴다. 콘솔 문구는 store.md 를 먼저 고치고 머지한 뒤 내가 콘솔에 옮긴다. 반려 사유가 오면 policy.md 를 고친다.
+- 위험 큰 PR 은 보고 때 다른 모델(코덱스, GPT) 교차 리뷰를 나에게 제안한다. 위험 큰 PR 은 메인 전환 PR(화면이 사용자에게 처음 나가는 PR), 광고나 결제, 이벤트 기록(`web/src/labs/toss.ts`), 배포 경로(`.github/workflows/`, `publish.py`, `scripts/pr_merge.sh`, `relay/`)를 바꾼 PR 이다. 내가 diff 를 직접 붙여 넣어 돌리는 방식이고, Claude 는 다른 모델을 부르지 않는다. 머지는 위 "PR 머지"대로 하고, 교차 리뷰에서 나온 문제는 후속 PR 로 고친다. 내가 머지 전에 보겠다고 하면 그 PR 만 멈춘다. 내가 자리를 비웠으면 HANDOFF.md 아침 보고의 "내가 정할 것"에 적는다.
+- reviewer 도 Claude 라 놓치는 지점이 겹칠 수 있다. reviewer 통과를 "검증 완료"로 보고하지 않는다. 보고는 위 "세션 마무리"대로 확인한 것과 확인 안 함을 나눠 쓴다.
 - PR 본문에 `reviewer: 반드시 수정 n건(고침), 권장 n건(반영 n)` 한 줄을 남긴다. 회차 경로는 `routine-reviewer:` 줄도 남긴다. 문서만 바꾼 PR 은 `reviewer: 해당 없음(문서)`.
 - 스펙이 있는 작업은 구현이 끝나면 스펙 7장(구현 결과)과 상태를 채워 같은 PR 에 넣는다. PR 본문에 `spec: docs/specs/<파일>` 한 줄을 남긴다. 스펙 없이 한 작은 수정은 `spec: 해당 없음`.
 - 서브에이전트 결과 중 핵심 1~2개는 메인이 직접 확인한다.
