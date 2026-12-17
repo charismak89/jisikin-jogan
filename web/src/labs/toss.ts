@@ -23,7 +23,8 @@ export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alar
 // 아침 알림(2026-12-11, 스펙 docs/specs/2026-12-11-toss-morning-alarm.md). 출시 여부는 12/17 전후 수치를 보고 KK가 정한다.
 // ALARM_CODE: 콘솔 '푸시알림'의 발송 코드. 2026-12-17 KK가 콘솔에 등록하고 알려 준 값이다(정기 발송, 평일 08:10, 12/30 종료).
 // 비우면 아침 알림 카드가 어느 빌드에도 나오지 않는다.
-//   켜는 순서: 콘솔에서 알림 동의문과 정기 발송 요청을 만들고 문구 검수 승인 → 이 값에 발송 코드를 넣는 PR → toss-deploy → 검토 요청.
+//   켜는 순서: 콘솔에서 알림 동의문과 정기 발송 요청을 만들어 검수 요청 → 이 값에 발송 코드를 넣는 PR → (가능하면 검수 승인 뒤) toss-deploy → 검토 요청.
+//   검수 승인 전에 다른 까닭으로 toss-deploy 하거나, 반려되거나, 12/30 캠페인을 늘리지 않으면 이 값을 비운다.
 // ALARM_TIME: 카드 문구에 쓰는 시각. 콘솔 정기 발송 시각과 반드시 같게 둔다(docs/appintoss/store.md '아침 알림').
 export const ALARM_CODE: string = 'premarket-3min-push'
 export const ALARM_TIME = '8시 10분'
