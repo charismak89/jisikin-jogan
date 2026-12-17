@@ -75,12 +75,13 @@ export function ShareCard() {
           <span className="text-caption1 text-fg-2">아침에 바로 열 수 있어요</span>
         </button>
       </div>
-      {/* 2026-12-12 KK QR 테스트: 문장 아래 빈 공간이 커서 닫기가 떠 보였다. 아래 안쪽 여백을 줄이고 닫기를 문장 바로 아래에 붙였다(누르는 영역 44px 은 유지, -mr 로 글자 끝을 문장 끝에 맞춤) */}
-      <div id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 pb-1 pt-3">
+      {/* 2026-12-12 KK QR 테스트: 문장 아래 빈 공간이 커서 닫기가 떠 보였다. 아래 안쪽 여백을 줄이고 닫기를 문장 바로 아래에 붙였다(누르는 영역 44px 은 유지, -mr 로 글자 끝을 문장 끝에 맞춤).
+          2026-12-17(12/12 QR 화면에서 미룬 손질): 닫기 아래가 아직 넓었다. 44px 단추 안 아래쪽 빈칸이 테두리 안에 다 들어가서다. 안쪽 아래 여백을 없애고 단추 줄을 -mb-1 로 내려 단추 아래 4px 이 테두리 밖으로 나가게 했다(누르는 영역은 그대로) */}
+      <div id="home-guide" hidden={!guide} className="mt-3 rounded-md border border-line px-3 pb-0 pt-3">
         <p className="text-caption1 leading-relaxed text-fg">
           위쪽 더보기(⋯)에서 '휴대폰 홈 화면에 추가'를 누르세요. 앱 이름 옆 집 모양은 첫 화면으로 가는 버튼이에요.
         </p>
-        <div className="-mr-2 flex justify-end">
+        <div className="-mb-1 -mr-2 flex justify-end">
           <button type="button" onClick={() => { setGuide(false); document.getElementById('home-guide-btn')?.focus() }} className="min-h-touch rounded-md px-2 text-caption1 font-bold text-fg-2 hover:bg-fill">닫기</button>
         </div>
       </div>
