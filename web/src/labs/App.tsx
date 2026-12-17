@@ -193,7 +193,7 @@ export default function App() {
                   <ScoreLine data={data} />
                   {live && <NowCard data={data} live={live} feed={feed} />}
                   <Summary data={data} onBrief={() => go('brief')} />
-                  {/* 아침 알림(2026-12-11): 미니앱 빌드에서 ALARM_CODE 를 넣었을 때만 보인다. 지금은 비어 있어 어느 빌드에도 없다 */}
+                  {/* 아침 알림(2026-12-11): 미니앱 빌드에서 ALARM_CODE 가 있을 때만 보인다(12/17 채움, 웹 빌드에는 없음) */}
                   {TOSS && !!ALARM_CODE && <TossAlarm />}
                 </div>
                 <div className="space-y-4">

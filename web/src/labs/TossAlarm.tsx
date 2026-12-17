@@ -1,6 +1,6 @@
 // 아침 알림 받기 카드(2026-12-11 "아침 알림 미리 만들기", 스펙 docs/specs/2026-12-11-toss-morning-alarm.md).
-// 미니앱 빌드(TOSS)이고 toss.ts 의 ALARM_CODE 가 비어 있지 않을 때만 그린다. 지금은 ALARM_CODE 가 비어 있어
-// 어느 빌드에도 나오지 않는다(출시 동작 그대로). 콘솔 푸시알림 템플릿 검수가 승인되면 ALARM_CODE 에 발송 코드를 넣는다.
+// 미니앱 빌드(TOSS)이고 toss.ts 의 ALARM_CODE 가 비어 있지 않을 때만 그린다. 2026-12-17 콘솔 등록 뒤 ALARM_CODE 를 채워
+// 미니앱 빌드에서만 보인다(웹 메인, 실험실에는 없음). 알림 검수 반려나 12/30 종료 뒤엔 ALARM_CODE 를 비워 카드를 내린다.
 // 발송은 서버가 하지 않는다. 콘솔 '토스에게 발송 요청'의 정기 발송(평일 ALARM_TIME)이 동의한 사용자에게 보낸다.
 // 동의 화면은 토스가 그린다(Notification.requestAgreement). 진입하자마자 띄우지 않고 사용자가 단추를 누를 때만 연다(앱인토스 비게임 가이드 P6).
 import { useState } from 'react'
@@ -64,7 +64,7 @@ export function TossAlarm() {
   return (
     <Card aria-label="아침 알림">
       <h2 className="text-headline2 font-bold text-fg">아침 알림 받기</h2>
-      <p className="mt-1 text-body2 leading-relaxed text-fg-2">평일 오전 {ALARM_TIME}에 오늘 시초가 범위가 나왔다고 토스 알림으로 알려 드려요.</p>
+      <p className="mt-1 text-body2 leading-relaxed text-fg-2">평일 오전 {ALARM_TIME}에 시초가 범위 알림을 토스로 보내 드려요.</p>
       <Button variant="secondary" onClick={ask} disabled={busy} className="mt-3 min-h-touch w-full">알림 받기</Button>
     </Card>
   )
