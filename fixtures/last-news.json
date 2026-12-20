@@ -1,84 +1,85 @@
 {
  "schema": 1,
- "issue_date": "2026-12-18",
- "fetched_at": "2026-12-18T07:46:04+09:00",
- "from": "12/17 15:30",
- "to": "12/18 07:45",
+ "issue_date": "2026-12-21",
+ "fetched_at": "2026-12-21T07:45:52+09:00",
+ "from": "12/18 15:30",
+ "to": "12/21 07:45",
  "items": [
   {
-   "at": "12/17 16:12",
-   "ms": 1797491522000,
-   "t": "외국인 10거래일째 '팔자'에도 코스피 5150선 회복…반도체주 강세 [fn마감시황]",
-   "src": "파이낸셜뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5POU8yS2s3ZTNHQTJyb0I3MF96bTBGc1BiWVRESW8zRlVqdnJUazl3TjRObnZNT1hLbGFvaUU5dDhwLXY0cDdJYndLUFJ0ZGhKekdEUmFQdWdEUQ?oc=5"
+   "at": "12/18 23:09",
+   "ms": 1797602940000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...마이크론, 사상 최대 실적에도 6% 급락·반도체 랠리 제동",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2YXk2SmhZWXZiSHN3eXFPMm8xWlFWekVLc0R1S2JwbkZpdXQzaVJyeHE4ZXhvYUI2eUNmc3BhU2ZZN2h2X05ON1Z2NFU2RTdQb1FsZDdZazhVY1Et?oc=5"
   },
   {
-   "at": "12/17 16:31",
-   "ms": 1797492699000,
-   "t": "노동부, 삼성전자·SK하이닉스 등 반도체업계 안전투자 확대 요청",
-   "src": "MBC 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE85b3ZKekxxVzlxX2hhSm0yZUVnclJMQWh6Y3RmVllHYTZaSzBPSUtmb3h4RjlfUlhlbWdqdXhtaS1mSVR1TWJ0ZW51YklQSnpJRXJXQ0V3aHhsc2dqSEg3TkxDNzFab1g5QXZrYXhzSFBWNXRGYUFYQdIBeEFVX3lxTE95OXp6ZmJiSTlEeW5aMW9FM293TG5YNFVtd3JDWnFaZHdaTEJfY2JOODFSZVVGcFRHWlpHMGk0dnMyUVR2QXRGbHdMa2VGQkNuY1htUi1PZUplUF9GV3NYNnlTanUxNGFWcFRQQ0tKYjlpSFIwd2dScQ?oc=5"
+   "at": "12/19 00:06",
+   "ms": 1797606400000,
+   "t": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망",
+   "src": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9tejcxeFlpRXl3a1FiRjZNUl85Y3dZMGtGRVJseWJkbHV1c1g0eVpFSmhBRkRkT2RFOW9IdG13QkxlcDU4cFhPYlNNbDFhWkw4ak82SjhzeW1ZWHNGeEdBbdIBeEFVX3lxTE5IdWlIY0tXS0pJYjBRamZvcUhaM1dMMFh5ajVWTXBHQ3dIdDdONVBuWV9RVFRQSTNLRmZoUlBVcGR3akVTWmxGd2htamhnbjZYckw5ZGY3aHd6ZWpzXzNCUDQyTW5ReFRqdVR1QTdjVG1sMjkzWVhsVw?oc=5"
   },
   {
-   "at": "12/17 20:40",
-   "ms": 1797507600000,
-   "t": "트럼프 “최상급 아닌 반도체는 중국에 수출…AI 규제도 협력”",
-   "src": "경향신문",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9tbG4wXzdBbXdCZG1KZkd5MnptMjNtUEJhSl9JdWFUNWVRY1JSMGt0WXcydFUxVjBaZFg4NldNLV90Sjh1MjlLeFlsN1ZnZlBNYVR6ZmhNS1dBZ9IBX0FVX3lxTFBLMTZCQjYtUlRhN1A0RzVsV0pjenVNcm5wQnJRRFVSWXA3RGp6QmxLcVlxYUJra2w1M25qYnFqSWxfX2p5WVZkeXNsdDR0V0NnMHVJZ3BHR0FDSW5TejU0?oc=5"
+   "at": "12/19 06:00",
+   "ms": 1797627600000,
+   "t": "삼성·TSMC '210조' 쏟아붓는 美 텍사스…반도체 거점 부상한 배경은?",
+   "src": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50dDJaNmVDZ1BBdXA0YnA0OXhWREhnUm44bmE4dUdRLTlVbUtkaDVackFla08tOVFUNHZ5Q2F5YUpMS0dlMjIyTmdmcFE4Vlk4bXZleFBHQU5LZEVqYXp6U9IBeEFVX3lxTE1HNEI1c1ByWjkxWUNlLU9xdEdyU1o1cWs5TG9Mb3hBVzlWTXFuaVhGN3BYbUFHeVlvU2ZQM0JKdEZaaWVDMlpnM2JabV9lLU5YQUxEY0Zua1dNWjlMdlYtM1psXzdmUHo0eGFlaXlGNm92NGdDTUxCVg?oc=5"
   },
   {
-   "at": "12/17 21:12",
-   "ms": 1797509566000,
-   "t": "“엔비디아까지 국유화해야”…美 경제학자, AI 통제 촉구",
-   "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wSnVXYkU0c1g5YnpGeE5HeTB2WGkwQVdabHNsa0xBX05NYm12bHZhY0dzcXF6aGdQcXBpUWhkNEd1X1lkeFRNMmkyZzhWWF93bFQ2SDhaNkNWLW1wSGhxdHdMeE1UWXlodXBtSmxJSXF1YzTSAWZBVV95cUxPVkhuMy1fbVMwUFpiSlNQU0puVDVRRU1ObDRQQTd1a2RwYlZRaWwtMnRqZzRaNV9vRElHTHZ2NlRMcjU5UFZ6M2lzWlBlRHg3anR5RUpiU3dmR3dDV3M2Ny1EWlJ2cmc?oc=5"
+   "at": "12/19 07:25",
+   "ms": 1797632709000,
+   "t": "뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)",
+   "src": "연합뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MQkxpQ0d2cTAyNC02al9PS2tMcnZma0t0TXd4Rzc5ZU5VNG1ia01uOXByeTZFMlB1c3FSUVlFcXE3c1dnM0RnaWNrWFduc3F0S2tRX1VZMTVyaDTSAWBBVV95cUxOV2d0MFBXbHFXU0t3Z2NfUnpMRnhkTUo2aEpWSHhDRXp1bGNsMFZjei1wYWFVY2gtdUU3WE4ySDBuRVREbEF5X3J0SGhLOGFpVmlMejdnVVljSGRUMTdwLXo?oc=5"
   },
   {
-   "at": "12/17 23:40",
-   "ms": 1797518456000,
-   "t": "[뉴욕개장] 반도체주 랠리에 상승 출발…나스닥 1.85%↑",
+   "at": "12/20 06:00",
+   "ms": 1797714000000,
+   "t": "10년간 4분기마다 줄던 코스피 영업익…올해는 반도체가 뒤집는다",
    "src": "뉴스1",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1QUXFiMGlZTDRKZXlKVWxvcG5vcE5RU2NBVnhJSXRDM0tjaUxFZGxQTTNiWEtmRXBHRGtDaUpUb1Fxc1k1Zmk1YVJxNnpCQUtRTERfN21ldm0?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QalV4WGVQVDlRcjJ6QUczemJkZjBQWkNLallXN0ZaaEtZZEJKMjV4R0QtcDB1b0hRbTZkY3NBY2w1NWUwNDBqaUFsZkZPTExrQzJfd3FPelV0QThPUUdR?oc=5"
   },
   {
-   "at": "12/18 00:41",
-   "ms": 1797522060000,
-   "t": "삼성·TSMC 투자 업은 美, AI 칩 설계 이어 생산까지 움켜쥔다",
+   "at": "12/20 06:00",
+   "ms": 1797714000000,
+   "t": "삼성전자·SK하이닉스 중국 낸드공장 첨단화 '먹구름', 미국 장비 규제 탓에 수익성 발목 잡히나",
+   "src": "비즈니스포스트",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9CMWZDYi1kMXl5NmVjUTJISnN4NVFDSU1xV0RXUVV6WEsyRUIxdzZmTUhIQXk5OFlIZWJ0ZTRyTnhneENfTGxjQTZHUC1EMzNPbnQwc29MSTljSi15NlRfM0hyMGljMnIxUU44SmhkMzRzSWM?oc=5"
+  },
+  {
+   "at": "12/20 16:36",
+   "ms": 1797752160000,
+   "t": "삼성전자는 투자 확대, 마이크론은 첫 HBM 패키징…‘첨단 반도체 제조거점’ 미국 내 증설 경쟁 고조",
+   "src": "경향신문",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01R0ZERXBmODJWU0FkNV9jVW5LOVZXTHpXNnNZSkJHZWI1ekI4c2RXck9lOVZJNkhzZGpBTFprNEdubzdMVktWbjI1U1RKZEk4NDdYZVhvQkpfQdIBX0FVX3lxTFBGMmx4WWNSeTB4RG1fNTZ0V2ZFTkRYWk1xTWwtdEVqakJMOGNNY3d6eFVYUTZrM3Q2RmE5bXgzZnZ0R2xEdnlaZkNnSkk1SHRrN3BvOVBjM3FGRFNzdmZR?oc=5"
+  },
+  {
+   "at": "12/20 17:11",
+   "ms": 1797754260000,
+   "t": "삼성전자 7% 빠질 때 중소형주는 올랐다…AI 불안에 코스피 순환매",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYXQxN0l2bkJkR3E4a2ZrVGV6dXFfOWMyUjVDcWZuSnJPbVN4bDNTYTlnVHhoRXpfYTJ3WG5wQnZiLV9jWTd0dU91cERSU0V1eGZIazNoNm0ySEtFbVlZMWQ2M3BDRWFyRlQ3TndZbVBaaG1vTmctVmEyQjZQdzlqbmZCc1N2Q0VPR0FkNVExdnpEYjEtazBucWVpaVLSAZwBQVVfeXFMTmF0MTdJdm5CZEdxOGtma1RlenVxXzljMlI1Q3FmbkpyT21TeGwzU2E5Z1R4aEV6X2Eyd1hucEJ2Yi1fY1k3dHVPdXBEUlNFdXhmSGszaDZtMkhLRW1ZWTFkNjNwQ0VhckZUN053WW1QWmhtb05nLVZhMkI2UHc5am5mQnNTdkNFT0dBZDVRMXZ6RGIxLWswbnFlaWlS?oc=5"
+  },
+  {
+   "at": "12/21 06:50",
+   "ms": 1797803400000,
+   "t": "엔비디아 사태에 칼 빼든 美의회… AI 반도체 수출 땐 위치까지 추적한다",
    "src": "조선일보",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPSXFlVl9sQWxLOTlSTXlxWFFydnUtNGFOOTZoNnJrMnVya3I0NTJtYlEwM0pJYkc4cjdyRzFYdUJMcXdPcXBtM1RHZTd4anJGV282RkVVcXVDZ05NZFlyZnZiYmNETjZ3UlhLOVZieFY4Q1JTUDhBREItZ0psS2d5NFRDWQ?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdE1tM3lyU0thNnVzSl9RbHdEalV0RVE1WTVXM3AzMVB3eTNSNTByb1dSblBHS21mdnFuTHNTWldLdkhsbnlPbGRYOGR6aFB5d0tacEc3dkwzYXFXWDVEV29xeC1kWjU3Z2w1ZGZaR3BDSzl0UG8tUE9vemp3YTZYYXhyV2lSZnpMT21pVHUyZnh5UGNkVVpBQ0U5RzBiQQ?oc=5"
   },
   {
-   "at": "12/18 04:28",
-   "ms": 1797535680000,
-   "t": "스페이스X, 엔비디아 대신 브로드컴과 맞손?...머스크 사실 아니다",
-   "src": "SBS Biz",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBEWjNVUjZDMDEwZDQ2MXpoRXhkS3ZqVVRJTWJYUDNpbHM0SU5ITjZ6VFpEWjZHSjNHRzdYOUJtRmVvbUxQU1ItY2ZJVXNPTUY0WkNr0gFYQVVfeXFMTWhJT2NzbmVxbW9ZRUZBb19vbTJaWUtzZlRFUFFmbkZFSHF1VG01endNaEc3R2l3WFkwRXUzVkZsZVJCNkh2MFBtOS1jaVNGYnBoYldpOUh2aA?oc=5"
-  },
-  {
-   "at": "12/18 04:30",
-   "ms": 1797535800000,
-   "t": "TSMC “美 반도체공장 추가… 텍사스에 226억달러 투자”",
-   "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQUk96WjJidUd2bFVUaFpKRlUxNGVqRXBGQjlWdkFmcktma0hqNXhYWVRUckQ5eW5OaWk3Sk5MUkZNRjZXZ2M2U053VWRjMm02bmEtcWEtYnFaXzBpMDNmTWl4U1p3QdIBZkFVX3lxTFBQUk96WjJidUd2bFVUaFpKRlUxNGVqRXBGQjlWdkFmcktma0hqNXhYWVRUckQ5eW5OaWk3Sk5MUkZNRjZXZ2M2U053VWRjMm02bmEtcWEtYnFaXzBpMDNmTWl4U1p3QQ?oc=5"
-  },
-  {
-   "at": "12/18 07:34",
-   "ms": 1797546849000,
-   "t": "반도체 훈풍에 사흘만에 반등…나스닥 1.5%↑[뉴욕마감]",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE16ZFR0MTR3MEF4NzVWbk83QkthWkVhUUpYejhiQTJicDIzWG1wdVk0VndJWURrYnFkZ1VJZW14MjB6VDh5ckVmUzBsZGxrZW9zSDZVdllQN3pXVXQxTWQwbGhwR1BpMW9h0gFuQVVfeXFMTkMxdTlGUlRhUmJLdDA4NHFWdGRBRzhabEdvcEpFaHp1SzZVNW0tOE54S3NJTUxpak9uOWxfV1hvU1VkdjY2MWFpbEpBYkFhdU02eHpQOERDRTllRDA1VTdBbE5naTJjWXJKaHdsTGc?oc=5"
-  },
-  {
-   "at": "12/18 07:38",
-   "ms": 1797547136000,
-   "t": "엔비디아 11%대 폭등에 뉴욕증시 이틀째 랠리…나스닥 4.14%↑ [투자360]",
-   "src": "헤럴드경제",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Yd1lqcjhibHVVNndGZlZpZ1g2b0FTNUFfR2xVMVVLa0ppNlBWTk9Gd3l1WEpzaldCbllhSWtYa0JiM2VpUXpCOGJya1FMZEFtTlY0S0RB?oc=5"
+   "at": "12/21 07:34",
+   "ms": 1797806040000,
+   "t": "KB證 “메모리 품귀 2028년까지 간다…삼성전자·SK하이닉스 수혜 지속”",
+   "src": "이투데이",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWTzg0SHAtWWQxOG43aFNVRFl1LUg1VnAxQUIwRV9BZGJqSUtLdVczeEdDWnBNZVYwbG52YnZOWS1wMEw2bmtzdUJDUFdPUUszbVUtR0FWQ1p5bXRIRy1Pc2pRMEE5LXdpT05XaWFn?oc=5"
   }
  ],
  "errors": [
-  "SK하이닉스 when:1d HTTP Error 429: Too Many Requests"
+  "삼성전자 after:2026-12-18 before:2026-12-20 HTTP Error 429: Too Many Requests",
+  "뉴욕증시 after:2026-12-20 before:2026-12-22 HTTP Error 429: Too Many Requests"
  ],
- "pool": 348,
+ "pool": 950,
  "ok": true
 }
