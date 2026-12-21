@@ -8,7 +8,7 @@
   python3 uicheck.py --width 320        폭을 하나 더 (360, 390, 1440 에 더한다, 여러 번 써도 된다). 넘치면 넘친 요소를 적는다
 
 결과: 화면마다 h1, 가로 넘침(px), 콘솔 오류, 저장소 파일 4xx·실패. 하나라도 있으면 종료 코드 1, 없으면 0,
-      playwright 가 없으면 2. 글꼴(jsdelivr) 말고 외부 요청은 막는다 — 실시간 칸은 비어 보이는 게 정상이다.
+      playwright 패키지가 없으면 한 번 깔고, 그래도 없으면 2. 글꼴(jsdelivr) 말고 외부 요청은 막는다 — 실시간 칸은 비어 보이는 게 정상이다.
       (중계기는 Pages 주소만 받아서 로컬에서 부르면 CORS 오류만 난다.)
 web/ 을 고쳤으면 먼저 `cd web && npm run build`. 이 스크립트는 빌드하지 않고 커밋될 산출물(v6/, labs/, index.html)을 연다.
 서버는 이 프로세스 안에서 돌고 끝나면 같이 닫힌다(pkill 이 필요 없다). 저장소 파일을 바꾸지 않는다.
@@ -81,7 +81,16 @@ def main():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print('playwright 가 없음 — python3 -m pip install playwright (playwright install 은 하지 말 것. %s 를 쓴다)' % CHROMIUM); return 2
+        # 클라우드 세션은 파이썬 playwright 패키지만 없고 브라우저(CHROMIUM)는 있다. 한 번 깔고 다시 부른다.
+        # #200, #201 이 "브라우저 없음"으로 uicheck 를 건너뛴 일이 계기다(2026-12-21 하네스 회고)
+        print('playwright 가 없음 — %s -m pip install playwright 를 한 번 돌린다(playwright install 은 하지 않는다)' % sys.executable)
+        try: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], timeout=300)
+        except subprocess.TimeoutExpired: print('pip 설치가 300초를 넘겨 멈췄다')
+        import importlib; importlib.invalidate_caches()
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            print('playwright 설치 실패 — 화면 검사를 못 했다. 네트워크(pypi.org)를 확인한다. %s 를 쓴다' % CHROMIUM); return 2
     root = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip() or os.getcwd()
     out = (args('--out') or [tempfile.mkdtemp(prefix='uicheck-')])[0]
     os.makedirs(out, exist_ok=True)

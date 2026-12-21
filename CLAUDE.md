@@ -68,7 +68,7 @@
 - 클라우드 세션 시작 때 `scripts/session_start.sh` 가 CI check / render 검사 중 빠른 일부(py_compile, pathcheck, macrocheck --test)를 한 줄로 찍는다(약 1초). `[session_start] ... 실패` 줄이 보이면 작업 전에 그것부터 본다. Stop hook `scripts/stop_korean.py` 는 마지막 답이 영어면 한 번 막고 한국어로 다시 쓰게 한다(코인 집사에서 옮김, 2026-12-08).
 
 ## 설치 교훈
-- playwright: `pip install playwright` 는 `/usr/bin` 파이썬에 깔려 `python3`(`/usr/local/bin`)가 못 찾았다(`uicheck.py` "playwright 가 없음"). `python3 -m pip install playwright` 로 풀렸다(2026-10-31).
+- playwright: `pip install playwright` 는 `/usr/bin` 파이썬에 깔려 `python3`(`/usr/local/bin`)가 못 찾았다(`uicheck.py` "playwright 가 없음"). `python3 -m pip install playwright` 로 풀렸다(2026-10-31). 2026-12-21 부터 `uicheck.py` 가 없으면 스스로 깐다.
 
 ## 위임 규칙
 - 급한 일, 몇 번이면 끝나는 작은 일, 결정과 원본 수정은 메인이 직접 한다.
