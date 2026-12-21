@@ -1,85 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-21",
- "fetched_at": "2026-12-21T07:45:52+09:00",
- "from": "12/18 15:30",
- "to": "12/21 07:45",
+ "issue_date": "2026-12-22",
+ "fetched_at": "2026-12-22T07:45:52+09:00",
+ "from": "12/21 15:30",
+ "to": "12/22 07:45",
  "items": [
   {
-   "at": "12/18 23:09",
-   "ms": 1797602940000,
-   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...마이크론, 사상 최대 실적에도 6% 급락·반도체 랠리 제동",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2YXk2SmhZWXZiSHN3eXFPMm8xWlFWekVLc0R1S2JwbkZpdXQzaVJyeHE4ZXhvYUI2eUNmc3BhU2ZZN2h2X05ON1Z2NFU2RTdQb1FsZDdZazhVY1Et?oc=5"
+   "at": "12/21 16:58",
+   "ms": 1797839881000,
+   "t": "“삼성전자가 SK하이닉스 앞설 것”…HBM 판도 바뀌나",
+   "src": "매일경제",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TSGJRRHB0TmNYMENnaDVCVlZPR3o1T1FqeGQ1WnZfbEo4TWFNeHF5cUZ3MmRrSjlLWWRabS0wN1lfQWgzTjBxU3JKMEVjTmt6RXZKd1pB?oc=5"
   },
   {
-   "at": "12/19 00:06",
-   "ms": 1797606400000,
-   "t": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9tejcxeFlpRXl3a1FiRjZNUl85Y3dZMGtGRVJseWJkbHV1c1g0eVpFSmhBRkRkT2RFOW9IdG13QkxlcDU4cFhPYlNNbDFhWkw4ak82SjhzeW1ZWHNGeEdBbdIBeEFVX3lxTE5IdWlIY0tXS0pJYjBRamZvcUhaM1dMMFh5ajVWTXBHQ3dIdDdONVBuWV9RVFRQSTNLRmZoUlBVcGR3akVTWmxGd2htamhnbjZYckw5ZGY3aHd6ZWpzXzNCUDQyTW5ReFRqdVR1QTdjVG1sMjkzWVhsVw?oc=5"
-  },
-  {
-   "at": "12/19 06:00",
-   "ms": 1797627600000,
-   "t": "삼성·TSMC '210조' 쏟아붓는 美 텍사스…반도체 거점 부상한 배경은?",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50dDJaNmVDZ1BBdXA0YnA0OXhWREhnUm44bmE4dUdRLTlVbUtkaDVackFla08tOVFUNHZ5Q2F5YUpMS0dlMjIyTmdmcFE4Vlk4bXZleFBHQU5LZEVqYXp6U9IBeEFVX3lxTE1HNEI1c1ByWjkxWUNlLU9xdEdyU1o1cWs5TG9Mb3hBVzlWTXFuaVhGN3BYbUFHeVlvU2ZQM0JKdEZaaWVDMlpnM2JabV9lLU5YQUxEY0Zua1dNWjlMdlYtM1psXzdmUHo0eGFlaXlGNm92NGdDTUxCVg?oc=5"
-  },
-  {
-   "at": "12/19 07:25",
-   "ms": 1797632709000,
-   "t": "뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)",
-   "src": "연합뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MQkxpQ0d2cTAyNC02al9PS2tMcnZma0t0TXd4Rzc5ZU5VNG1ia01uOXByeTZFMlB1c3FSUVlFcXE3c1dnM0RnaWNrWFduc3F0S2tRX1VZMTVyaDTSAWBBVV95cUxOV2d0MFBXbHFXU0t3Z2NfUnpMRnhkTUo2aEpWSHhDRXp1bGNsMFZjei1wYWFVY2gtdUU3WE4ySDBuRVREbEF5X3J0SGhLOGFpVmlMejdnVVljSGRUMTdwLXo?oc=5"
-  },
-  {
-   "at": "12/20 06:00",
-   "ms": 1797714000000,
-   "t": "10년간 4분기마다 줄던 코스피 영업익…올해는 반도체가 뒤집는다",
-   "src": "뉴스1",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QalV4WGVQVDlRcjJ6QUczemJkZjBQWkNLallXN0ZaaEtZZEJKMjV4R0QtcDB1b0hRbTZkY3NBY2w1NWUwNDBqaUFsZkZPTExrQzJfd3FPelV0QThPUUdR?oc=5"
-  },
-  {
-   "at": "12/20 06:00",
-   "ms": 1797714000000,
-   "t": "삼성전자·SK하이닉스 중국 낸드공장 첨단화 '먹구름', 미국 장비 규제 탓에 수익성 발목 잡히나",
-   "src": "비즈니스포스트",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9CMWZDYi1kMXl5NmVjUTJISnN4NVFDSU1xV0RXUVV6WEsyRUIxdzZmTUhIQXk5OFlIZWJ0ZTRyTnhneENfTGxjQTZHUC1EMzNPbnQwc29MSTljSi15NlRfM0hyMGljMnIxUU44SmhkMzRzSWM?oc=5"
-  },
-  {
-   "at": "12/20 16:36",
-   "ms": 1797752160000,
-   "t": "삼성전자는 투자 확대, 마이크론은 첫 HBM 패키징…‘첨단 반도체 제조거점’ 미국 내 증설 경쟁 고조",
-   "src": "경향신문",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01R0ZERXBmODJWU0FkNV9jVW5LOVZXTHpXNnNZSkJHZWI1ekI4c2RXck9lOVZJNkhzZGpBTFprNEdubzdMVktWbjI1U1RKZEk4NDdYZVhvQkpfQdIBX0FVX3lxTFBGMmx4WWNSeTB4RG1fNTZ0V2ZFTkRYWk1xTWwtdEVqakJMOGNNY3d6eFVYUTZrM3Q2RmE5bXgzZnZ0R2xEdnlaZkNnSkk1SHRrN3BvOVBjM3FGRFNzdmZR?oc=5"
-  },
-  {
-   "at": "12/20 17:11",
-   "ms": 1797754260000,
-   "t": "삼성전자 7% 빠질 때 중소형주는 올랐다…AI 불안에 코스피 순환매",
+   "at": "12/21 17:24",
+   "ms": 1797841440000,
+   "t": "삼성전자·SK하이닉스, 올해 반도체 설비투자 120조원대 전망",
    "src": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYXQxN0l2bkJkR3E4a2ZrVGV6dXFfOWMyUjVDcWZuSnJPbVN4bDNTYTlnVHhoRXpfYTJ3WG5wQnZiLV9jWTd0dU91cERSU0V1eGZIazNoNm0ySEtFbVlZMWQ2M3BDRWFyRlQ3TndZbVBaaG1vTmctVmEyQjZQdzlqbmZCc1N2Q0VPR0FkNVExdnpEYjEtazBucWVpaVLSAZwBQVVfeXFMTmF0MTdJdm5CZEdxOGtma1RlenVxXzljMlI1Q3FmbkpyT21TeGwzU2E5Z1R4aEV6X2Eyd1hucEJ2Yi1fY1k3dHVPdXBEUlNFdXhmSGszaDZtMkhLRW1ZWTFkNjNwQ0VhckZUN053WW1QWmhtb05nLVZhMkI2UHc5am5mQnNTdkNFT0dBZDVRMXZ6RGIxLWswbnFlaWlS?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcDZmb1pHNlR6X1B5c1RRRHl6eUNHNjNfRW1aSWdnZE9yRW05anNaMjlRNjYxVm42M19hNzdZeHhya3B3MkZYdlNlLTFzRUpvNGFjaE1Hem9TQWVTZ2hOeWthUUxPbWpRV0VBUlZiTS15cWtWUXd1MTlySFU2Z1pqMTJn0gGWAUFVX3lxTFAxZkR6cFJ1dDVZeTNtYS1TZm83X2lOakZINzV2djRaTnloTV9EUEdEN3JqdHppaHR1c19xYXZNVkF6UjdBN3hLeW9wa3M3VC1XQmd0NnpiekdTMTZkcTY1cHBIdTZtcFpIa0NaSUZjZEpxRHFGY2pYZWpWZkkyR1JNWnhtWWFtRV9ENFc2dE8xRlpxdGdkQQ?oc=5"
   },
   {
-   "at": "12/21 06:50",
-   "ms": 1797803400000,
-   "t": "엔비디아 사태에 칼 빼든 美의회… AI 반도체 수출 땐 위치까지 추적한다",
-   "src": "조선일보",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdE1tM3lyU0thNnVzSl9RbHdEalV0RVE1WTVXM3AzMVB3eTNSNTByb1dSblBHS21mdnFuTHNTWldLdkhsbnlPbGRYOGR6aFB5d0tacEc3dkwzYXFXWDVEV29xeC1kWjU3Z2w1ZGZaR3BDSzl0UG8tUE9vemp3YTZYYXhyV2lSZnpMT21pVHUyZnh5UGNkVVpBQ0U5RzBiQQ?oc=5"
+   "at": "12/21 19:00",
+   "ms": 1797847206000,
+   "t": "삼성과 SK하이닉스, HBM으로 범용 디램 이익 급증?",
+   "src": "SBS Biz",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DeE5UYWpEZ0VRSUNjWGZQS0p2Y19vbVRJN19rVGQ1d1U0VDZpWkQwMW9kM3d5MGJ5OWVEa1R6OE1xdzNwMlRHR282ODktM0hfZk9fMzNkSEE2cWFyN0c3aHlsUXFkUGs?oc=5"
   },
   {
-   "at": "12/21 07:34",
-   "ms": 1797806040000,
-   "t": "KB證 “메모리 품귀 2028년까지 간다…삼성전자·SK하이닉스 수혜 지속”",
+   "at": "12/21 21:29",
+   "ms": 1797856140000,
+   "t": "뉴욕증시 프리뷰, 美 주가지수 선물 상승…반도체·빅테크 강세에 '산타 랠리' 기대",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sZnNsYk41RnphMnhudVB5aVVwUGpVUWpTZE03TGNmcVZzVzhwdUxWRzVaclRVQ0xMVVN3dl9JaldJYTJEQ0tLOGMxSTZCVkZWTENzYkEycDlHZC1j?oc=5"
+  },
+  {
+   "at": "12/21 23:29",
+   "ms": 1797863340000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...엔비디아 2% 상승·대중 수출 규제 강화에도 연말 랠리 기대",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TOUd4djI4RGdVR3ZEVFlPRjhFMG1EQ3Azelg3UUxIZFRJNmtjVm5GVVpzM1hCcTRZRm1kclZSRGZHM2dBcTJOQUxMVUY3YWJnN2didFFDd21qWkhL?oc=5"
+  },
+  {
+   "at": "12/22 00:45",
+   "ms": 1797867900000,
+   "t": "서버 D램 현물가격 출렁임에도 \"반도체 피크아웃 판단은 시기상조\"",
+   "src": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBEdGg5TjFTbmkzdWZ3QjlsdndmRUtQSFFJOHNMczdTM25EYkdOdVZoenhCSGk3TVhpLU51bFZZbWo4LWtzbi1mUUJjN1VDS0E2MG5JRjhGeDlCMUE2dEM1V9IBeEFVX3lxTFBwTzZzdWNVZXdQR3poeGIwcnZzNU5uSktvbmlHMnk5RXgzbGtvZDVSSzRHNDdXbGdpeGdGRW13aDc4cUZDY1ItSS1rLVhMZmI1bkpQR1FXVV8tYU5tNk5ESDV0T29RbHRNQk9RRG9KUFlEcWtIc3dDQQ?oc=5"
+  },
+  {
+   "at": "12/22 03:35",
+   "ms": 1797878100000,
+   "t": "중국 AI 특수 누리다…엔비디아, 고객사에 ‘중국인 퇴출’ 요구",
+   "src": "KBS 뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWQXA4SHgtbWNfTUZOeGRLNFNYN3Blbmp5S2FLX294b3BZT2VvSVJUMzI5aFE4eGpQaFFoMkNudnk4NE90cFk0YWZkeHZxN0RmNmxMZkw2Y3lnQnc?oc=5"
+  },
+  {
+   "at": "12/22 03:54",
+   "ms": 1797879258000,
+   "t": "뉴욕증시 저점 예측해 27배 수익 올린 '고래', \"내년 3월 S&P500 급등\" 베팅",
+   "src": "파이낸셜뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4cENJRWwwU25VRGxjeGZUclFGLUlJYVBlVHlZcUhLTmU5dXBWNkZSUzBkY2hkeG9JYXRmd0VkTEp3dkxOcXNrNGduVFJUcjBJZGlVSEkydU1qdw?oc=5"
+  },
+  {
+   "at": "12/22 07:26",
+   "ms": 1797891960000,
+   "t": "KB증권 \"삼성전자, 내년 HBM 1위 탈환…2028년까지 메모리 공급 부족\"",
    "src": "이투데이",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWTzg0SHAtWWQxOG43aFNVRFl1LUg1VnAxQUIwRV9BZGJqSUtLdVczeEdDWnBNZVYwbG52YnZOWS1wMEw2bmtzdUJDUFdPUUszbVUtR0FWQ1p5bXRIRy1Pc2pRMEE5LXdpT05XaWFn?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1LY2NXcHcxWXhzcUtZLVJhby0yQzJNMTBnOW9GM3ZlZ2F3RGNPYUY5YWQwQ2JKWXNDYVMxVWVYODk3dWRsOVlNUDN6ZGtrd3JDTTg0eA?oc=5"
+  },
+  {
+   "at": "12/22 07:39",
+   "ms": 1797892797000,
+   "t": "\"삼성전자, 내년 HBM 점유율 40%…SK하이닉스 추월 전망\"",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5wRzQ4NVVGVXhQdVdDOUxzTWIwd3J4YVpSTmEwY05hbVJTZ1lneHBnQ0s5OUQ3Zm9saTc4d3M3RE55ZWt6cEVvM09OQjZQaGFIZEI4SzlsenpsQQ?oc=5"
   }
  ],
- "errors": [
-  "삼성전자 after:2026-12-18 before:2026-12-20 HTTP Error 429: Too Many Requests",
-  "뉴욕증시 after:2026-12-20 before:2026-12-22 HTTP Error 429: Too Many Requests"
- ],
- "pool": 950,
+ "errors": [],
+ "pool": 382,
  "ok": true
 }
