@@ -81,7 +81,15 @@ def main():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print('playwright 가 없음 — python3 -m pip install playwright (playwright install 은 하지 말 것. %s 를 쓴다)' % CHROMIUM); return 2
+        # 클라우드 세션은 파이썬 playwright 패키지만 없고 브라우저(CHROMIUM)는 있다. 한 번 깔고 다시 부른다.
+        # #200, #201 이 "브라우저 없음"으로 uicheck 를 건너뛴 일이 계기다(2026-12-21 하네스 회고)
+        print('playwright 가 없음 — %s -m pip install playwright 를 한 번 돌린다(playwright install 은 하지 않는다)' % sys.executable)
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], timeout=300)
+        import importlib; importlib.invalidate_caches()
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            print('playwright 설치 실패 — 화면 검사를 못 했다. 네트워크(pypi.org)를 확인한다. %s 를 쓴다' % CHROMIUM); return 2
     root = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip() or os.getcwd()
     out = (args('--out') or [tempfile.mkdtemp(prefix='uicheck-')])[0]
     os.makedirs(out, exist_ok=True)
