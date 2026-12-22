@@ -76,7 +76,8 @@ def gate_ok(line):
     if line.startswith('GATE PASS'): return True
     if not line.startswith('GATE HOLD'): return False
     reasons = [x.strip() for x in line.split('—', 1)[-1].split(' · ') if x.strip()]
-    return all(r.startswith('발행일이 오늘이 아님') for r in reasons)
+    # 2026-12-22: '심사 표현'은 회차 문장 게이트다. 입력이 이미 발행된 지난 fill 이라 새 표를 지키지 않았어도 코드 회귀가 아니다
+    return all(r.startswith('발행일이 오늘이 아님') or r.startswith('심사 표현') for r in reasons)
 
 if __name__ == '__main__':
     sys.exit(main())
