@@ -14,10 +14,10 @@ import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
 import { Tick } from './components/ui/tick'
 
-type View = 'session' | 'overnight' | 'proxy'
+export type View = 'session' | 'overnight' | 'proxy'
 type Sky = 'dawn' | 'day' | 'dusk' | 'night'
 interface Mark { t: number; label: string }
-interface Model {
+export interface Model {
   sky: Sky; status: string; dot: 'live' | 'calm' | 'night'
   label: string; big: string; bigDir: number | null; level?: string; badge?: string
   note?: string | null; foot?: string | null
@@ -28,15 +28,15 @@ interface Model {
   cand?: Ohlc[] | null   // 크게 보기 캔들(실험실, 2026-11-27). 없으면 선만
 }
 
-const KEY = 'KOSPI'
+export const KEY = 'KOSPI'
 const SKY: Record<Phase, Sky> = { pre: 'dawn', live: 'day', closed: 'dusk', night: 'night', dawn: 'dawn', weekend: 'dawn', late: 'day' }
 
-function useNow(ms: number) {
+export function useNow(ms: number) {
   const [n, setN] = useState(() => Date.now())
   useEffect(() => { const id = window.setInterval(() => setN(Date.now()), ms); return () => window.clearInterval(id) }, [ms])
   return n
 }
-function useVer(src: { subscribe(fn: () => void): () => void } | null) {
+export function useVer(src: { subscribe(fn: () => void): () => void } | null) {
   const [, set] = useState(0)
   useEffect(() => (src ? src.subscribe(() => set((v) => v + 1)) : undefined), [src])
 }
@@ -45,10 +45,10 @@ function useVer(src: { subscribe(fn: () => void): () => void } | null) {
 const closePct = (live: Live, e: Ent) => { const s = live.sessPts(e); return s.length ? s[s.length - 1][1] : null }
 
 /** 종목 값 표시: 코스피는 지수(소수 2자리), 종목은 호가 단위 원. 추정치는 ≈ */
-const lvl = (e: Ent, base: number, p: number, approx: boolean) =>
+export const lvl = (e: Ent, base: number, p: number, approx: boolean) =>
   (approx ? '≈' : '') + (e.key === KEY ? nf(base * (1 + p / 100), 2) : nf(tk(e, base * (1 + p / 100)), 0) + (e.unit || ''))
 
-function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed: NightFeed | null, now: number, E: Ent): Model {
+export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed: NightFeed | null, now: number, E: Ent): Model {
   const D = data.day, isK = E.key === KEY
   const S = D.sess ?? { open: '09:00', close: '15:30', prev_close: '15:30', why: null }
   // 중계기 /v1/night(한국투자증권 야간선물)가 이 발행일 밤 세션 값을 주는지
@@ -257,7 +257,7 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
   return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
 }
 
-function Chart({ M, now }: { M: Model; now: number }) {
+export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; now: number; empty?: string }) {
   const [ref, W] = useWidth()
   const H = 128, T = 18, B = 16
   const ys = [0, ...M.lines.map((p) => p[1]), ...(M.band ? [M.band.lo, M.band.hi] : []), ...(M.pin ? [M.pin.p] : [])]
@@ -303,7 +303,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
         </>)}
         {M.pin && <g><circle cx={X(M.pin.t)} cy={Y(M.pin.p)} r={4} fill="var(--mt-foreground-brand-primary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={2} /></g>}
         {last && <circle className="sky-pulse" cx={X(last[0])} cy={Y(last[1])} r={4} fill={col} />}
-        {!pts.length && <text x={(W - 8) / 2} y={H / 2} fontSize={13} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle">시세를 받는 중</text>}
+        {!pts.length && <text x={(W - 8) / 2} y={H / 2} fontSize={13} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle">{empty}</text>}
       </svg>
       <div className="relative mt-1 h-[2px] rounded bg-line" style={{ width: W - 8 }}>
         <div className="absolute inset-y-0 left-0 rounded bg-fg-3" style={{ width: `${prog * 100}%` }} />
@@ -322,7 +322,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
 // 코스피 수급 줄(2026-11-27 실험실, 사용자 요청 '토스처럼 차트 밑에 가볍게'). 중계기 /v1/flow(토스 투자자별 매매, 억원).
 // 발행일 것만 보인다(개장 전에는 숨김). 장중에는 60초마다, 그 밖에는 처음 한 번만 받는다.
 interface Flow { date?: string; foreign?: number | null; inst?: number | null; retail?: number | null }
-function FlowRow({ relay, issue, live, show }: { relay?: string | null; issue: string; live: boolean; show: boolean }) {
+export function FlowRow({ relay, issue, live, show }: { relay?: string | null; issue: string; live: boolean; show: boolean }) {
   const [f, setF] = useState<Flow | null>(null)
   useEffect(() => {
     if (!relay || !show || RELAY_OFF) return
