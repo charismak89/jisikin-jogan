@@ -152,8 +152,8 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         {(cap || proxyBadge) && <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption1 text-fg-2">
           {proxyBadge && <span className="rounded-full border border-line px-2 py-0.5 font-bold">추종가</span>}<span className="num">{cap}</span>
         </p>}
-        {/* 수급은 어느 시간대, 어느 차트를 보든 나온다(2026-12-23 KK). 개장 전과 장중에는 60초마다 다시 받는다 */}
-        <FlowRow relay={data.day.relay} issue={data.issue} live={ph === 'live' || ph === 'pre'} show anyDay={{ tOpen: data.day.t_open }} />
+        {/* 수급은 어느 시간대, 어느 차트를 보든 나온다(2026-12-23 KK). 60초마다 다시 받아 개장 전 값이 '오늘'로 남지 않게 한다(회차 없는 날, 숨긴 탭 포함) */}
+        <FlowRow relay={data.day.relay} issue={data.issue} live show anyDay={{ tOpen: data.day.t_open }} />
         <button type="button" onClick={data.concl.length ? () => setPage('read') : onBrief}
           className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
       </section>
