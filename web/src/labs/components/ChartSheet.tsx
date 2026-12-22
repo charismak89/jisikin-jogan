@@ -154,7 +154,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
     const s = specRef.current, k = s.kind === 'k20' ? s.ohlc?.find((x) => x[0] === r.date) : undefined
     return [md(r.date), k ? `시 ${nf(k[1], 2)} 고 ${nf(k[2], 2)} 저 ${nf(k[3], 2)} 종 ${nf(k[4], 2)}` : r.close != null ? `종가 ${nf(r.close, 2)}` : null,
     r.low != null && r.high != null ? `${r.today ? '오늘 전망' : '전망'} ${nf(r.low)}~${nf(r.high)}` : null,
-    r.open != null ? `시초가 ${nf(r.open, 2)} ${r.in_range ? '적중' : '구간 밖'}` : null].filter(Boolean).join('  ')
+    r.open != null ? `시초가 ${nf(r.open, 2)} ${r.in_range ? '구간 안' : '구간 밖'}` : null].filter(Boolean).join('  ')
   }
 
   // 데이터만 바꾼다. 처음과 선/봉, 분 단위를 바꿨을 때만 전체 범위를 잡는다(그 뒤에는 사용자가 확대, 이동한 상태를 둔다)

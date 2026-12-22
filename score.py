@@ -144,10 +144,10 @@ def main():
         print('채점 정정 — %s 기록의 시초가 %s → %s (0.05%% 넘게 달라 기록을 바꿔 쓴다)' % (fdate, old.get('actual_open'), actual))
     else:
         recs.append(rec)
-    print('%s 회차 — %s (전망 %s~%s / 실제 시초가 %s, 갭 %+.2f%%, 구간 %s)' % (
-        fdate, '적중' if verdict == 'hit' else '빗나감',
+    print('%s 회차 채점 — %s (전망 %s~%s / 실제 시초가 %s, 갭 %+.2f%%)' % (
+        fdate, '구간 안' if verdict == 'hit' else '구간 밖',
         '{:,.0f}'.format(low) if low is not None else '—', '{:,.0f}'.format(high) if high is not None else '—',
-        '{:,.2f}'.format(actual), gap, '안' if in_range else '밖'))
+        '{:,.2f}'.format(actual), gap))
     if not dry:
         io.open('calibration.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(cal, ensure_ascii=False, indent=1) + '\n')
         print('calibration.json 기록 %d건' % len(recs))
@@ -184,11 +184,23 @@ def print_summary(cal):
     lead = ('%s 이후' % cfrom) if cfrom else '누적'
     h = sum(1 for r in cs if r['in_range'])
     bws = [r['band_width_pct'] for r in cs if r.get('band_width_pct') is not None]
-    print('%s %d회 — 적중(구간 안) %.1f%% (%d/%d, 목표 80%%), 평균 구간폭 %.2f%%p%s' % (
-        lead, len(cs), (h / len(cs) * 100) if cs else 0, h, len(cs), sum(bws) / len(bws) if bws else 0,
+    print('%s %d회 중 %d회 구간 안(%.1f%%), 평균 구간폭 %.2f%%p%s' % (   # 2026-12-22: 회차가 본문에 옮기는 줄이라 화면(render COVERAGE)과 같은 말
+        lead, len(cs), h, (h / len(cs) * 100) if cs else 0, sum(bws) / len(bws) if bws else 0,
         (', 개장 왜곡 %d회 제외' % nx) if nx else ''))
     if old:
         print('이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (old[0]['date'], old[-1]['date'], sum(1 for r in old if r['in_range']), len(old)))
+    try:   # 2026-12-22 KK 2안: 가격 줄(ladder)은 실제 거래값만 쓴다. 회차는 calibration.json 을 열지 않으니 후보를 찍어 준다(RUNBOOK 4절)
+        from datetime import date as _d
+        from render import prev_business_day
+        md_ = lambda x: '%d/%d' % (x.month, x.day)
+        cands = []
+        for r in recs[-5:]:
+            rd = _d.fromisoformat(r['date'])
+            if r.get('prev_close'): cands.append('%s 종가 %s' % (md_(prev_business_day(rd)), '{:,.2f}'.format(r['prev_close'])))
+            if r.get('actual_open'): cands.append('%s 시가 %s' % (md_(rd), '{:,.2f}'.format(r['actual_open'])))
+        if cands: print('가격 줄 후보(실제 거래값, 직전 영업일 고가와 저가는 fetch_relay 지수 줄) — ' + ', '.join(cands))
+    except Exception as e:
+        print('가격 줄 후보를 만들지 못함 — %s' % e)
     gaps = [abs(r['gap_pct']) for r in recs[-10:] if r.get('gap_pct') is not None]
     if gaps:
         print('참고 — 최근 %d회 |갭| 중앙 %.2f%% · 80퍼센타일 %.2f%%' % (len(gaps), pctl(gaps, 0.5), pctl(gaps, 0.8)))

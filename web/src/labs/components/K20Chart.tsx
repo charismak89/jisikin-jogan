@@ -68,9 +68,9 @@ export function K20Chart({ data }: { data: DayData }) {
     r.low != null && r.high != null ? `${r.today ? '오늘 전망' : '전망'} ${nf(r.low, 0)}~${nf(r.high, 0)}` : null,
     r.open != null ? `시초가 ${nf(r.open, 2)} ${r.in_range ? '구간 안' : '구간 밖'}` : null].filter(Boolean).join(', ')
   return (
-    <Card aria-label="코스피 최근 20거래일과 범위 적중 기록">
-      <CardHeader title="코스피 20거래일 · 범위 적중 기록" aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
-      {big && <ChartSheet onClose={closeBig} spec={{ kind: 'k20', title: '코스피 20거래일과 범위 적중 기록', rows, ohlc: useC ? rows.map((r) => daily[r.date]).filter(Boolean) as DayOhlc[] : null,
+    <Card aria-label="코스피 최근 20거래일과 범위 채점 기록">
+      <CardHeader title="코스피 20거래일과 범위 채점 기록" aside={<span className="inline-flex items-center gap-2">{data.k20.close != null && <span className="num">{nf(data.k20.close, 2)} <b className={tone(data.k20.pct)}>{data.k20.pct != null ? sg(data.k20.pct) : ''}</b></span>}<ZoomButton onClick={() => setBig(true)} /></span>} />
+      {big && <ChartSheet onClose={closeBig} spec={{ kind: 'k20', title: '코스피 20거래일과 범위 채점 기록', rows, ohlc: useC ? rows.map((r) => daily[r.date]).filter(Boolean) as DayOhlc[] : null,
         note: `${useC ? '봉은 코스피 일봉' : '선은 종가'}, 회색 막대는 그날 아침 예상 구간(띠 색이 오늘), 점은 실제 시초가(초록: 구간 안)` }} />}
       <div className="relative rounded-sm" {...({ tabIndex: 0, role: 'group', 'aria-label': `코스피 최근 ${closes.length}거래일 종가와 예상 구간 차트. 좌우 화살표로 날짜를 옮깁니다`, onKeyDown: onKey, onBlur: () => setTip(null) })}>
         <span className="sr-only" aria-live="polite">{t ? tipText(t) : ''}</span>
@@ -98,7 +98,7 @@ export function K20Chart({ data }: { data: DayData }) {
             style={{ left: `${Math.max(64, Math.min(W - 64, X(tip))) / W * 100}%` }}>
             <b>{md(t.date)}</b>{ohlc[tip] ? <><br />시 {nf(ohlc[tip]![1], 2)} 고 {nf(ohlc[tip]![2], 2)}<br />저 {nf(ohlc[tip]![3], 2)} 종 {nf(ohlc[tip]![4], 2)}</> : t.close != null && <><br />종가 {nf(t.close, 2)}</>}
             {t.low != null && t.high != null && <><br />{t.today ? '오늘 전망' : '전망'} {nf(t.low, 0)}~{nf(t.high, 0)}</>}
-            {t.open != null && <><br />시초가 {nf(t.open, 2)} · {t.in_range ? '적중' : '구간 밖'}</>}
+            {t.open != null && <><br />시초가 {nf(t.open, 2)} · {t.in_range ? '구간 안' : '구간 밖'}</>}
           </div>
         )}
       </div>

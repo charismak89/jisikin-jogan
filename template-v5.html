@@ -521,14 +521,14 @@ html.js5 [data-panel][hidden]{display:none!important}
   </section>
 
   <section id="s-score">
-    <div class="sh"><h2>예측 채점</h2><span class="stag">최근 10회차 · 왼쪽이 최신</span></div>
+    <div class="sh"><h2>시초가 범위 채점</h2><span class="stag">최근 10회차 · 왼쪽이 최신</span></div>
     <div class="score">
 {{SCORE_STRIP}}
     </div>
-    <div class="legend">녹색 적중 · 회색 빗나감 · 점선 미채점 (적중 = 실제 시초가가 예상 구간 안, 목표 80%)</div>
+    <div class="legend">녹색 구간 안, 회색 구간 밖, 점선 채점 전. 그날 실제 시초가가 아침 범위 안에 들었는지 채점합니다</div>
     <div class="verdict {{VERDICT_CLASS}}">{{VERDICT}}</div>
     <div class="note">{{SCORE_LEAD}}</div>
-    <details><summary>맞은 것과 놓친 것 전부 보기</summary><div class="dbody">
+    <details><summary>채점 내용 전부 보기</summary><div class="dbody">
 {{SCORE_MORE}}
     </div></details>
     <div class="schart" aria-label="최근 회차 예상 구간과 실제 시초가">{{SCORE_CHART}}<div class="sl">회색 막대 — 예상 구간 · 점 — 실제 시초가 (채움: 구간 안, 테두리만: 구간 밖) · 단위 전일 종가 대비 %</div></div>
