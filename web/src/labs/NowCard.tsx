@@ -238,6 +238,25 @@ function useWidth() {
   return [ref, w] as const
 }
 
+// '기준 0%'(폭 약 48px)를 둘 자리. 평소 자리(오른쪽 끝, 개장 전에는 전망 구간을 피해 왼쪽 끝)가 비었으면 그대로 두고,
+// 다른 글자와 겹치면 기준선 위아래에서 겹치지 않고 시세 선이 가장 적게 지나는 곳을 고른다. 빈 곳이 없으면 평소 자리에 둔다
+const ZERO_W = 48
+function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number, pts: [number, number][], band: Model['band'], busy: [number, number, number][]): [number, number] {
+  const right = W - 10 - ZERO_W, up = Y(0) - 4, down = Y(0) + 13
+  const free = ([x, y]: [number, number]) => busy.every(([a, b, by]) => Math.abs(by - y) >= 14 || x >= b + 4 || x + ZERO_W <= a - 4)
+  const home: [number, number] = [band && !band.to ? 2 : right, up]
+  if (free(home)) return home
+  // 전망 구간이 오른쪽 끝까지 닿으면 그 왼쪽까지만 본다
+  const end = band && !band.to ? Math.min(right, X(band.from) - ZERO_W - 6) : right
+  const spots: [number, number][] = []
+  for (let x = 2; x <= end; x += 8) spots.push([x, up], [x, down])
+  // 점 사이가 넓어도 선이 지나가는 것을 세게 구간마다 4등분해 본다
+  const line = pts.flatMap((p, i) => (i ? [0.25, 0.5, 0.75, 1] : [1]).map((k) => { const q = pts[i - 1] ?? p; return [X(q[0] + (p[0] - q[0]) * k), Y(q[1] + (p[1] - q[1]) * k)] }))
+  const cross = ([x, y]: [number, number]) => line.filter(([lx, ly]) => lx > x - 2 && lx < x + ZERO_W + 2 && ly > y - 13 && ly < y + 4).length
+  const ok = spots.filter(free).map((s) => ({ s, n: cross(s) }))
+  return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
+}
+
 function Chart({ M, now }: { M: Model; now: number }) {
   const [ref, W] = useWidth()
   const H = 128, T = 18, B = 16
@@ -257,9 +276,14 @@ function Chart({ M, now }: { M: Model; now: number }) {
   const shown: typeof ticks = []
   ticks.forEach((t, i) => { const prev = shown[shown.length - 1]; if (!prev || t.x - prev.x >= 64) shown.push(t); else if (i === ticks.length - 1) { shown.pop(); shown.push(t) } })
   const lbl = (v: number) => sg(v)
-  // 실험실 시범: '기준 0%' 글자가 최고, 최저 글자와 오른쪽 끝에서 겹치면(2026-12-07 사진) 왼쪽으로 옮긴다
-  const hit = (q: [number, number] | null, dy: number) => !!q && Math.abs(Y(q[1]) + dy - (Y(0) - 4)) < 14 && X(q[0]) > W - 140
-  const zeroLeft = !!M.band?.to && !!mx && !!mn && mx !== mn && (hit(mx, -5) || hit(mn, 13))
+  // 글자 자리(12px 기준 [왼쪽, 오른쪽, 밑줄 y]). 최고, 최저, 07:45 범위 자리를 먼저 정하고 '기준 0%'는 겹치지 않는 곳에 둔다(2026-12-22: 개장 전 왼쪽 끝에서 '최고'와 겹쳤다)
+  type Box = [number, number, number]
+  const cx = (t: number) => Math.min(Math.max(X(t), 42), Math.max(42, W - 50))
+  const ext = mx && mn && mx !== mn ? { hi: [cx(mx[0]), Y(mx[1]) - 5], lo: [cx(mn[0]), Y(mn[1]) + 13] } : null
+  const bandY = M.band?.to ? (Y(M.band.hi) - 5 >= 11 ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13) : null
+  const busy: Box[] = ext ? [ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]) : []
+  if (bandY != null) busy.push([X(M.band!.from), X(M.band!.from) + 60, bandY])
+  const zero = zeroSpot(W, X, Y, pts, M.band, busy), zeroEnd = zero[0] === W - 10 - ZERO_W // 오른쪽 끝이면 끝을 맞춘다
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>
@@ -267,17 +291,15 @@ function Chart({ M, now }: { M: Model; now: number }) {
           <rect x={X(M.band.from)} width={Math.max(4, X(M.band.to ?? M.x1) - X(M.band.from))} y={Y(M.band.hi)} height={Math.max(2, Y(M.band.lo) - Y(M.band.hi))}
             className="fill-band stroke-band-line" strokeWidth={1} rx={3} />
         )}
-        {M.band && M.band.to && (() => { const above = Y(M.band.hi) - 5 >= 11; return <text x={X(M.band.from)} y={above ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text> })()}
+        {bandY != null && <text x={X(M.band!.from)} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
-        {/* 기준선 글자: 전망 구간이 오른쪽 끝까지 닿으면(개장 전) 왼쪽에 둔다 */}
-        {(M.band && !M.band.to) || zeroLeft ? <text x={zeroLeft ? Math.min(W - 60, X(M.band!.to!) + 6) : 2} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
-          : <text x={W - 10} y={Y(0) - 4} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="end" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>}
+        <text x={zeroEnd ? W - 10 : zero[0]} y={zero[1]} textAnchor={zeroEnd ? 'end' : undefined} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
         {ticks.slice(1, -1).map((t, i) => <line key={i} x1={t.x} x2={t.x} y1={T} y2={H - B} stroke="var(--mt-line-neutral-primary)" />)}
         {path && <path d={path + `L${X(last[0]).toFixed(1)} ${Y(lo)}L${X(pts[0][0]).toFixed(1)} ${Y(lo)}Z`} fill={col} opacity={0.08} />}
         {path && <path d={path} fill="none" stroke={col} strokeWidth={2} strokeLinejoin="round" />}
-        {mx && mn && mx !== mn && (<>
-          <text x={Math.min(Math.max(X(mx[0]), 42), Math.max(42, W - 50))} y={Y(mx[1]) - 5} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최고 {lbl(mx[1])}</text>
-          <text x={Math.min(Math.max(X(mn[0]), 42), Math.max(42, W - 50))} y={Y(mn[1]) + 13} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최저 {lbl(mn[1])}</text>
+        {ext && (<>
+          <text x={ext.hi[0]} y={ext.hi[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최고 {lbl(mx![1])}</text>
+          <text x={ext.lo[0]} y={ext.lo[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최저 {lbl(mn![1])}</text>
         </>)}
         {M.pin && <g><circle cx={X(M.pin.t)} cy={Y(M.pin.p)} r={4} fill="var(--mt-foreground-brand-primary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={2} /></g>}
         {last && <circle className="sky-pulse" cx={X(last[0])} cy={Y(last[1])} r={4} fill={col} />}
