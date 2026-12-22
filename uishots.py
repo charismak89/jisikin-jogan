@@ -54,11 +54,16 @@ def fake_events(dj):
         {'date': f(4), 'kind': 'DIV', 'code': '005930', 'name': '삼성전자', 'title': '배당 기준일 주당 361원', 'rcept_no': '20261120000003'},
         {'date': f(8), 'kind': 'IR', 'code': '000660', 'name': 'SK하이닉스', 'title': 'IR 개최 공시', 'approx': True, 'rcept_no': '20261126000004'}], 'errors': []})
 
-def fake_watch(path, dj, query=''):
+def fake_watch(path, dj, query='', clock=None):
     """관심종목, 코스피 일봉, 일정 가짜 응답(2026-11-27). 실제 값이 아니다"""
     if path == '/v1/stocks': return json.dumps({'items': US if 'mk=us' in query else WATCH})
     if path == '/v1/events': return fake_events(dj)
-    if path == '/v1/flow': return json.dumps({'date': dj['issue'], 'foreign': 14373, 'inst': 1777, 'retail': -20119, 'other': 3969})   # 2026-11-27 수급 줄
+    if path == '/v1/flow':
+        # 중계기는 08시대부터 그날 값을 준다(2026-12-23 08:51 실측). 그 전과 주말은 앞 평일 날짜로 둔다
+        d = clock or clock_at('12:00', dj['issue'])
+        if d.hour < 8: d -= dt.timedelta(days=1)
+        while d.weekday() > 4: d -= dt.timedelta(days=1)
+        return json.dumps({'date': d.date().isoformat(), 'foreign': 14373, 'inst': 1777, 'retail': -20119, 'other': 3969})   # 2026-11-27 수급 줄
     if path == '/v1/quotes':
         items = {}
         for i, (c, n, m) in enumerate(WATCH):
@@ -136,7 +141,7 @@ def shoot(b, origin, w, h, dark, out, relay, body, day_body=None, frag='', page=
             return r.fulfill(status=200, content_type='application/json', body=fake_perp(perp[1], r.request.post_data), headers={'Access-Control-Allow-Origin': '*'})
         if watch and relay and u.startswith(relay):
             rest = u[len(relay):]
-            wb = fake_watch(rest.split('?')[0], watch, rest.partition('?')[2])
+            wb = fake_watch(rest.split('?')[0], watch, rest.partition('?')[2], clock)
             if wb: return r.fulfill(status=200, content_type='application/json', body=wb, headers={'Access-Control-Allow-Origin': '*'})
         if body and relay and u.startswith(relay):
             return r.fulfill(status=200, content_type='application/json', body=body, headers={'Access-Control-Allow-Origin': '*'})
