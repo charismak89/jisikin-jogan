@@ -42,9 +42,9 @@ function answer(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed
   const D = data.day, E = D.ent[0], f = data.forecast
   if (view === 'overnight') {
     const has = f.low != null && f.high != null
-    return { small: `${ph === 'pre' || ph === 'live' ? '오늘' : kd(data.issue)} 코스피 시초가 범위(야간선물 기준)`,
+    return { small: `${ph === 'pre' || ph === 'live' ? '오늘' : kd(data.issue)} 코스피 시초가 범위${data.signals.k200n_pct != null ? '(야간선물 기준)' : ''}`,
       big: has ? `${nf(f.low!)} ~ ${nf(f.high!)}` : '범위를 못 냈어요', num: has,
-      sub: M.bigDir != null ? <span className={tone(M.bigDir)}>{prevName(E, data.issue)} 종가보다 <span className="num">{sg(M.bigDir)}</span> 안팎</span> : null,
+      sub: has && M.bigDir != null ? <span className={tone(M.bigDir)}>{prevName(E, data.issue)} 종가보다 <span className="num">{sg(M.bigDir)}</span> 안팎</span> : null,
       chart: '밤사이 흐름(해외 추종가)' }
   }
   if (view === 'session') {
@@ -101,7 +101,11 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   useEffect(() => setFlip(false), [ph])
   const view = flip && alt ? alt : primary
   const mk = (v: View, e: Ent) => build(v, ph, F, data, live, feed, now, e)
-  const M = mk(view, K), A = answer(view, ph, F, data, live, feed, now, M)
+  // 장중과 마감 뒤에 중계기도 추종가도 못 받으면 build() 는 07:45 때의 추종가를 돌려준다. '지금'이나 '마감' 값이 아니라서 비운다(스펙 3장)
+  const seen = (e: Ent) => live.useKrx(e) || live.S[e.key].pts.length > 0
+  const M0 = mk(view, K), M = view === 'session' && !seen(K) ? { ...M0, big: '—', bigDir: null } : M0
+  const failed = view === 'proxy' ? feed?.ok === false : view === 'session' && !seen(K) && live.liveOK === false
+  const A = answer(view, ph, F, data, live, feed, now, M)
   const old = ph === 'dawn' || ph === 'weekend' || ph === 'late'   // 화면의 값이 지난 회차 것인 때
 
   const [zoom, setZoom] = useState<string | null>(null)   // 크게 볼 차트의 종목 key
@@ -111,7 +115,10 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const zE = data.day.ent.find((e) => e.key === zoom), zView = zE?.key === KEY ? view : primary
   const Z = zE ? mk(zView, zE) : null
 
-  const tiles = mk(primary, K).tiles.filter((t) => t.key !== KEY)
+  const tiles = mk(primary, K).tiles.filter((t) => t.key !== KEY).map((t) => {
+    const e = data.day.ent.find((x) => x.key === t.key)!
+    return { ...t, e, p: primary === 'session' && !seen(e) ? null : t.p }
+  })
   const proxyAll = primary === 'proxy'
   const noVal = proxyAll && feed?.ok === false ? '미확보' : '—'
   const rs = recent(data.k20.rows), hit = rs.filter((r) => r.in_range).length, scored = rs.length >= 10
@@ -120,14 +127,14 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const hasRange = data.forecast.low != null && data.forecast.high != null
   const cta = !data.concl.length || (!hasRange && !old) ? '브리핑 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
   const cap = caption(view, ph, F, data, now, M)
-  const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot)
+  const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(K))
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
       <section aria-label="지금 시장" className="-mx-4 rounded-b-2xl bg-card px-4 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-lg lg:p-6 lg:shadow-xs lg:ring-1 lg:ring-line-2">
         <div className="flex min-h-touch items-center justify-between gap-2">
           <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}</h2>
-          {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)} aria-pressed={flip}
+          {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
             className="relative shrink-0 after:absolute after:-inset-1.5">⇆ {flip ? '돌아가기' : primary === 'session' ? '아침 범위' : '낮 코스피'}</Button>}
         </div>
         <p className={cn('font-bold tracking-tight', A.num ? 'num text-display3' : 'text-title3', A.big.startsWith('—') && 'text-fg-2', view === 'proxy' && A.num && tone(A.dir))}>
@@ -140,7 +147,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           <h3 className="min-w-0 text-caption1 font-semibold text-fg-2">{A.chart}</h3>
           <ZoomButton onClick={() => setZoom(KEY)} />
         </div>
-        <Chart M={M} now={now} empty={view === 'proxy' && feed?.ok === false ? '시세를 못 받았어요' : undefined} />
+        <Chart M={M} now={now} empty={failed ? '시세를 못 받았어요' : undefined} />
         {(cap || proxyBadge) && <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption1 text-fg-2">
           {proxyBadge && <span className="rounded-full border border-line px-2 py-0.5 font-bold">추종가</span>}<span className="num">{cap}</span>
         </p>}
@@ -157,7 +164,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           </div>
           <List label="종목별 시초가 범위와 등락" className="divide-y-0">
             {tiles.map((t) => {
-              const e = data.day.ent.find((x) => x.key === t.key)!, proxy = proxyAll || !!t.tag
+              const e = t.e, proxy = proxyAll || !!t.tag
               return <ListRow key={t.key} onClick={() => setZoom(t.key)} lead={<Mark>{t.name.startsWith('SK') ? 'SK' : t.name.slice(0, 2)}</Mark>}
                 title={t.name} sub={<span className="num">{e.lo_v != null && e.hi_v != null ? `${nf(e.lo_v)} ~ ${nf(e.hi_v)}${e.unit}` : '범위 없음'}</span>}
                 value={<span className={tone(t.p)}>{t.p == null ? noVal : sg(t.p)}</span>}
@@ -193,7 +200,11 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
             <button type="button" onClick={() => setPage('market')} className="mt-1 flex min-h-touch w-full items-center justify-center gap-1 rounded-10 text-label1 font-semibold text-fg-2 hover:bg-fill hover:text-fg">모두 보기<Chevron /></button>
           </Card>
         )}
-        <Disclosure summary="시초가 범위 계산 방법" className="px-2">{data.stock_note || '야간선물과 해외 추종가 평균에 최근 오차를 더하고 뺀 범위예요.'}</Disclosure>
+        <Disclosure summary="시초가 범위 계산 방법" className="px-2">
+          <p>{data.signals.k200n_pct != null ? '코스피 범위는 야간선물 등락률에 마감 뒤 추종가 변화의 절반을 더해 가운데를 잡고, 야간선물이 크게 움직인 날일수록 넓혀요. 월요일에는 주말에 추종가가 움직인 만큼 더 넓혀요.'
+            : '코스피 범위는 야간선물이 없는 날이라 미국 시장 신호를 보고 평소보다 넓게 잡았어요.'}</p>
+          <p className="mt-2">{data.stock_note || '종목 범위는 야간선물과 해외 추종가의 평균에 최근 오차를 더하고 뺀 값이에요.'}</p>
+        </Disclosure>
       </div>
 
       {page === 'score' && <FullPage title={scored ? '채점 기록' : '코스피 20거래일 기록'} onClose={closePage}><ScoreCard data={data} /><K20Chart data={data} /></FullPage>}

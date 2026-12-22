@@ -192,7 +192,7 @@ export default function App() {
             </div>
             <TabsContent value="dash">
               {/* 실험실 토스형 첫 화면(스펙 docs/specs/2026-12-22-toss-style-today.md). 메인 전환 때 아래 옛 배치를 미니앱에 남길지 정한다 */}
-              {LAB ? live && <Today data={data} live={live} feed={feed} onBrief={() => go('brief')} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+              {LAB ? live && <Today data={data} live={live} feed={feed} onBrief={() => { go('brief'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=tab][data-state=active]')?.focus({ preventScroll: true })) }} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
                   {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위.
                       2026-12-12 메인 전환 7.28(KK "지식인 조간 실험실도 메인 머지해도될듯"): LAB 조건을 지워 메인 웹에도 나온다 */}
