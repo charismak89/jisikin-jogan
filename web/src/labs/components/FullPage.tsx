@@ -4,11 +4,13 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './ui/button'
+import { cn } from '../lib/cn'
 
 const FOCUS = 'button:not([disabled]), a[href], summary, [tabindex="0"]'
 const onTop = () => !!(history.state as { jjPage?: number } | null)?.jjPage
 
-export function FullPage({ title, onClose, children, footer }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode }) {
+/** head 를 주면 제목 글자 대신 그 내용을 머리에 둔다(3분 읽기의 진행 막대). 이때 바탕은 흰 면이고 1024px 부터 창 높이를 고정한다(장마다 창이 커졌다 줄지 않게) */
+export function FullPage({ title, onClose, children, head, footer }: { title: string; onClose: () => void; children: React.ReactNode; head?: React.ReactNode; footer?: React.ReactNode }) {
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -23,8 +25,8 @@ export function FullPage({ title, onClose, children, footer }: { title: string; 
       if (e.key === 'Tab' && panel.current) {
         const f = [...panel.current.querySelectorAll<HTMLElement>(FOCUS)].filter((x) => x.getClientRects().length)
         if (!f.length) return
-        const i = f.indexOf(document.activeElement as HTMLElement)
-        if (e.shiftKey ? i <= 0 : i < 0 || i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus() }
+        const a = document.activeElement, out = !panel.current.contains(a)
+        if (out || a === (e.shiftKey ? f[0] : f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus() }
       }
     }
     window.addEventListener('popstate', onPop); window.addEventListener('keydown', onKey)
@@ -40,12 +42,12 @@ export function FullPage({ title, onClose, children, footer }: { title: string; 
   return createPortal(
     <div className="fixed inset-0 z-40 flex items-stretch justify-center bg-scrim lg:items-center lg:p-8" onClick={() => history.back()}>
       <div ref={panel} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full flex-col bg-bg-2 lg:h-auto lg:max-h-[88vh] lg:max-w-[640px] lg:rounded-lg lg:shadow-md">
+        className={cn('flex h-full w-full flex-col lg:max-h-[88vh] lg:max-w-[640px] lg:rounded-lg lg:shadow-md', head ? 'bg-card lg:h-[720px]' : 'bg-bg-2 lg:h-auto')}>
         <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
-          <h2 className="min-w-0 text-headline1 font-bold text-fg">{title}</h2>
+          {head ?? <h2 className="min-w-0 text-headline1 font-bold text-fg">{title}</h2>}
           <Button ref={closeBtn} variant="assistive" onClick={() => history.back()} className="min-h-touch shrink-0">닫기</Button>
         </div>
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-1 sm:px-6">{children}</div>
+        <div data-scroll className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-1 sm:px-6">{children}</div>
         {footer ? <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">{footer}</div> : null}
       </div>
     </div>,
