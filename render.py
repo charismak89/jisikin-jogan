@@ -629,6 +629,17 @@ def load_internal_terms():
         pats += [x.strip() for x in left.split('/') if len(x.strip()) >= 2]
     return pats
 
+SCREEN_FROM = '2026-12-23'   # 이 회차부터 '심사 표현'이 게이트(HOLD)에 걸린다. 그 전 회차(regress 의 지난 입력)는 경고만
+
+def load_screen_terms():
+    """CONTEXT.md '심사 표현' 절의 표 첫 열 — 앱인토스 심사에서 성과 과장, 앞일 단정으로 읽히는 말(2026-12-22 KK 2안)."""
+    pats = []
+    for m in re.finditer(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$', context_section('심사 표현'), re.M):
+        left = m.group(1)
+        if left in ('쓰지 말 것', '---') or left.startswith('-'): continue
+        pats += [x.strip() for x in left.split('/') if len(x.strip()) >= 2]
+    return pats
+
 # ---------- 본체 ----------
 def main():
     if '--today' in sys.argv:
@@ -939,7 +950,7 @@ def main():
     sc = fill.get('score') or {}
     if today_scored:
         V['VERDICT_CLASS'] = 'hit' if last.get('in_range') else 'miss'
-        V['VERDICT'] = '%s 회차 — %s' % (md(last['date']), '적중' if last.get('in_range') else '빗나감')
+        V['VERDICT'] = '%s 채점 — %s' % (md(last['date']), '구간 안' if last.get('in_range') else '구간 밖')   # 2026-12-22 KK 2안: '적중' 대신 사실 표기
         lead = sc.get('lead') or ''
         if last.get('actual_open') is not None and num(last['actual_open'], 2).replace(',', '') not in str(lead).replace(',', ''):
             warn('score.lead 에 실제 시초가 %s 가 없음' % num(last['actual_open'], 2))
@@ -958,8 +969,8 @@ def main():
         if cs:
             h = sum(1 for r in cs if r['in_range'])
             bws = [r['band_width_pct'] for r in cs if r.get('band_width_pct') is not None]
-            cov_line = '%s %d회 적중(구간 안) %.1f%% (%d/%d, 목표 80%%), 평균 구간폭 %.2f%%p' % (
-                lead_, len(cs), h / len(cs) * 100, h, len(cs), (sum(bws) / len(bws)) if bws else 0)
+            cov_line = '%s %d회 중 %d회 구간 안(%.1f%%), 평균 구간폭 %.2f%%p' % (   # 2026-12-22: '적중', '목표 80%' 를 화면에서 뺐다
+                lead_, len(cs), h, h / len(cs) * 100, (sum(bws) / len(bws)) if bws else 0)
         else:
             cov_line = '%s 채점 기록 없음' % lead_
         if nx: cov_line += ', 개장 왜곡 %d회 제외' % nx
@@ -989,7 +1000,7 @@ def main():
             len(last10), sum(1 for r in last10 if r['in_range']), ('%.2f%%p' % med) if med is not None else '—')
     else:
         V['COVERAGE'] = '누적 기록 없음'
-        V['CONF_LINE'] = '채점 기록이 쌓이면 여기에 최근 적중률이 붙습니다'
+        V['CONF_LINE'] = '채점 기록이 쌓이면 여기에 최근 채점 기록이 붙습니다'
 
     # 채점 차트 SVG (최근 16회)
     rows = [r for r in recs if r.get('low') is not None and r.get('prev_close')][-16:]
@@ -1068,13 +1079,16 @@ def main():
     lad = fill.get('ladder') or []
     kinds = [x.get('kind') for x in lad]
     if kinds != ['res', 'now', 'sup', 'sup2']: fail('ladder 는 kind 순서 res, now, sup, sup2 4개: %r' % kinds)
-    PRE = {'res': '1차 저항 — ', 'now': '', 'sup': '1차 지지 — ', 'sup2': '2차 지지 — '}
+    # 2026-12-22 KK 2안: '1차 저항, 1차 지지' 라벨을 뺐다. d 가 '12/21 장중 고가'처럼 날짜와 가격 종류로 시작하는 사실 표기다(RUNBOOK 6절)
+    LAD_FACT = re.compile(r'^\d{1,2}/\d{1,2}(\([^)]*\))?\s*(장중 고가|장중 저가|시초가|시가|고가|저가|종가)')
     o = []
     for x in lad:
         lv = as_num(x.get('level'), 'ladder.level')
         check_len('ladder.%s.d' % x.get('kind'), x.get('d'), LIMITS['ladder.d'])
-        o.append('<div class="lv %s"><span class="lvl num">%s</span><span class="lvd">%s%s</span></div>' % (
-            esc(x.get('kind')), num(lv, 2) if lv is not None else '—', PRE.get(x.get('kind'), ''), esc_keep(x.get('d'))))
+        if x.get('kind') != 'now' and not LAD_FACT.match(str(x.get('d') or '').strip()):
+            warn('ladder.%s.d "%s" — 날짜와 가격 종류(장중 고가, 장중 저가, 시가, 종가)로 시작하는 실제 거래값만 쓴다. 라운드 넘버, 계산값 금지(RUNBOOK 6절)' % (x.get('kind'), x.get('d')))
+        o.append('<div class="lv %s"><span class="lvl num">%s</span><span class="lvd">%s</span></div>' % (
+            esc(x.get('kind')), num(lv, 2) if lv is not None else '—', esc_keep(x.get('d'))))
     V['LADDER'] = ''.join(o)
     if lad and kospi_close and as_num(lad[1].get('level'), 'ladder.now') not in (None, kospi_close) and abs(as_num(lad[1].get('level'), '') - kospi_close) > 0.01:
         warn('ladder now 값 %s 가 코스피 종가 %s 와 다름' % (lad[1].get('level'), kospi_close))
@@ -1309,7 +1323,7 @@ def main():
             if x in kcl and x <= pday: tp['c'] = num(kcl[x], 2)
             if r and r.get('low') is not None:
                 tp.update(b='%s~%s' % (num(r['low'], 0), num(r['high'], 0)), o=num(r['actual_open'], 2) if r.get('actual_open') else '—',
-                          v='적중' if r.get('in_range') else '구간 밖')
+                          v='구간 안' if r.get('in_range') else '구간 밖')
             if x == d and low and high: tp.update(b='%s~%s' % (num(low, 0), num(high, 0)), v='오늘 전망')
             tips.append(tp)
         if low and high:
@@ -1389,6 +1403,9 @@ def main():
     for pat in banned:
         n = plain.count(pat)
         if n: warn('금지 표현 "%s" %d회' % (pat, n))
+    for pat in load_screen_terms():
+        n = plain.count(pat)
+        if n: warn('심사 표현 "%s" %d회 — CONTEXT.md \'심사 표현\' 표대로 바꿀 것%s' % (pat, n, '' if issue_date >= SCREEN_FROM else ' (이 회차는 게이트 무관)'))
     for pat in load_internal_terms():
         n = plain.count(pat)
         if n: warn('내부 용어 "%s" %d회 — 절차 문서에서만 쓰는 말이다. 독자용 말로 바꿀 것 (게이트 무관)' % (pat, n))
@@ -1452,6 +1469,7 @@ def main():
     hold = []
     if any(w.startswith('금지 표현') or '(상한 ' in w and '회' in w for w in WARNS): hold.append('금지 표현·횟수 초과')
     if any('(상한' in w for w in WARNS): hold.append('글자 초과')
+    if any(w.startswith('심사 표현') and '게이트 무관' not in w for w in WARNS): hold.append('심사 표현')
     if any('4,000자 초과' in w for w in WARNS): hold.append('접힘 4,000자 초과')
     if signals['k200n_pct'] is None and not signals['night_skipped']: hold.append('야간선물 미확보')
     if night_flags: hold.append('야간선물 대조 불일치(%s)' % '·'.join(night_flags))

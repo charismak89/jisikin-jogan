@@ -145,7 +145,7 @@ def main():
     else:
         recs.append(rec)
     print('%s 회차 — %s (전망 %s~%s / 실제 시초가 %s, 갭 %+.2f%%, 구간 %s)' % (
-        fdate, '적중' if verdict == 'hit' else '빗나감',
+        fdate, '구간 안' if verdict == 'hit' else '구간 밖',
         '{:,.0f}'.format(low) if low is not None else '—', '{:,.0f}'.format(high) if high is not None else '—',
         '{:,.2f}'.format(actual), gap, '안' if in_range else '밖'))
     if not dry:
@@ -184,8 +184,8 @@ def print_summary(cal):
     lead = ('%s 이후' % cfrom) if cfrom else '누적'
     h = sum(1 for r in cs if r['in_range'])
     bws = [r['band_width_pct'] for r in cs if r.get('band_width_pct') is not None]
-    print('%s %d회 — 적중(구간 안) %.1f%% (%d/%d, 목표 80%%), 평균 구간폭 %.2f%%p%s' % (
-        lead, len(cs), (h / len(cs) * 100) if cs else 0, h, len(cs), sum(bws) / len(bws) if bws else 0,
+    print('%s %d회 중 %d회 구간 안(%.1f%%), 평균 구간폭 %.2f%%p%s' % (   # 2026-12-22: 회차가 본문에 옮기는 줄이라 화면(render COVERAGE)과 같은 말
+        lead, len(cs), h, (h / len(cs) * 100) if cs else 0, sum(bws) / len(bws) if bws else 0,
         (', 개장 왜곡 %d회 제외' % nx) if nx else ''))
     if old:
         print('이전 기록 %s~%s %d/%d 은 구간 계산식이 달라 세지 않음' % (old[0]['date'], old[-1]['date'], sum(1 for r in old if r['in_range']), len(old)))
