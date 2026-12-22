@@ -7,6 +7,7 @@ import { hm, nf, sg } from '../lib/fmt'
 import { frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { KEY, Chart, FlowRow, build, lvl, useNow, useVer, type Model, type View } from './NowCard'
+import { Read } from './Read'
 import { recent, ScoreCard } from './ScoreCard'
 import { K20Chart } from './components/K20Chart'
 import { Market } from './components/Market'
@@ -109,7 +110,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const old = ph === 'dawn' || ph === 'weekend' || ph === 'late'   // 화면의 값이 지난 회차 것인 때
 
   const [zoom, setZoom] = useState<string | null>(null)   // 크게 볼 차트의 종목 key
-  const [page, setPage] = useState<'score' | 'market' | null>(null)
+  const [page, setPage] = useState<'read' | 'score' | 'market' | null>(null)
   const closeZoom = useCallback(() => setZoom(null), [])
   const closePage = useCallback(() => setPage(null), [])
   const zE = data.day.ent.find((e) => e.key === zoom), zView = zE?.key === KEY ? view : primary
@@ -125,7 +126,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const hasK20 = data.k20.rows.filter((r) => r.close != null).length >= 2
   const mkt = ([['K200N', '야간선물'], ['SOX', '반도체지수'], ['USDKRW', '원달러']] as const).flatMap(([k, l]) => { const m = data.market.find((x) => x.key === k); return m ? [{ m, l }] : [] })
   const hasRange = data.forecast.low != null && data.forecast.high != null
-  const cta = !data.concl.length || (!hasRange && !old) ? '브리핑 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
+  const cta = !data.concl.length ? '브리핑 읽기' : !hasRange && !old ? '오늘 결론 3분에 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
   const cap = caption(view, ph, F, data, now, M)
   const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(K))
 
@@ -152,8 +153,8 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           {proxyBadge && <span className="rounded-full border border-line px-2 py-0.5 font-bold">추종가</span>}<span className="num">{cap}</span>
         </p>}
         {view === 'session' && <FlowRow relay={data.day.relay} issue={data.issue} live={ph === 'live'} show={now >= data.day.t_open} />}
-        <button type="button" onClick={onBrief}
-          className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[background-color,scale] duration-(--motion-fast) ease-standard hover:bg-brand-btn-hover active:scale-[0.98]">{cta}</button>
+        <button type="button" onClick={data.concl.length ? () => setPage('read') : onBrief}
+          className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
       </section>
 
       <div className="space-y-4">
@@ -207,6 +208,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         </Disclosure>
       </div>
 
+      {page === 'read' && <Read data={data} dateLabel={kd(data.issue)} onClose={closePage} onBrief={onBrief} />}
       {page === 'score' && <FullPage title={scored ? '채점 기록' : '코스피 20거래일 기록'} onClose={closePage}><ScoreCard data={data} /><K20Chart data={data} /></FullPage>}
       {page === 'market' && <FullPage title="간밤 시장" onClose={closePage}><Market data={data} /></FullPage>}
       {Z && zE && <ChartSheet onClose={closeZoom} spec={{ kind: 'line', title: Z.label, note: [Z.note, Z.fresh].filter(Boolean).join(', ') || null,
