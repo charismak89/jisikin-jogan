@@ -631,6 +631,13 @@ def load_internal_terms():
 
 SCREEN_FROM = '2026-12-23'   # 이 회차부터 '심사 표현'이 게이트(HOLD)에 걸린다. 그 전 회차(regress 의 지난 입력)는 경고만
 
+def fill_paths(o, pat, path=''):
+    """fill.json 에서 pat 이 들어 있는 필드 경로(예: scenarios.alt.b, score.more[1]). 회차가 고칠 곳을 바로 찾게 한다"""
+    if isinstance(o, str): return [path] if pat in o else []
+    if isinstance(o, dict): return [p for k, v in o.items() for p in fill_paths(v, pat, (path + '.' if path else '') + str(k))]
+    if isinstance(o, list): return [p for i, v in enumerate(o) for p in fill_paths(v, pat, '%s[%d]' % (path, i))]
+    return []
+
 def load_screen_terms():
     """CONTEXT.md '심사 표현' 절의 표 첫 열 — 앱인토스 심사에서 성과 과장, 앞일 단정으로 읽히는 말(2026-12-22 KK 2안)."""
     pats = []
@@ -1079,14 +1086,14 @@ def main():
     lad = fill.get('ladder') or []
     kinds = [x.get('kind') for x in lad]
     if kinds != ['res', 'now', 'sup', 'sup2']: fail('ladder 는 kind 순서 res, now, sup, sup2 4개: %r' % kinds)
-    # 2026-12-22 KK 2안: '1차 저항, 1차 지지' 라벨을 뺐다. d 가 '12/21 장중 고가'처럼 날짜와 가격 종류로 시작하는 사실 표기다(RUNBOOK 6절)
+    # 2026-12-22 KK 2안: '1차 저항, 1차 지지' 라벨을 뺐다. d 가 '12/21 장중 고가'처럼 날짜와 가격 종류로 시작하는 사실 표기다(RUNBOOK 4절)
     LAD_FACT = re.compile(r'^\d{1,2}/\d{1,2}(\([^)]*\))?\s*(장중 고가|장중 저가|시초가|시가|고가|저가|종가)')
     o = []
     for x in lad:
         lv = as_num(x.get('level'), 'ladder.level')
         check_len('ladder.%s.d' % x.get('kind'), x.get('d'), LIMITS['ladder.d'])
         if x.get('kind') != 'now' and not LAD_FACT.match(str(x.get('d') or '').strip()):
-            warn('ladder.%s.d "%s" — 날짜와 가격 종류(장중 고가, 장중 저가, 시가, 종가)로 시작하는 실제 거래값만 쓴다. 라운드 넘버, 계산값 금지(RUNBOOK 6절)' % (x.get('kind'), x.get('d')))
+            warn('ladder.%s.d "%s" — 날짜와 가격 종류(장중 고가, 장중 저가, 시가, 종가)로 시작하는 실제 거래값만 쓴다. 라운드 넘버, 계산값 금지(RUNBOOK 4절, 후보는 fetch_relay 지수 줄과 score.py 가격 줄 후보 줄)' % (x.get('kind'), x.get('d')))
         o.append('<div class="lv %s"><span class="lvl num">%s</span><span class="lvd">%s</span></div>' % (
             esc(x.get('kind')), num(lv, 2) if lv is not None else '—', esc_keep(x.get('d'))))
     V['LADDER'] = ''.join(o)
@@ -1405,7 +1412,8 @@ def main():
         if n: warn('금지 표현 "%s" %d회' % (pat, n))
     for pat in load_screen_terms():
         n = plain.count(pat)
-        if n: warn('심사 표현 "%s" %d회 — CONTEXT.md \'심사 표현\' 표대로 바꿀 것%s' % (pat, n, '' if issue_date >= SCREEN_FROM else ' (이 회차는 게이트 무관)'))
+        if n: warn('심사 표현 "%s" %d회 — CONTEXT.md \'심사 표현\' 표대로 바꿀 것(%s)%s' % (pat, n, ', '.join(fill_paths(fill, pat)) or 'fill.json 밖 고정 문구',
+                                                                         ' 게이트' if issue_date >= SCREEN_FROM else ' (이 회차는 게이트 무관)'))
     for pat in load_internal_terms():
         n = plain.count(pat)
         if n: warn('내부 용어 "%s" %d회 — 절차 문서에서만 쓰는 말이다. 독자용 말로 바꿀 것 (게이트 무관)' % (pat, n))

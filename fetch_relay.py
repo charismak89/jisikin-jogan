@@ -203,7 +203,8 @@ def report(rel):
         return
     P, d = rel['prices'], rel['date']
     print('중계기 OK — %s 기준 (발행 %s)' % (d, rel['issue_date']))
-    ix = ['%s 종가 %s 시가 %s' % (k, fmt(P[k]['close']), fmt(P[k].get('open'))) for k in ('KOSPI', 'KOSDAQ') if k in P]
+    ix = ['%s 종가 %s 시가 %s' % (k, fmt(P[k]['close']), fmt(P[k].get('open'))) + ((' 고가 %s 저가 %s' % (fmt(P[k]['high']), fmt(P[k]['low']))) if P[k].get('high') is not None and P[k].get('low') is not None else '')
+          for k in ('KOSPI', 'KOSDAQ') if k in P]   # 2026-12-22 고가, 저가는 가격 줄(ladder) 후보(RUNBOOK 4절)
     print('  지수 ' + ' · '.join(ix) if ix else '  지수 없음')
     kr = ['%s %s%s' % (k, fmt(P[k]['close'], 0), (' (시가 %s)' % fmt(P[k]['open'], 0)) if k in OPEN_KEYS else '') +
           ('' if P[k].get('complete') is not False else '*') for k in KR if k in P]
