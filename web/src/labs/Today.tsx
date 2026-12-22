@@ -126,7 +126,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const hasK20 = data.k20.rows.filter((r) => r.close != null).length >= 2
   const mkt = ([['K200N', '야간선물'], ['SOX', '반도체지수'], ['USDKRW', '원달러']] as const).flatMap(([k, l]) => { const m = data.market.find((x) => x.key === k); return m ? [{ m, l }] : [] })
   const hasRange = data.forecast.low != null && data.forecast.high != null
-  const cta = !data.concl.length || (!hasRange && !old) ? '브리핑 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
+  const cta = !data.concl.length ? '브리핑 읽기' : !hasRange && !old ? '오늘 결론 3분에 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
   const cap = caption(view, ph, F, data, now, M)
   const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(K))
 

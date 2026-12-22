@@ -7,7 +7,7 @@ import { Button } from './ui/button'
 import { cn } from '../lib/cn'
 
 const FOCUS = 'button:not([disabled]), a[href], summary, [tabindex="0"]'
-const onTop = () => !!(history.state as { jjPage?: number } | null)?.jjPage
+const top = () => (history.state as { jjPage?: number } | null)?.jjPage
 
 /** head 를 주면 제목 글자 대신 그 내용을 머리에 둔다(3분 읽기의 진행 막대). 이때 바탕은 흰 면이고 1024px 부터 창 높이를 고정한다(장마다 창이 커졌다 줄지 않게) */
 export function FullPage({ title, onClose, children, head, footer }: { title: string; onClose: () => void; children: React.ReactNode; head?: React.ReactNode; footer?: React.ReactNode }) {
@@ -16,7 +16,8 @@ export function FullPage({ title, onClose, children, head, footer }: { title: st
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null
     let popped = false
-    try { history.pushState({ jjPage: 1 }, '') } catch { /* 무시 */ }
+    const id = Date.now(), onTop = () => top() === id   // 연 채로 새로 고치면 앞 기록에 옛 jjPage 가 남는다. 내가 쌓은 것만 센다
+    try { history.pushState({ jjPage: id }, '') } catch { /* 무시 */ }
     const onPop = () => { if (onTop()) return; popped = true; onClose() }
     const onKey = (e: KeyboardEvent) => {
       if (!onTop()) return
