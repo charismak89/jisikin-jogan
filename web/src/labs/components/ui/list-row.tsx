@@ -37,7 +37,7 @@ export function ListRow({ title, sub, value, valueSub, valueClassName, lead, onC
     </>
   );
   const row = 'flex min-h-touch w-full items-center gap-3 py-2.5 text-left';
-  const press = '-mx-2 rounded-10 px-2 transition-colors duration-(--motion-fast) ease-standard hover:bg-fill active:bg-fill-strong';
+  const press = '-mx-2 w-[calc(100%+1rem)] rounded-10 px-2 transition-colors duration-(--motion-fast) ease-standard hover:bg-fill active:bg-fill-strong';
   return (
     <li className={className}>
       {href ? <a href={href} className={cn(row, press)}>{inner}</a>

@@ -26,6 +26,8 @@ import { Badge } from './components/ui/badge'
 const IS_LABS = import.meta.env.MODE === 'labs'
 import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
+import { Today } from './Today'
+import { LAB } from './lab'
 import { NightFeed } from './night'
 import { frame } from './clock'
 import { TOSS, tlog, ALARM_CODE } from './toss'
@@ -35,7 +37,7 @@ import { TossAlarm } from './TossAlarm'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
 const NAV: [string, string, React.ReactNode][] = [
-  ['dash', '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
+  ['dash', LAB ? '오늘' : '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
   ...(TOSS ? [] : [['watch', '관심', <path d="m10 2.8 2.2 4.5 4.9.7-3.6 3.5.9 4.9L10 14.1l-4.4 2.3.9-4.9L2.9 8l4.9-.7z" />] as [string, string, React.ReactNode]]),
   ['schedule', '일정', <><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></>],
   ['brief', '브리핑', <><path d="M5 2.5h7l3 3v12H5z" /><path d="M8 9h5M8 12h5M8 15h3" /></>],
@@ -150,6 +152,8 @@ export default function App() {
         <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>
       </div>}
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
+        {/* 실험실 토스형 첫 화면(2026-12-22): 머리말과 면책 줄도 답과 같은 흰 면에 둔다(1024px 부터는 지금처럼 회색 바탕). 메인은 묶는 상자만 있고 모양은 같다 */}
+        <div className={LAB && data && tab === 'dash' ? 'flow-root max-lg:-mx-4 max-lg:-mt-3 max-lg:bg-card max-lg:px-4 max-lg:pt-3 sm:max-lg:-mx-6 sm:max-lg:px-6' : 'flow-root'}>
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
@@ -164,6 +168,7 @@ export default function App() {
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
         <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
+        </div>
         {TOSS && <AiNotice />}
         {!data ? (
           // 7.9-beta.2: 불러오는 동안은 카드 자리를 먼저 그린다(Skeleton). 실패 글은 그대로
@@ -186,7 +191,8 @@ export default function App() {
               </TabsList>
             </div>
             <TabsContent value="dash">
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+              {/* 실험실 토스형 첫 화면(스펙 docs/specs/2026-12-22-toss-style-today.md). 메인 전환 때 아래 옛 배치를 미니앱에 남길지 정한다 */}
+              {LAB ? live && <Today data={data} live={live} feed={feed} onBrief={() => go('brief')} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
                   {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위.
                       2026-12-12 메인 전환 7.28(KK "지식인 조간 실험실도 메인 머지해도될듯"): LAB 조건을 지워 메인 웹에도 나온다 */}
@@ -204,7 +210,7 @@ export default function App() {
                   <Market data={data} />
                   {data.stock_note && <Disclosure summary="시초가 범위 계산 방법" className="px-2">{data.stock_note}</Disclosure>}
                 </div>
-              </div>
+              </div>}
             </TabsContent>
             {!TOSS && <TabsContent value="watch"><Watch data={data} /></TabsContent>}
             <TabsContent value="schedule"><Schedule data={data} /></TabsContent>
