@@ -250,7 +250,9 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
   const end = band && !band.to ? Math.min(right, X(band.from) - ZERO_W - 6) : right
   const spots: [number, number][] = []
   for (let x = 2; x <= end; x += 8) spots.push([x, up], [x, down])
-  const cross = ([x, y]: [number, number]) => pts.filter((p) => X(p[0]) > x - 2 && X(p[0]) < x + ZERO_W + 2 && Y(p[1]) > y - 13 && Y(p[1]) < y + 4).length
+  // 점 사이가 넓어도 선이 지나가는 것을 세게 구간마다 4등분해 본다
+  const line = pts.flatMap((p, i) => (i ? [0.25, 0.5, 0.75, 1] : [1]).map((k) => { const q = pts[i - 1] ?? p; return [X(q[0] + (p[0] - q[0]) * k), Y(q[1] + (p[1] - q[1]) * k)] }))
+  const cross = ([x, y]: [number, number]) => line.filter(([lx, ly]) => lx > x - 2 && lx < x + ZERO_W + 2 && ly > y - 13 && ly < y + 4).length
   const ok = spots.filter(free).map((s) => ({ s, n: cross(s) }))
   return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
 }
@@ -281,7 +283,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
   const bandY = M.band?.to ? (Y(M.band.hi) - 5 >= 11 ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13) : null
   const busy: Box[] = ext ? [ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]) : []
   if (bandY != null) busy.push([X(M.band!.from), X(M.band!.from) + 60, bandY])
-  const zero = zeroSpot(W, X, Y, pts, M.band, busy)
+  const zero = zeroSpot(W, X, Y, pts, M.band, busy), zeroEnd = zero[0] === W - 10 - ZERO_W // 오른쪽 끝이면 끝을 맞춘다
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>
@@ -291,7 +293,7 @@ function Chart({ M, now }: { M: Model; now: number }) {
         )}
         {bandY != null && <text x={X(M.band!.from)} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
-        <text x={zero[0]} y={zero[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
+        <text x={zeroEnd ? W - 10 : zero[0]} y={zero[1]} textAnchor={zeroEnd ? 'end' : undefined} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
         {ticks.slice(1, -1).map((t, i) => <line key={i} x1={t.x} x2={t.x} y1={T} y2={H - B} stroke="var(--mt-line-neutral-primary)" />)}
         {path && <path d={path + `L${X(last[0]).toFixed(1)} ${Y(lo)}L${X(pts[0][0]).toFixed(1)} ${Y(lo)}Z`} fill={col} opacity={0.08} />}
         {path && <path d={path} fill="none" stroke={col} strokeWidth={2} strokeLinejoin="round" />}
