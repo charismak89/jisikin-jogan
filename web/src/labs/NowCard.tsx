@@ -340,11 +340,11 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
     // 선에 붙은 글자는 옆으로 조금씩 밀어 본다. 최고와 최저를 먼저 놓고 범위 글자는 상자 위, 아래, 오른쪽에서 고른다
     const slide = (x: number, ys: number[]) => [0, 12, 24, 36, 48, 60].flatMap((d) => ys.flatMap((y): [number, number][] => (d ? [[x - 36 + d, y], [x - 36 - d, y]] : [[x - 36, y]])))
     if (ext) (['hi', 'lo'] as const).forEach((k) => {
-      const [x, y] = ext[k], p = pickSpot(slide(x, k === 'hi' ? [y] : [y, y - 8, y + 8]), 72, W, H - B + 2, busy, line, Y(0), box)
+      const [x, y] = ext[k], p = pickSpot(slide(x, k === 'hi' ? [y] : [y, y - 8, y + 8]), 72, W, H - B + 5, busy, line, Y(0), box)
       ext[k] = [p[0] + 36, p[1]]; busy.push([p[0], p[0] + 72, p[1]])
     })
     const mid = (Y(b.hi) + Y(b.lo)) / 2 + 4
-    if (b.to) [bandX, bandY] = pickSpot([[x0, Y(b.hi) - 5], [x0, Y(b.lo) + 13], [x1 + 6, mid], [x1 + 6, Y(b.lo) + 4], [x1 + 6, Y(b.lo) + 13], [x1 + 6, Y(b.hi) + 4]], 58, W, H - B + 2, busy, line, Y(0), null)
+    if (b.to) [bandX, bandY] = pickSpot([[x0, Y(b.hi) - 5], [x0, Y(b.lo) + 13], [x1 + 6, mid], [x1 + 6, Y(b.lo) + 4], [x1 + 6, Y(b.lo) + 13], [x1 + 6, Y(b.hi) + 4]], 58, W, H - B + 5, busy, line, Y(0), null)
   } else if (ext) busy.push(...[ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]))
   if (bandY != null) busy.push([bandX, bandX + 60, bandY])
   const zero = zeroSpot(W, X, Y, pts, M.band, busy), zeroEnd = zero[0] === W - 10 - ZERO_W // 오른쪽 끝이면 끝을 맞춘다

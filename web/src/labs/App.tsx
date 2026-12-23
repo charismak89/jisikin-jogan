@@ -169,8 +169,8 @@ export default function App() {
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
-        {/* 실험실 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 심사 때 확인받은 위 자리 그대로 */}
-        {!LAB && <p role="note" data-part="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
+        {/* 실험실 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위 자리 그대로다. 메인 전환 때 LAB 을 지워도 TOSS 조건은 남긴다 */}
+        {(TOSS || !LAB) && <p role="note" data-part="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
         </div>
         {TOSS && <AiNotice />}
         {!data ? (

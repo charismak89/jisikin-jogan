@@ -141,8 +141,8 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const openRead = data.concl.length ? () => setPage('read') : onBrief
   // 칸이 한 줄이라 어떤 값인지는 칸 위의 작은 글에 한 번만 쓴다(2026-12-23 KK)
   const px = tiles.filter((t) => t.proxy)
-  const tileNote = view === 'overnight' ? '아래 %는 범위 가운데' : !px.length || px.length === tiles.length ? null
-    : view === 'proxy' ? (isK ? '종목은 해외 추종가' : '코스피는 야간선물') : `${px.map((t) => t.name).join(', ')} 추종가`
+  const tileNote = view === 'overnight' ? '아래 %는 시초가 범위의 가운데' : !px.length ? null : futNow ? '코스피는 야간선물, 종목은 해외 추종가'
+    : px.length === tiles.filter((t) => t.p != null).length ? '아래 %는 해외 추종가' : `${px.map((t) => t.name).join(', ')} 추종가`
   const cap = [caption(view, ph, F, data, now, M), tileNote].filter(Boolean).join(', ')
   const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(E))
 
@@ -174,7 +174,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
               className={cn('flex min-h-touch min-w-0 flex-wrap items-center justify-center gap-x-0.5 rounded-md bg-card px-0.5 py-1 min-[25rem]:gap-x-1 leading-tight transition-colors duration-(--motion-fast) ease-standard hover:bg-fill', t.key === E.key ? 'ring-2 ring-brand' : 'ring-1 ring-line-2')}>
               <span className="text-caption1 font-semibold text-fg-2">{t.name.replace(/^SK/, '')}</span>
               <b className={cn('num text-label1', tone(t.p))}>{t.p == null ? noVal : sg(t.p)}</b>
-              {t.proxy && <span className="sr-only">추종가</span>}
+              <span className="sr-only">{t.p == null ? '' : view === 'overnight' ? '범위 가운데' : t.proxy ? '추종가' : futNow ? '야간선물' : ''}</span>
             </button>
           ))}
         </div>

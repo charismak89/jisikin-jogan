@@ -12,7 +12,7 @@
 - PR ④(7.35-beta.4, 12/23 KK): 종목 카드를 없애고 첫 카드 안 세 칸으로 옮겼다(누르면 첫 카드가 그 종목으로). 시간 축에 미국장 시작과 마감(`usmarket.ts`, 서머타임과 NYSE 휴장, 조기 마감을 규칙으로 계산), 간밤 시장 이름 "코스피 야간선물", "반도체지수(SOX)".
 - 스킨(7.35-beta.5, 12/23 KK "2안도 스킨 만들어서 실험실에서 스킨변경 버튼"): 머리말 "스킨" 단추(`Skin.tsx`)가 `<html data-skin="glass">` 와 `jj-skin` 을 바꾼다. 모양은 모두 `skin.css`(`labs.html` 만 부른다)이고 붙일 자리는 `data-part`(head, tools, note, nav, answer, cta, cta-float)다. 스펙 `docs/specs/2026-12-23-lab-skin.md`. 화면을 고치면 두 스킨을 라이트와 다크로 본다.
 - PR ⑤(7.35-beta.6, 12/23 KK): 첫 화면이 412×689(KK 휴대폰 크롬의 실제 높이)에 파란 단추까지 들어온다. 종목 칸 한 줄, "크게 보기"는 숫자 오른쪽, 면책은 맨 아래(실험실 웹만). 장 초반 차트 글자 겹침은 `pickSpot`. 첫 화면을 고치면 이 크기에서 다시 본다.
-- 메인 전환 때 할 일: `App.tsx` 의 `LAB` 다섯 곳(탭 이름, 머리말 흰 면과 여백, 면책 위와 아래, 첫 탭), `zoom-button.tsx` 두 곳, `NowCard.tsx` 의 `LAB &&`(시간 축 네 곳, `placeTicks`, `pickSpot`, 범위 글자 순서), `Market.tsx` `NAME` 과 `ChartSheet.tsx` `usBand` 의 조건을 지우고, 미니앱(`TOSS`)도 바꿀지 KK 가 정한다. 미니앱은 TossAlarm, ShareCard 가 옛 배치에 있다.
+- 메인 전환 때 할 일: `App.tsx` 의 `LAB` 다섯 곳(탭 이름, 머리말 흰 면과 여백, 면책 위와 아래, 첫 탭. 위 면책의 `TOSS` 조건은 남긴다), `zoom-button.tsx` 두 곳, `NowCard.tsx` 의 `LAB &&`(시간 축 네 곳, `placeTicks`, `pickSpot`, 범위 글자 순서), `Market.tsx` `NAME` 과 `ChartSheet.tsx` `usBand` 의 조건을 지우고, 미니앱(`TOSS`)도 바꿀지 KK 가 정한다. 미니앱은 TossAlarm, ShareCard 가 옛 배치에 있다.
 - 열린 항목: KK 가 휴대폰으로 `/labs/` 를 평일 5일 써 보고 메인 전환, 고치기, 그만두기를 정한다. 코인 집사와 ETF 집사는 그 결과를 본 뒤 옮긴다(KK 12/22 "계획대로해").
 - 열린 항목: KK 가 두 스킨을 번갈아 써 보고 하나로 갈지, 메인에 스킨 고르기를 넣을지 정한다("이게 괜찮으면 아예 메인 적용할때도 스킨을 유저가 고를수 있게할까봐"). 넣으면 `DESIGN.md` 1절(유리 질감, 바탕, 모서리)과 원본 토큰을 같이 고친다. 휴대폰에서 내려 볼 때 버벅이는지도 본다.
 
