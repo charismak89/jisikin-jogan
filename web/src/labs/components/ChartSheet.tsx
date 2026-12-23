@@ -6,7 +6,7 @@
 // 차트는 창을 열 때 한 번 만들고, 15초 실시간 갱신은 데이터만 바꾼다(확대, 이동 상태를 지키려고. 2026-11-27 검수)
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { IChartApi, IPriceLine, ISeriesApi, ISeriesMarkersPluginApi, SeriesType, Time } from 'lightweight-charts'
+import type { IChartApi, IPanePrimitive, IPriceLine, Logical, ISeriesApi, ISeriesMarkersPluginApi, SeriesType, Time } from 'lightweight-charts'
 import type { DayOhlc, K20Row, Ohlc, Pt } from '../../types'
 import { md, nf, sg } from '../../lib/fmt'
 import { Button } from './ui/button'
@@ -16,6 +16,7 @@ export type BigSpec =
   | { kind: 'line'; title: string; note?: string | null
       pts: Pt[]; x0?: number; x1?: number   // 시간축 범위(ms). 카드 차트와 같은 범위(예: 09:00~15:30)를 비워서라도 보인다
       band?: { lo: number; hi: number } | null; pin?: { t: number; p: number; label: string } | null
+      us?: { open: number; close: number }[]   // 미국 정규장(2026-12-23 실험실). 옅은 띠와 글자로 표시한다
       level?: (p: number) => string   // % → 지수나 원(없으면 % 만)
       candles?: Ohlc[] | null }       // 1분봉 캔들(%, 봉 끝 시각). 있으면 선/봉을 고른다
   | { kind: 'k20'; title: string; note?: string | null; rows: K20Row[]; ohlc?: DayOhlc[] | null }   // ohlc: 코스피 일봉(2026-11-27 실험실). 있으면 선/봉을 고른다
@@ -87,6 +88,24 @@ function candleData(spec: Extract<BigSpec, { kind: 'line' }>, iv: number) {
   const data = [...m].map(([time, v]) => ({ time, ...v }))
   const { head, tail } = pad(data.map((d) => d.time), W, spec.x0, spec.x1)
   return { data, all: [...head, ...data, ...tail] }
+}
+
+/** 미국 정규장 띠(2026-12-23 실험실). 시세 선 아래에 옅게 깔고, 글자는 위쪽에 시작과 마감을 한 줄씩 쓴다(폭이 좁아도 서로 겹치지 않게) */
+function usBand(chart: IChartApi, col: Record<string, string>, font: string, get: () => { open: number; close: number }[]): IPanePrimitive<Time> {
+  const at = (t: number) => { const s = chart.timeScale(), i = s.timeToIndex(ts(t) as Time, true); return i == null ? null : s.logicalToCoordinate(i as unknown as Logical) }
+  const spans = () => { const r = chart.timeScale().getVisibleRange() as { from: number; to: number } | null
+    return r ? get().flatMap((u) => { const a = at(u.open), b = at(u.close); return a != null && b != null && b > a ? [{ ...u, a, b }] : [] }) : [] }
+  return { paneViews: () => [
+    { zOrder: () => 'bottom', renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace(({ context: c, mediaSize }) => {
+      c.fillStyle = col.us; spans().forEach((u) => c.fillRect(u.a, 0, u.b - u.a, mediaSize.height)) }) }) },
+    { zOrder: () => 'top', renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace(({ context: c, mediaSize }) => {
+      c.font = `12px ${font}`; c.textBaseline = 'top'; c.lineWidth = 3; c.strokeStyle = col.card; c.fillStyle = col.txt
+      spans().forEach((u) => ([[u.a, `미국장 시작 ${hhmm(ts(u.open))}`, 4], [u.b, `미국장 마감 ${hhmm(ts(u.close))}`, 20]] as const).forEach(([x, text, y]) => {
+        if (x < 0 || x > mediaSize.width + 1) return
+        const w = c.measureText(text).width, left = Math.min(Math.max(y === 4 ? x + 4 : x - w - 4, 2), mediaSize.width - w - 2)
+        c.strokeText(text, left, y); c.fillText(text, left, y)
+      })) }) }) },
+  ] }
 }
 
 /** 두 칸 고르기 단추(몽타주 Tabs 모양을 작게) */
@@ -226,7 +245,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
           card, txt: solidOn(colorOf('--mt-foreground-neutral-secondary'), card), fg: solidOn(colorOf('--mt-foreground-neutral-primary'), card),
           grid: colorOf('--mt-line-neutral-primary', 0.6), up: colorOf('--mt-fin-up'), down: colorOf('--mt-fin-down'),
           bandLine: colorOf('--mt-foreground-cautionary-primary'), bandFill: colorOf('--mt-foreground-cautionary-primary', 0.28),
-          brand: colorOf('--mt-foreground-brand-primary'), pos: colorOf('--mt-foreground-positive-primary'),
+          brand: colorOf('--mt-foreground-brand-primary'), us: colorOf('--mt-surface-neutral-secondary'), pos: colorOf('--mt-foreground-positive-primary'),
         }
         chart = lc.createChart(box.current, {
           autoSize: true,
@@ -255,6 +274,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
             upColor: col.up, downColor: col.down, borderUpColor: col.up, borderDownColor: col.down, wickUpColor: col.up, wickDownColor: col.down,
             priceLineVisible: false, lastValueVisible: true, priceFormat: fmt, autoscaleInfoProvider: auto, visible: false,
           }) : undefined
+          chart.panes()[0].attachPrimitive(usBand(chart, col, getComputedStyle(document.body).fontFamily, () => { const s = specRef.current; return s.kind === 'line' ? s.us ?? [] : [] }))
           L = { lc, chart, main, cand, markers: lc.createSeriesMarkers(main, []), cmarkers: cand ? lc.createSeriesMarkers(cand, []) : undefined, lines: [], col, framed: '' }
           chart.subscribeCrosshairMove((pr) => {
             if (typeof pr.time === 'number') {

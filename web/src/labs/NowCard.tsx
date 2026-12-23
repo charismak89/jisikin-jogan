@@ -5,10 +5,12 @@ import type { DayData, Ent, Ohlc, Pt } from '../types'
 import type { Live } from '../lib/live'
 import { band } from '../lib/live'
 import { arrow, hm, kstDay, md, nf, sg, tk } from '../lib/fmt'
-import { dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
+import { at, dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
 import { RELAY_OFF } from './toss'
+import { LAB } from './lab'
+import { usSessions, type UsSess } from './usmarket'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
 import { ZoomButton } from './components/ui/zoom-button'
@@ -16,13 +18,13 @@ import { Tick } from './components/ui/tick'
 
 export type View = 'session' | 'overnight' | 'proxy'
 type Sky = 'dawn' | 'day' | 'dusk' | 'night'
-interface Mark { t: number; label: string }
+interface Mark { t: number; label: string; name?: string }   // name 이 있으면 시각 아래에 이름을 한 줄 더 쓴다(실험실)
 export interface Model {
   sky: Sky; status: string; dot: 'live' | 'calm' | 'night'
   label: string; big: string; bigDir: number | null; level?: string; badge?: string
   note?: string | null; foot?: string | null
   lines: Pt[]; x0: number; x1: number; band?: { lo: number; hi: number; from: number; to?: number } | null
-  marks: Mark[]; pin?: { t: number; p: number; label: string } | null
+  marks: Mark[]; us?: UsSess[]; pin?: { t: number; p: number; label: string } | null
   tiles: { key: string; name: string; p: number | null; tag: string | null }[]
   fresh: string | null
   cand?: Ohlc[] | null   // 크게 보기 캔들(실험실, 2026-11-27). 없으면 선만
@@ -47,6 +49,16 @@ const closePct = (live: Live, e: Ent) => { const s = live.sessPts(e); return s.l
 /** 종목 값 표시: 코스피는 지수(소수 2자리), 종목은 호가 단위 원. 추정치는 ≈ */
 export const lvl = (e: Ent, base: number, p: number, approx: boolean) =>
   (approx ? '≈' : '') + (e.key === KEY ? nf(base * (1 + p / 100), 2) : nf(tk(e, base * (1 + p / 100)), 0) + (e.unit || ''))
+
+/** 실험실 시간 축(2026-12-23 KK): 눈금마다 시각과 이름을 쓰고 미국 정규장 시작과 마감을 넣는다. 마감이 다른 눈금과 같은 시각이면 하나로 합친다 */
+function axis(x0: number, x1: number, own: [number, string][]): { marks: Mark[]; us: UsSess[] } {
+  const us = usSessions(x0, x1), marks: Mark[] = own.map(([t, name]) => ({ t, label: hm(t), name }))
+  us.forEach((s) => ([[s.open, '미국장 시작'], [s.close, '미국장 마감']] as const).forEach(([t, name]) => {
+    const same = marks.find((m) => Math.abs(m.t - t) < 6e5)
+    if (same) same.name = name; else if (t >= x0 && t <= x1) marks.push({ t, label: hm(t), name })
+  }))
+  return { marks, us }
+}
 
 export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed: NightFeed | null, now: number, E: Ent): Model {
   const D = data.day, isK = E.key === KEY
@@ -90,6 +102,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: [...E.path, ...live.tailPts(E).map((b) => [b[0], b[1]] as Pt)], x0: D.t_prev, x1: D.t_open,
       band: E.lo != null && E.hi != null ? { lo: E.lo, hi: E.hi, from: D.t_open - (D.t_open - D.t_prev) * 0.06 } : null,
       marks: [{ t: D.t_prev, label: `${S.prev_close} 마감` }, { t: D.t_night, label: `야간 ${hm(D.t_night)}` }, { t: D.t_open, label: `${S.open} 개장` }],
+      ...(LAB && axis(D.t_prev, D.t_open, [[D.t_prev, '마감'], [D.t_night, '야간 마감'], [D.t_open, '개장']])),
       pin: E.night != null ? { t: D.t_night, p: E.night, label: '야간선물' } : null,
       tiles: tiles(center, () => null),
       fresh: `${data.signals.perp_asof ?? '07:45'} 회차`,
@@ -108,6 +121,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: live.sessPts(E).map((b) => [b[0], b[1]] as Pt), x0: D.t_open, x1: D.t_close,
       band: E.lo != null && E.hi != null ? { lo: E.lo, hi: E.hi, from: D.t_open, to: D.t_open + (D.t_close - D.t_open) * 0.1 } : null,
       marks: [{ t: D.t_open, label: `${S.open} 개장` }, { t: D.t_open + 3 * 3600e3, label: '정오' }, { t: D.t_close, label: `${S.close} 마감` }],
+      ...(LAB && axis(D.t_open, D.t_close, [[D.t_open, '개장'], [at(data.issue, 0, '12:00'), '정오'], [D.t_close, '마감']])),
       pin: o != null ? { t: D.t_open + 6e4, p: o, label: '시가' } : null,
       tiles: tiles((e) => (live.preOpen(e) ? null : live.lastPct(e)), (e) => (live.useKrx(e) ? null : '추종가')),
       fresh: done ? null : krx ? '15초마다' : null,
@@ -129,6 +143,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: fu.pts, x0: F.nightStart, x1,
       band: null,
       marks: [{ t: F.nightStart, label: '18:00' }, { t: F.usOpen, label: `미국장 ${hm(F.usOpen)}` }, { t: F.nightEnd, label: '06:00' }],
+      ...(LAB && axis(F.nightStart, x1, [[F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감']])),
       pin: null,
       tiles: tiles((e) => (e.key === KEY ? fu.pct : feed?.S[e.key].last ?? null), () => null),
       fresh: done ? endLabel : fu.asof ? `${hm(fu.asof)} 기준${fu.state === 'live' ? ' · 10초마다' : ''}` : null,
@@ -151,6 +166,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
     band: null,
     marks: [{ t: F.base, label: `${S.close} 마감` }, { t: F.nightStart, label: '18:00' }, { t: F.usOpen, label: `미국장 ${hm(F.usOpen)}` }, { t: F.nightEnd, label: '06:00' },
       ...(x1 > F.nightEnd + 3600e3 ? [{ t: x1, label: '지금' }] : [])],
+    ...(LAB && axis(F.base, x1, [[F.base, '마감'], [F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감'], ...(x1 > F.nightEnd + 3600e3 ? [[x1, '지금'] as [number, string]] : [])])),
     pin: null,
     tiles: tiles((e) => (e.key === KEY && futOK && fu ? fu.pct : feed?.S[e.key].last ?? null), () => null),
     fresh: st?.lastT ? `${hm(st.lastT)} 기준${feed && feed.fails >= 3 ? ' · 지연' : ''}` : null,
@@ -257,6 +273,24 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
   return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
 }
 
+/** 두 줄 눈금 글자(시각, 이름) 자리. 양 끝, 미국장, 나머지 순서로 놓고 겹치면 18px(하나로 묶은 미국장은 40px)까지 옆으로 민다. 그래도 겹치면 뺀다.
+ *  주말처럼 축이 길어 미국장 시작과 마감이 붙으면 '23:30~06:00 미국장' 하나로 묶는다 */
+interface Spot { t: number; label: string; name: string; left: number; w: number }
+function placeTicks(ticks: (Mark & { x: number })[], us: UsSess[], X: (t: number) => number, W: number): Spot[] {
+  const wide = (s: string) => [...s].reduce((n, c) => n + (c >= '가' ? 11.5 : c === ' ' || c === ':' ? 3.5 : 7.5), 0)
+  const tight = us.filter((s) => X(s.close) - X(s.open) < 62)
+  const list = ticks.filter((m) => !tight.some((s) => (m.name ?? '').startsWith('미국장') && (m.t === s.open || Math.abs(m.t - s.close) < 6e5)))
+    .map((m, i, a) => ({ t: m.t, x: m.x, label: m.label, name: m.name ?? '', rank: i === 0 || i === a.length - 1 ? 0 : m.name?.startsWith('미국장') ? 1 : 2 }))
+  tight.forEach((s) => list.push({ t: s.open, x: (X(s.open) + X(s.close)) / 2, label: `${hm(s.open)}~${hm(s.close)}`, name: '미국장', rank: 1 }))
+  const out: Spot[] = []
+  list.sort((a, b) => a.rank - b.rank || a.t - b.t).forEach((m) => {
+    const w = Math.ceil(Math.max(wide(m.label), wide(m.name))) + 2, home = Math.min(Math.max(m.x - w / 2, 0), W - w)
+    const free = (l: number) => l >= 0 && l + w <= W && out.every((o) => l >= o.left + o.w + 3 || l + w + 3 <= o.left)
+    for (let d = 0; d <= (m.name === '미국장' ? 40 : 18); d++) for (const l of [home - d, home + d]) if (free(l)) { out.push({ t: m.t, label: m.label, name: m.name, left: l, w }); return }
+  })
+  return out
+}
+
 export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; now: number; empty?: string }) {
   const [ref, W] = useWidth()
   const H = 128, T = 18, B = 16
@@ -275,6 +309,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
   const ticks = M.marks.filter((m) => m.t >= M.x0 && m.t <= M.x1).map((m) => ({ ...m, x: X(m.t) })).sort((a, b) => a.x - b.x)
   const shown: typeof ticks = []
   ticks.forEach((t, i) => { const prev = shown[shown.length - 1]; if (!prev || t.x - prev.x >= 64) shown.push(t); else if (i === ticks.length - 1) { shown.pop(); shown.push(t) } })
+  const two = LAB && M.marks.some((m) => m.name) ? placeTicks(ticks, M.us ?? [], X, W - 8) : null
   const lbl = (v: number) => sg(v)
   // 글자 자리(12px 기준 [왼쪽, 오른쪽, 밑줄 y]). 최고, 최저, 07:45 범위 자리를 먼저 정하고 '기준 0%'는 겹치지 않는 곳에 둔다(2026-12-22: 개장 전 왼쪽 끝에서 '최고'와 겹쳤다)
   type Box = [number, number, number]
@@ -291,6 +326,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
           <rect x={X(M.band.from)} width={Math.max(4, X(M.band.to ?? M.x1) - X(M.band.from))} y={Y(M.band.hi)} height={Math.max(2, Y(M.band.lo) - Y(M.band.hi))}
             className="fill-band stroke-band-line" strokeWidth={1} rx={3} />
         )}
+        {two && M.us?.map((s) => <rect key={s.open} x={X(s.open)} width={Math.max(0, X(s.close) - X(s.open))} y={T} height={H - B - T} fill="var(--mt-surface-neutral-secondary)" />)}
         {bandY != null && <text x={X(M.band!.from)} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
         <text x={zeroEnd ? W - 10 : zero[0]} y={zero[1]} textAnchor={zeroEnd ? 'end' : undefined} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
@@ -310,11 +346,13 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
         {ticks.map((t, i) => <span key={i} className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg-3" style={{ left: t.x }} />)}
         {now > M.x0 && now < M.x1 && <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-inverse" style={{ left: nowX }} />}
       </div>
-      <div className="relative mt-1 h-4 text-caption1 text-fg-2" style={{ width: W - 8 }}>
+      {two ? <div className="relative mt-1 h-8 text-caption1 leading-4 text-fg-2" style={{ width: W - 8 }}>
+        {two.map((t) => <span key={t.t} className="absolute whitespace-nowrap text-center" style={{ left: t.left, width: t.w }}><span className="num">{t.label}</span><br />{t.name}</span>)}
+      </div> : <div className="relative mt-1 h-4 text-caption1 text-fg-2" style={{ width: W - 8 }}>
         {shown.map((t, i) => (
           <span key={i} className={`absolute whitespace-nowrap ${i === 0 && t.x < 30 ? '' : t.x > W - 60 ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: t.x }}>{t.label}</span>
         ))}
-      </div>
+      </div>}
     </div>
   )
 }
