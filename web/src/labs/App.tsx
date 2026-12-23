@@ -126,7 +126,7 @@ export default function App() {
     const name = tab === 'dash' ? 'range_view' : tab === 'brief' ? 'brief_open' : tab === 'schedule' ? 'schedule_open' : null
     if (!name || logged.current.has(name)) return
     logged.current.add(name)
-    tlog(name, { issue: data.issue })
+    tlog(name, { issue: data.issue, design: NEW ? 'new' : 'old' })
   }, [data, tab])
   const live = useMemo(() => (data ? new Live(data.day) : null), [data])
   useEffect(() => (live ? live.start() : undefined), [live])
@@ -157,19 +157,19 @@ export default function App() {
         <header className={`${NEW && data ? 'mb-1' : 'mb-3'} flex items-center justify-between gap-2`}>
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
-            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">{TOSS ? <>제 {data.issue_no} 호 · {data.date_label}</> : <><span className="max-[410px]:sr-only">제 {data.issue_no} 호 · </span>{data.date_label.replace(/^\d{4}년 /, '')}</>}</h1>}
+            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2"><span className={TOSS ? undefined : 'max-[410px]:sr-only'}>제 {data.issue_no} 호 · </span>{data.date_label.replace(/^\d{4}년 /, '')}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
             {!TOSS && live && live.KRX && <Feedback live={live} tab={tab} />}
-            {!TOSS && <DesignButton />}
+            <DesignButton />
             {!TOSS && <ThemeButton />}
             {TOSS && <TossShare />}
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
-        {/* 새 디자인의 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위 자리 그대로다 */}
-        {(TOSS || !NEW) && <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
+        {/* 새 디자인의 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위에 두고 새 디자인에서는 상자 없이 한 줄로 쓴다 */}
+        {(TOSS || !NEW) && <p role="note" className={NEW ? 'mb-2 text-caption1 text-fg-2' : 'mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2'}>참고용 정보예요. 투자 권유가 아니에요.</p>}
         </div>
         {TOSS && <AiNotice />}
         {!data ? (
@@ -194,7 +194,7 @@ export default function App() {
             </div>
             <TabsContent value="dash">
               {/* 새 디자인 첫 화면(스펙 docs/specs/2026-12-22-toss-style-today.md). 아니면 이전 디자인(7.34 까지의 배치) */}
-              {NEW ? live && <Today data={data} live={live} feed={feed} onBrief={() => { go('brief'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=tab][data-state=active]')?.focus({ preventScroll: true })) }} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+              {NEW ? live && <Today data={data} live={live} feed={feed} alarm={TOSS && !!ALARM_CODE && <TossAlarm />} share={TOSS && <ShareCard />} onBrief={() => { go('brief'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=tab][data-state=active]')?.focus({ preventScroll: true })) }} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
                   {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위.
                       2026-12-12 메인 전환 7.28(KK "지식인 조간 실험실도 메인 머지해도될듯"): LAB 조건을 지워 메인 웹에도 나온다 */}

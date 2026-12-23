@@ -1,4 +1,4 @@
-/* 새 디자인의 배경과 색(2026-12-23 KK "기본스킨배치에 백그라운드는 글래스스킨에서 쓰는 그라데이션"). index.html 과 labs.html 이 부른다.
+/* 새 디자인의 배경과 색(2026-12-23 KK "기본스킨배치에 백그라운드는 글래스스킨에서 쓰는 그라데이션"). index.html, labs.html, toss.html 이 부른다.
    이전 디자인을 고르면(data-design='old', Design.tsx) 아무것도 바꾸지 않는다.
    모양(모서리, 탭바, 단추)은 건드리지 않는다. 배경 그라데이션, 그 위에 바로 놓이는 칸의 색, 등락 글자색만 둔다. 흐림 효과는 쓰지 않는다.
    layer 밖에 있어 Tailwind 유틸리티보다 세다 */
@@ -32,6 +32,11 @@ html:root[data-design='new'][data-theme='dark'] {
     --mt-fin-up: #ff7070;
     --mt-fin-down: #5c9dff;
   }
+}
+
+/* 미니앱은 토스 내비게이션 바(흰색)가 바로 위에 있다. 경계가 지지 않게 흰색에서 시작한다 */
+html:root[data-app='toss'][data-design='new'] {
+  --bg-page: linear-gradient(180deg, #fff 0, var(--bg-top) 96px, var(--bg-mid) 330px, var(--bg-base) 620px) no-repeat var(--bg-base);
 }
 
 /* 네 탭과 덮는 화면(3분 읽기, 채점 기록, 간밤 시장)이 같은 배경 */

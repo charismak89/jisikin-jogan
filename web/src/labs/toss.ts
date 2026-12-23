@@ -12,10 +12,12 @@ export const RELAY_OFF = TOSS && import.meta.env.VITE_TOSS_LIVE === 'perp'
 // 미니앱 빌드에서만 보낸다. SDK 는 동적 import 라 메인과 실험실 산출물에는 들어가지 않는다. 미지원 앱 버전은 SDK 가 조용히 무시한다.
 //   range_view: 오늘 회차 데이터로 대시보드를 본 순간(대표 전환 후보, 핵심 행동 "출근길에 오늘 시초가 범위 확인")
 //   brief_open, schedule_open: 브리핑, 일정 탭을 연 순간(보조 전환 후보)
+//   read_open: 새 디자인의 '3분에 읽기'를 연 순간(2026-12-23). 브리핑 탭 대신 이 화면에서 읽는 사람이 생겨 brief_open 이 줄 수 있다. 누를 때마다 보낸다
+//   design 파라미터: range_view, brief_open, schedule_open 에 new, old 를 붙인다. 디자인을 바꾸면 새로 고쳐 range_view 가 한 번 더 간다
 //   alarm_on: 아침 알림에 새로 동의한 순간(TossAlarm, ALARM_CODE 가 있을 때만)
 //   home_guide: 공유 카드의 '홈 화면에 추가하는 법'을 펼친 순간(2026-12-12). 콘솔 등록은 하지 않아도 된다
 //   share_tap: 공유를 누른 순간(2026-12-11, params.where = header 머리글 아이콘 | card 대시보드 카드). 콘솔 등록은 하지 않아도 된다(보조 확인용)
-export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alarm_on' | 'share_tap' | 'home_guide', params: Record<string, string> = {}) {
+export function tlog(name: 'range_view' | 'brief_open' | 'schedule_open' | 'alarm_on' | 'share_tap' | 'read_open' | 'home_guide', params: Record<string, string> = {}) {
   if (!TOSS) return
   import('@apps-in-toss/web-framework').then(({ Analytics }) => Analytics.log({ log_name: name, log_type: 'event', params })).catch(() => { /* 기록 실패는 화면에 영향 없음 */ })
 }
