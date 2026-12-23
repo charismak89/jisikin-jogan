@@ -115,7 +115,7 @@ function NextUp({ all, today, ready }: { all: Ev[]; today: string; ready: boolea
   const evs = ahead.filter((e) => e.date === d), e = evs[0], n = (+toD(d) - +toD(today)) / 864e5
   const when = n === 0 ? '오늘' : n === 1 ? '내일' : n === 2 ? '모레' : `${n}일 뒤`
   return <Lead label="다음 일정" big={full(e)}
-    sub={<>{when}, {+d.slice(5, 7)}월 {+d.slice(8)}일 {DOW[dow(d)]}요일{e.time && <span className="num"> {e.time}</span>}{e.note?.includes('날짜 미확인') && ', 날짜 미확인'}{evs.length > 1 && `, 같은 날 ${evs.length - 1}건 더`}</>} />
+    sub={<>{when}, {+d.slice(5, 7)}월 {+d.slice(8)}일 {DOW[dow(d)]}요일{e.time && <span className="num"> {e.time}</span>}{e.note?.includes('날짜 미확인') && ', 날짜 미확인'}{e.rcept_no && ', DART 공시 기준'}{evs.length > 1 && `, 같은 날 ${evs.length - 1}건 더`}</>} />
 }
 
 export function Schedule({ data }: { data: DayData }) {

@@ -39,14 +39,20 @@ export function DesignButton() {
   useEffect(() => {
     if (!note) { setHold(false); return }
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setNote(null) }
-    document.addEventListener('pointerdown', away)
+    // 누른 뒤에는 새로 고쳐 포커스가 body 에 있다. Esc 는 문서에서 듣고, 말풍선 안에 포커스가 있었으면 단추로 돌려준다
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (box.current?.contains(document.activeElement)) { btn.current?.focus(); setHush(true) } else if (box.current?.matches(':hover')) setHush(true)
+      setNote(null)
+    }
+    document.addEventListener('pointerdown', away); document.addEventListener('keydown', esc)
     const t = hold ? undefined : window.setTimeout(() => setNote(null), STAY)
-    return () => { document.removeEventListener('pointerdown', away); window.clearTimeout(t) }
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); window.clearTimeout(t) }
   }, [note, hold])
   const label = LAB ? '이전 디자인으로 바꾸기' : '새 디자인으로 바꾸기'
   const bubble = 'absolute right-0 top-full z-40 w-max max-w-[17rem] rounded-md bg-inverse text-fg-inverse font-semibold shadow-md'
   return (
-    <span ref={box} className="group relative inline-flex" onMouseEnter={() => setHush(false)} onKeyDown={(e) => { if (e.key === 'Escape') { setNote(null); setHush(true); if (document.activeElement !== btn.current) btn.current?.focus() } }}>
+    <span ref={box} className="group relative inline-flex" onMouseEnter={() => setHush(false)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHush(false) }} onKeyDown={(e) => { if (e.key === 'Escape') setHush(true) }}>
       <IconButton ref={btn} onClick={flip} aria-label={label}>
         <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 3a9 9 0 0 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.4-.15-.75-.4-1-.25-.3-.4-.6-.4-1 0-.85.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8Z" />
