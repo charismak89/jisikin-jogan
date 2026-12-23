@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """uicheck.py — 화면 검사. 저장소를 GitHub Pages 와 같은 주소(/jisikin-jogan/)로 잠깐 띄우고 브라우저로 연다.
 
-  python3 uicheck.py                     루트(v6), v6/, labs/(실험실), archive/(지난 회차 목록) 를 360, 390, 1440px 로
+  python3 uicheck.py                     루트(v6), v6/, labs/(실험실), archive/(지난 회차 목록) 를 360, 390, 1440px 로,
+                                         루트와 labs/ 는 휴대폰 첫 화면 412×689(DESIGN.md)도 본다
   python3 uicheck.py --out <폴더>        스크린샷을 둘 곳 (기본: 임시 폴더, 경로를 출력한다)
   python3 uicheck.py --path '#brief'     검사할 주소를 하나 더 (루트 기준, 여러 번 써도 된다)
   python3 uicheck.py --width 320        폭을 하나 더 (360, 390, 1440 에 더한다, 여러 번 써도 된다). 넘치면 넘친 요소를 적는다
@@ -19,6 +20,8 @@ from urllib.parse import urlsplit
 BASE = '/jisikin-jogan/'
 PAGES = ['', 'v6/', 'labs/', 'archive/']   # v5/ 는 2026-10-22 삭제, labs/(실험실)는 2026-11-26 추가
 WIDTHS = [(360, 800), (390, 844), (1440, 900)]  # 360: 좁은 안드로이드 폰. 2026-11-26 실험실이 360px 에서만 8px 넘쳤다
+FOLD = (412, 689)  # KK 휴대폰 크롬의 첫 화면(DESIGN.md, 2026-12-23). 파란 단추가 탭바 위에 다 보이는지 적는다
+FOLD_PAGES = ('', 'labs/')
 CHROMIUM = '/opt/pw-browsers/chromium'  # 클라우드 세션에 깔린 브라우저. playwright install 로 받지 않는다
 ALLOW = ('https://cdn.jsdelivr.net/',)  # Pretendard 글꼴. 글꼴이 바뀌면 줄바꿈·넘침이 달라져서 받는다
 
@@ -41,6 +44,9 @@ WIDE = '''() => { const W = document.documentElement.clientWidth, out = [];
     out.push(el.tagName.toLowerCase() + (cls ? '.' + cls : '') + ' 오른쪽 ' + Math.round(r.right) + 'px "' + (el.textContent || '').trim().slice(0, 20) + '"');
     if (out.length >= 5) break; }
   return out }'''
+
+FOLD_JS = '''() => { const b = document.querySelector('button.h-14.bg-brand-btn'), n = document.querySelector('[data-part=nav]');
+  return { cta: b && Math.round(b.getBoundingClientRect().bottom), nav: n && Math.round(n.getBoundingClientRect().top) } }'''
 
 def check(page, url, w, h, out, origin, old=False):
     if old: page.add_init_script("localStorage.setItem('jj-design','old')")  # 이전 디자인(기한 없이 유지, 2026-12-23)
@@ -76,6 +82,10 @@ def check(page, url, w, h, out, origin, old=False):
         for e in page.evaluate(WIDE): problems.append('넘친 요소 ' + e)
     print('%s %-14s %5dpx  h1=%r' % ('ok  ' if not problems else 'FAIL', (url[len(origin):] or '/') + (' 이전 디자인' if old else ''), w, h1[:40]))
     for p in problems: print('       - ' + p)
+    if (w, h) == FOLD:  # 알리기만 한다. 줄이 많은 날은 넘칠 수 있어 실패로 치지 않는다(코인 집사 dash_shot.mjs 와 같다)
+        f = page.evaluate(FOLD_JS)
+        if f['cta'] is None or f['nav'] is None: print('       첫 화면 412×689: 파란 단추나 탭바를 못 찾음(클래스가 바뀌었으면 FOLD_JS 를 고친다)')
+        else: print('       첫 화면 412×689: 파란 단추 아래 끝 %dpx, 탭바 위 끝 %dpx%s' % (f['cta'], f['nav'], ' (첫 화면 밖)' if f['cta'] > f['nav'] else ''))
     if blocked[0]: print('       (외부 요청 %d건 막음)' % blocked[0])
     return not problems
 
@@ -104,7 +114,7 @@ def main():
         with sync_playwright() as pw:
             b = pw.chromium.launch(**({'executable_path': CHROMIUM} if os.path.exists(CHROMIUM) else {}))
             for p, old in [(p, False) for p in PAGES + args('--path')] + [('', True)]:
-                for w, h in WIDTHS + [(int(x), 800) for x in args('--width')]:
+                for w, h in WIDTHS + ([FOLD] if p in FOLD_PAGES and not old else []) + [(int(x), 800) for x in args('--width')]:
                     page = b.new_page()
                     try: ok = check(page, origin + BASE + p, w, h, out, origin, old) and ok
                     finally: page.close()

@@ -37,3 +37,29 @@ jobs:
       - run: git status --porcelain -- v6 index.html labs && test -z "$(git status --porcelain -- v6 index.html labs)"
       # 토스 미니앱 번들(.ait)도 빌드되는지 본다. 비밀값 없이 빌드만 하고 콘솔 업로드는 하지 않는다(업로드는 toss-deploy 수동 실행)
       - run: cd web && npm run build:toss && test -s premarket-3min.ait && test -z "$(git status --porcelain)"
+  ui:
+    # 화면 검사(uicheck.py). 브라우저가 없는 세션이 검사 없이 머지한 일이 세 번 있어 CI 에서도 돌린다(#200, #201, #204, 2026-12-23)
+    # 화면 파일을 바꾼 PR 에서만 돈다. 회차 발행 브랜치는 화면 파일을 바꾸지 않아 바로 끝난다
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changed
+        run: |
+          git fetch -q origin main:refs/remotes/origin/main
+          files=$(git diff --no-renames --name-only origin/main...HEAD)
+          if echo "$files" | grep -qE '^(template-v5\.html|web/|style[^/]*\.css$|uicheck\.py$|\.github/workflows/check\.yml$)'; then
+            echo "ui=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "화면 파일을 바꾸지 않은 PR"
+          fi
+      - if: steps.changed.outputs.ui == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.changed.outputs.ui == 'true'
+        run: python -m pip install -q playwright && python -m playwright install --with-deps chromium
+      - if: steps.changed.outputs.ui == 'true'
+        run: python uicheck.py
