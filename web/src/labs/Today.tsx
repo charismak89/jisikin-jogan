@@ -8,7 +8,7 @@ import { frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { KEY, Chart, FlowRow, build, lvl, useNow, useVer, type Model, type View } from './NowCard'
 import { Read } from './Read'
-import { tlog } from './toss'
+import { TOSS, tlog } from './toss'
 import { recent, ScoreCard } from './ScoreCard'
 import { K20Chart } from './components/K20Chart'
 import { Market } from './components/Market'
@@ -16,6 +16,7 @@ import { ChartSheet } from './components/ChartSheet'
 import { FullPage } from './components/FullPage'
 import { ZoomButton } from './components/ui/zoom-button'
 import { Button } from './components/ui/button'
+import { Badge } from './components/ui/badge'
 import { Card } from './components/ui/card'
 import { Disclosure } from './components/ui/disclosure'
 import { List, ListRow } from './components/ui/list-row'
@@ -153,7 +154,9 @@ export function Today({ data, live, feed, onBrief, alarm, share }: { data: DayDa
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
       <section aria-label="지금 시장" data-part="answer" className="pb-1 lg:pr-2">
         <div className="flex min-h-touch items-center justify-between gap-2">
-          <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}</h2>
+          <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}
+            {/* 미니앱: 범위는 AI 가 계산한 값이다. AI 안내 카드를 닫은 뒤에도 숫자 옆에 표시가 남게 한다(policy.md P2) */}
+            {TOSS && view === 'overnight' && A.num && <> <Badge tone="brand" className="ml-1 align-middle">AI 계산</Badge></>}</h2>
           {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
             className="relative shrink-0 after:absolute after:-inset-1.5">⇆ {flip ? '돌아가기' : primary === 'session' ? '아침 범위' : isK ? '낮 코스피' : '낮 시세'}</Button>}
         </div>

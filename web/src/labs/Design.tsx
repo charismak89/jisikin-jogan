@@ -18,7 +18,7 @@ export function DesignButton() {
   const toast = useToast()
   const flip = (e: MouseEvent) => {
     try { localStorage.setItem(KEY, NEW ? 'old' : 'new') } catch {
-      toast('이 브라우저는 저장을 막아 두어 디자인을 바꿀 수 없어요.'); return
+      toast('저장이 막혀 있어 디자인을 바꿀 수 없어요.'); return
     }
     try { if (e.detail === 0) sessionStorage.setItem(BACK, 'key') } catch { /* 저장 불가: 포커스만 못 돌려준다 */ }
     window.scrollTo(0, 0); location.reload()
