@@ -273,6 +273,19 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
   return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
 }
 
+/** 최고, 최저, 07:45 범위 글자 자리(실험실, 2026-12-23 KK 화면: 장 초반에 셋이 왼쪽 끝에서 겹쳤다). cand 의 왼쪽 끝과 밑줄 가운데
+ *  이미 놓은 글자(busy)와 겹치지 않고, 상자(범위)와 시세 선을 가장 적게 지나는 곳을 고른다. 앞의 것이 평소 자리라 같으면 앞을 쓴다 */
+function pickSpot(cand: [number, number][], w: number, W: number, H: number, busy: [number, number, number][], line: [number, number][], zero: number, box: [number, number, number, number] | null): [number, number] {
+  const cost = ([x, y]: [number, number], i: number) => {
+    if (x < 0 || x + w > W || y < 11 || y > H) return 1e4 + i
+    const hit = busy.some(([a, b, by]) => Math.abs(by - y) < 14 && x < b + 4 && x + w > a - 4) ? 1e3 : 0
+    const inBox = box && x < box[1] + 2 && x + w > box[0] - 2 && y - 11 < box[3] && y + 3 > box[2] ? 30 : 0
+    const dash = zero > y - 12 && zero < y + 3 ? 15 : 0   // 기준선 점선이 글자 사이로 비친다
+    return hit + inBox + dash + line.filter(([lx, ly]) => lx > x - 2 && lx < x + w + 2 && ly > y - 13 && ly < y + 4).length * 4 + i * 0.5
+  }
+  return cand.map((c, i) => ({ c, n: cost(c, i) })).reduce((a, b) => (b.n < a.n ? b : a)).c
+}
+
 /** 두 줄 눈금 글자(시각, 이름) 자리. 양 끝, 미국장, 나머지 순서로 놓고 겹치면 18px(하나로 묶은 미국장은 40px)까지 옆으로 민다. 그래도 겹치면 뺀다.
  *  미국장 글자가 빠지면 미국장을 먼저 놓고 다시 한다(서머타임 05:00 마감과 06:00 끝 눈금, 새벽 07:30 의 '지금'. 이때는 끝 눈금 글자가 빠진다).
  *  주말처럼 축이 길어 미국장 시작과 마감이 붙으면 '23:30~06:00 미국장' 하나로 묶는다 */
@@ -318,10 +331,25 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
   type Box = [number, number, number]
   const cx = (t: number) => Math.min(Math.max(X(t), 42), Math.max(42, W - 50))
   const ext = mx && mn && mx !== mn ? { hi: [cx(mx[0]), Y(mx[1]) - 5], lo: [cx(mn[0]), Y(mn[1]) + 13] } : null
-  const bandY = M.band?.to ? (Y(M.band.hi) - 5 >= 11 ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13) : null
-  const busy: Box[] = ext ? [ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]) : []
-  if (bandY != null) busy.push([X(M.band!.from), X(M.band!.from) + 60, bandY])
+  let bandX = M.band ? X(M.band.from) : 0
+  let bandY = M.band?.to ? (Y(M.band.hi) - 5 >= 11 ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13) : null
+  const busy: Box[] = []
+  if (LAB && M.band) {
+    const b = M.band, x0 = X(b.from), x1 = X(b.to ?? M.x1), box: [number, number, number, number] = [x0, x1, Y(b.hi), Y(b.lo)]
+    const line = pts.flatMap((p, i) => (i ? [0.5, 1] : [1]).map((k): [number, number] => { const q = pts[i - 1] ?? p; return [X(q[0] + (p[0] - q[0]) * k), Y(q[1] + (p[1] - q[1]) * k)] }))
+    // 선에 붙은 글자는 옆으로 조금씩 밀어 본다. 최고와 최저를 먼저 놓고 범위 글자는 상자 위, 아래, 오른쪽에서 고른다
+    const slide = (x: number, ys: number[]) => [0, 12, 24, 36, 48, 60].flatMap((d) => ys.flatMap((y): [number, number][] => (d ? [[x - 36 + d, y], [x - 36 - d, y]] : [[x - 36, y]])))
+    if (ext) (['hi', 'lo'] as const).forEach((k) => {
+      const [x, y] = ext[k], p = pickSpot(slide(x, k === 'hi' ? [y] : [y, y - 8, y + 8]), 72, W, H - B + 2, busy, line, Y(0), box)
+      ext[k] = [p[0] + 36, p[1]]; busy.push([p[0], p[0] + 72, p[1]])
+    })
+    const mid = (Y(b.hi) + Y(b.lo)) / 2 + 4
+    if (b.to) [bandX, bandY] = pickSpot([[x0, Y(b.hi) - 5], [x0, Y(b.lo) + 13], [x1 + 6, mid], [x1 + 6, Y(b.lo) + 4], [x1 + 6, Y(b.lo) + 13], [x1 + 6, Y(b.hi) + 4]], 58, W, H - B + 2, busy, line, Y(0), null)
+  } else if (ext) busy.push(...[ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]))
+  if (bandY != null) busy.push([bandX, bandX + 60, bandY])
   const zero = zeroSpot(W, X, Y, pts, M.band, busy), zeroEnd = zero[0] === W - 10 - ZERO_W // 오른쪽 끝이면 끝을 맞춘다
+  // 실험실은 시세 면에 가리지 않게 맨 위에 그린다
+  const bandText = bandY != null && <text x={bandX} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>
   return (
     <div ref={ref} className="mt-2">
       <svg className="viz block" width={W} height={H} role="img" aria-label={`${M.label} ${M.big}`}>
@@ -330,7 +358,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
             className="fill-band stroke-band-line" strokeWidth={1} rx={3} />
         )}
         {two && M.us?.map((s) => <rect key={s.open} x={X(s.open)} width={Math.max(0, X(s.close) - X(s.open))} y={T} height={H - B - T} fill="var(--mt-surface-neutral-secondary)" />)}
-        {bandY != null && <text x={X(M.band!.from)} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>}
+        {!LAB && bandText}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
         <text x={zeroEnd ? W - 10 : zero[0]} y={zero[1]} textAnchor={zeroEnd ? 'end' : undefined} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
         {ticks.slice(1, -1).map((t, i) => <line key={i} x1={t.x} x2={t.x} y1={T} y2={H - B} stroke="var(--mt-line-neutral-primary)" />)}
@@ -340,6 +368,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
           <text x={ext.hi[0]} y={ext.hi[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최고 {lbl(mx![1])}</text>
           <text x={ext.lo[0]} y={ext.lo[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최저 {lbl(mn![1])}</text>
         </>)}
+        {LAB && bandText}
         {M.pin && <g><circle cx={X(M.pin.t)} cy={Y(M.pin.p)} r={4} fill="var(--mt-foreground-brand-primary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={2} /></g>}
         {last && <circle className="sky-pulse" cx={X(last[0])} cy={Y(last[1])} r={4} fill={col} />}
         {!pts.length && <text x={(W - 8) / 2} y={H / 2} fontSize={13} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle">{empty}</text>}

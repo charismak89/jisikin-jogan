@@ -35,7 +35,7 @@ function prevName(e: Ent, issue: string) {
   return y.getUTCMonth() + 1 === +m[1] && y.getUTCDate() === +m[2] ? '어제' : `${+m[1]}월 ${+m[2]}일`
 }
 
-interface Answer { small: string; big: string; num: boolean; long?: boolean; dir?: number | null; sub?: React.ReactNode; chart: string }
+interface Answer { small: string; big: string; num: boolean; long?: boolean; dir?: number | null; sub?: React.ReactNode; chart: string | null }   // chart: 첫 줄이 말하지 않은 차트 이름. 첫 줄과 같은 값을 그리면 null
 const Pct = ({ p, tail = '' }: { p: number; tail?: string }) => <span className={cn('num', tone(p))}>{sg(p)}{tail}</span>
 
 /** 종목을 골랐을 때의 첫 줄(2026-12-23 KK "종목누르기는 이전처럼"). 밤, 새벽, 주말에는 종목 야간시장이 없어 해외 추종가다 */
@@ -46,14 +46,14 @@ function stockAnswer(view: View, F: Frame, data: DayData, live: Live, now: numbe
       sub: has && M.bigDir != null ? <span className={tone(M.bigDir)}>{prevName(E, data.issue)} 종가보다 <span className="num">{sg(M.bigDir)}</span> 안팎</span> : null, chart: '밤사이 흐름(해외 추종가)' }
   }
   if (view === 'session') return sessionAnswer(data, live, now, M, E)
-  return { small: `${E.name} 해외 추종가`, big: M.big, num: true, dir: M.bigDir, sub: M.bigDir == null ? null : <span className="num">{M.level ? `${M.level}, ` : ''}{kd(data.issue)} 종가 대비</span>, chart: '해외 추종가' }
+  return { small: `${E.name} 해외 추종가`, big: M.big, num: true, dir: M.bigDir, sub: M.bigDir == null ? null : <span className="num">{M.level ? `${M.level}, ` : ''}{kd(data.issue)} 종가 대비</span>, chart: null }
 }
 function sessionAnswer(data: DayData, live: Live, now: number, M: Model, E: Ent): Answer {
   const p = M.bigDir, o = live.openPct(E), krx = live.useKrx(E), done = now >= data.day.t_close
   const open = !krx ? '추종가로 보는 중' : o == null ? '시초가를 기다려요' : E.lo == null || E.hi == null ? `시초가 ${sg(o)}`
     : band(E, o) === '안' ? `시초가 ${sg(o)}는 아침 범위 안` : `시초가는 아침 범위보다 ${band(E, o)}`
   return { small: done ? `${kd(data.issue)} ${E.name} 마감` : `${E.name} 지금`, big: p == null ? '—' : lvl(E, E.prev, p, !krx), num: true, dir: p,
-    sub: p == null ? null : <><Pct p={p} />, <span className="num">{open}</span></>, chart: done ? `${kd(data.issue)} 시세` : '오늘 시세' }
+    sub: p == null ? null : <><Pct p={p} />, <span className="num">{open}</span></>, chart: null }
 }
 
 /** 스펙 2장 문구 표. M 은 지금 차트가 쓰는 build() 결과 */
@@ -82,10 +82,10 @@ function answer(view: View, ph: Phase, F: Frame, data: DayData, live: Live, feed
   if (ph === 'late') return { small: '오늘 코스피 시초가 범위', big: '오늘은 없어요', num: false, sub: '발행 전이거나 쉬는 날이에요', chart: proxyChart }
   // 밤
   if (fut) return { small: '코스피200 야간선물', big: M.big, num: true, dir: q,
-    sub: <span className="num">{M.level}, {feed?.fut?.state === 'closed' ? '거래가 끝났어요' : `${hm(F.nightEnd)}까지`}</span>, chart: '야간선물' }
+    sub: <span className="num">{M.level}, {feed?.fut?.state === 'closed' ? '거래가 끝났어요' : `${hm(F.nightEnd)}까지`}</span>, chart: null }
   const waiting = feed?.fut?.session === data.issue && feed.fut.state === 'waiting'
   return { small: '코스피200 추종가', big: M.big, num: true, dir: q,
-    sub: q == null ? null : <span className="num">{M.level ? `${M.level}, ` : ''}{waiting ? '야간선물 첫 체결 전' : `${kd(data.issue)} 종가 대비`}</span>, chart: '해외 추종가' }
+    sub: q == null ? null : <span className="num">{M.level ? `${M.level}, ` : ''}{waiting ? '야간선물 첫 체결 전' : `${kd(data.issue)} 종가 대비`}</span>, chart: null }
 }
 
 /** 차트 아래 작은 글 한 줄: 상태와 갱신 시각 */
@@ -139,7 +139,11 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const hasRange = data.forecast.low != null && data.forecast.high != null
   const cta = !data.concl.length ? '브리핑 읽기' : !hasRange && !old ? '오늘 결론 3분에 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
   const openRead = data.concl.length ? () => setPage('read') : onBrief
-  const cap = caption(view, ph, F, data, now, M)
+  // 칸이 한 줄이라 어떤 값인지는 칸 위의 작은 글에 한 번만 쓴다(2026-12-23 KK)
+  const px = tiles.filter((t) => t.proxy)
+  const tileNote = view === 'overnight' ? '아래 %는 범위 가운데' : !px.length || px.length === tiles.length ? null
+    : view === 'proxy' ? (isK ? '종목은 해외 추종가' : '코스피는 야간선물') : `${px.map((t) => t.name).join(', ')} 추종가`
+  const cap = [caption(view, ph, F, data, now, M), tileNote].filter(Boolean).join(', ')
   const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(E))
 
   return (
@@ -150,16 +154,16 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
             className="relative shrink-0 after:absolute after:-inset-1.5">⇆ {flip ? '돌아가기' : primary === 'session' ? '아침 범위' : isK ? '낮 코스피' : '낮 시세'}</Button>}
         </div>
-        <p className={cn('font-bold tracking-tight', A.num ? (A.long ? 'num text-title3' : 'num text-display3') : 'text-title3', A.big.startsWith('—') && 'text-fg-2', view === 'proxy' && A.num && tone(A.dir))}>
-          <Tick key={view + A.small} value={A.num && typeof A.dir === 'number' ? A.dir : null}>{A.big}</Tick>
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className={cn('min-w-0 font-bold tracking-tight', A.num ? (A.long ? 'num text-title3' : 'num text-display3') : 'text-title3', A.big.startsWith('—') && 'text-fg-2', view === 'proxy' && A.num && tone(A.dir))}>
+            <Tick key={view + A.small} value={A.num && typeof A.dir === 'number' ? A.dir : null}>{A.big}</Tick>
+          </p>
+          <ZoomButton onClick={() => setZoom(true)} tight={A.long || view === 'overnight'} />
+        </div>
         {A.sub && <p className="mt-0.5 text-body1 font-semibold text-fg-2">{A.sub}</p>}
         {view === 'overnight' && data.post_note && <p className="mt-2 rounded-md bg-cautionary-subtle px-3 py-2 text-label2 leading-snug text-fg">{data.post_note.text}</p>}
 
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <h3 className="min-w-0 text-caption1 font-semibold text-fg-2">{A.chart}</h3>
-          <ZoomButton onClick={() => setZoom(true)} />
-        </div>
+        {A.chart && <h3 className="mt-2 text-caption1 font-semibold text-fg-2">{A.chart}</h3>}
         <Chart M={M} now={now} empty={failed ? '시세를 못 받았어요' : undefined} />
         {(cap || proxyBadge) && <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption1 text-fg-2">
           {proxyBadge && <span className="rounded-full border border-line px-2 py-0.5 font-bold">추종가</span>}<span className="num">{cap}</span>
@@ -167,17 +171,17 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         <div role="group" aria-label="차트 종목 고르기" className="mt-3 grid grid-cols-3 gap-1.5">
           {tiles.map((t) => (
             <button key={t.key} type="button" aria-pressed={t.key === E.key} onClick={() => setSel(t.key)}
-              className={cn('min-h-touch min-w-0 rounded-md bg-card px-2.5 py-2 text-left transition-colors duration-(--motion-fast) ease-standard hover:bg-fill', t.key === E.key ? 'ring-2 ring-brand' : 'ring-1 ring-line-2')}>
-              <span className="block truncate text-caption1 font-semibold text-fg-2">{t.name}</span>
-              <b className={cn('num block text-body1', tone(t.p))}>{t.p == null ? noVal : sg(t.p)}</b>
-              {view === 'overnight' ? <span className="block text-caption1 text-fg-2">{t.p != null ? '범위 가운데' : '\u00a0'}</span> : tiles.some((x) => x.proxy) && <span className="block text-caption1 text-fg-2">{t.proxy ? '추종가' : t.p != null && view === 'proxy' ? '야간선물' : '\u00a0'}</span>}
+              className={cn('flex min-h-touch min-w-0 flex-wrap items-center justify-center gap-x-0.5 rounded-md bg-card px-0.5 py-1 min-[25rem]:gap-x-1 leading-tight transition-colors duration-(--motion-fast) ease-standard hover:bg-fill', t.key === E.key ? 'ring-2 ring-brand' : 'ring-1 ring-line-2')}>
+              <span className="text-caption1 font-semibold text-fg-2">{t.name.replace(/^SK/, '')}</span>
+              <b className={cn('num text-label1', tone(t.p))}>{t.p == null ? noVal : sg(t.p)}</b>
+              {t.proxy && <span className="sr-only">추종가</span>}
             </button>
           ))}
         </div>
         {/* 수급은 어느 시간대, 어느 차트를 보든 나온다(2026-12-23 KK). 60초마다 다시 받아 개장 전 값이 '오늘'로 남지 않게 한다(회차 없는 날, 숨긴 탭 포함) */}
         <FlowRow relay={data.day.relay} issue={data.issue} live show anyDay={{ tOpen: data.day.t_open }} />
         <button type="button" data-part="cta" onClick={openRead}
-          className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
+          className="mt-3 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
         {/* 글래스 스킨(휴대폰)에서만 보이는 떠 있는 단추. 그때 위 단추는 숨는다(skin.css) */}
         <button type="button" data-part="cta-float" onClick={openRead}>
           <b className="font-bold">{data.concl.length ? '3분 읽기' : '브리핑'}</b>
