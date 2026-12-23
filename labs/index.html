@@ -11,10 +11,11 @@
 <script>
 // 표준 A: 라이트, 다크를 골랐을 때만 data-theme 을 적는다. 시스템이면 비워 두고 montage.css 의 prefers-color-scheme 이 정한다.
 // 저장 키는 메인과 같은 jj-theme. 글꼴(Pretendard)은 빌드에 들어 있어 외부 요청이 없다
-try { var t = localStorage.getItem('jj-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+try { var t = localStorage.getItem('jj-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  if (localStorage.getItem('jj-skin') === 'glass') document.documentElement.dataset.skin = 'glass'; } catch (e) {}  // 스킨(2026-12-23, skin.css)
 </script>
-  <script type="module" crossorigin src="./assets/labs-CimCi7zn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/labs-DUnnvXVx.css">
+  <script type="module" crossorigin src="./assets/labs-B9q1pwKY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/labs-Cnva3iEG.css">
 </head>
 <body>
 <div id="root"></div>

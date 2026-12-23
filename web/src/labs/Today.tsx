@@ -1,6 +1,7 @@
 // 토스형 첫 화면(실험실만, 스펙 docs/specs/2026-12-22-toss-style-today.md). 첫 줄이 답이고 파란 단추는 하나다.
 // 시세 계산과 차트는 NowCard 의 build(), Chart, FlowRow 를 그대로 쓰고, 여기서는 문구와 배치만 정한다.
 import { useCallback, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { DayData, Ent } from '../types'
 import { band, type Live } from '../lib/live'
 import { hm, nf, sg } from '../lib/fmt'
@@ -138,12 +139,13 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const mkt = ([['K200N', '코스피 야간선물'], ['SOX', '반도체지수(SOX)'], ['USDKRW', '원달러']] as const).flatMap(([k, l]) => { const m = data.market.find((x) => x.key === k); return m ? [{ m, l }] : [] })
   const hasRange = data.forecast.low != null && data.forecast.high != null
   const cta = !data.concl.length ? '브리핑 읽기' : !hasRange && !old ? '오늘 결론 3분에 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
+  const openRead = data.concl.length ? () => setPage('read') : onBrief
   const cap = caption(view, ph, F, data, now, M)
   const proxyBadge = M.badge === '추종가' || (view === 'session' && !!M.foot && seen(E))
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
-      <section aria-label="지금 시장" className="-mx-4 rounded-b-2xl bg-card px-4 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-lg lg:p-6 lg:shadow-xs lg:ring-1 lg:ring-line-2">
+      <section aria-label="지금 시장" data-part="answer" className="-mx-4 rounded-b-2xl bg-card px-4 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-lg lg:p-6 lg:shadow-xs lg:ring-1 lg:ring-line-2">
         <div className="flex min-h-touch items-center justify-between gap-2">
           <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}</h2>
           {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
@@ -175,7 +177,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         </div>
         {/* 수급은 어느 시간대, 어느 차트를 보든 나온다(2026-12-23 KK). 60초마다 다시 받아 개장 전 값이 '오늘'로 남지 않게 한다(회차 없는 날, 숨긴 탭 포함) */}
         <FlowRow relay={data.day.relay} issue={data.issue} live show anyDay={{ tOpen: data.day.t_open }} />
-        <button type="button" onClick={data.concl.length ? () => setPage('read') : onBrief}
+        <button type="button" data-part="cta" onClick={openRead}
           className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
       </section>
 
@@ -214,6 +216,11 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         </Disclosure>
       </div>
 
+      {/* 글래스 스킨(휴대폰)에서만 보이는 떠 있는 단추. 그때 카드 안 단추는 숨는다(skin.css) */}
+      {createPortal(<button type="button" data-part="cta-float" onClick={openRead}>
+        <b className="text-body1 font-bold leading-snug">{data.concl.length ? '3분 읽기' : '브리핑'}</b>
+        <span className="text-caption1 font-semibold">{old ? kd(data.issue) : data.concl.length ? '오늘 결론' : '읽기'}</span>
+      </button>, document.body)}
       {page === 'read' && <Read data={data} dateLabel={kd(data.issue)} onClose={closePage} onBrief={onBrief} />}
       {page === 'score' && <FullPage title={scored ? '채점 기록' : '코스피 20거래일 기록'} onClose={closePage}><ScoreCard data={data} /><K20Chart data={data} /></FullPage>}
       {page === 'market' && <FullPage title="간밤 시장" onClose={closePage}><Market data={data} /></FullPage>}
