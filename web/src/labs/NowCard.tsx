@@ -320,9 +320,11 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
 }
 
 // 코스피 수급 줄(2026-11-27 실험실, 사용자 요청 '토스처럼 차트 밑에 가볍게'). 중계기 /v1/flow(토스 투자자별 매매, 억원).
-// 발행일 것만 보인다(개장 전에는 숨김). 장중에는 60초마다, 그 밖에는 처음 한 번만 받는다.
+// 메인: 발행일 것만 보인다(개장 전에는 숨김). 장중에는 60초마다, 그 밖에는 처음 한 번만 받는다.
+// 실험실 첫 화면(anyDay, 2026-12-23 KK "기존에 있던 수급이 사라진게 아쉽고"): 시간대와 상관없이 중계기의 최신 값을 날짜와 같이 보인다.
+// 중계기는 08시대에 벌써 그날 값을 준다(12/23 08:51 실측). 정규장 값으로 읽히지 않게 t_open 전에는 '개장 전'으로 쓴다.
 interface Flow { date?: string; foreign?: number | null; inst?: number | null; retail?: number | null }
-export function FlowRow({ relay, issue, live, show }: { relay?: string | null; issue: string; live: boolean; show: boolean }) {
+export function FlowRow({ relay, issue, live, show, anyDay }: { relay?: string | null; issue: string; live: boolean; show: boolean; anyDay?: { tOpen: number } }) {
   const [f, setF] = useState<Flow | null>(null)
   useEffect(() => {
     if (!relay || !show || RELAY_OFF) return
@@ -334,12 +336,14 @@ export function FlowRow({ relay, issue, live, show }: { relay?: string | null; i
     get()
     return () => { dead = true; window.clearTimeout(timer) }
   }, [relay, live, show])
-  if (!show || !f || f.date !== issue) return null
+  if (!show || !f || (anyDay ? !f.date || ![f.foreign, f.inst, f.retail].some(Boolean) : f.date !== issue)) return null
+  const today = kstDay(Date.now()), date = anyDay ? f.date! : issue
+  const when = date !== today ? md(date) : anyDay && hm(Date.now()) < hm(anyDay.tOpen) ? '개장 전' : '오늘'
   const cells: [string, number | null | undefined][] = [['외국인', f.foreign], ['기관', f.inst], ['개인', f.retail]]
   const max = Math.max(1, ...cells.map(([, v]) => Math.abs(v ?? 0)))
   return (
-    <div className="mt-2 grid grid-cols-[auto_1fr_1fr_1fr] items-center gap-1.5" role="group" aria-label={`코스피 ${issue === kstDay(Date.now()) ? '오늘' : md(issue)} 수급, 억원`}>
-      <span className="pr-0.5 text-caption1 font-semibold leading-tight text-fg-2">{issue === kstDay(Date.now()) ? '오늘' : md(issue)}<br />수급</span>
+    <div className="mt-2 grid grid-cols-[auto_1fr_1fr_1fr] items-center gap-1.5" role="group" aria-label={`코스피 ${when} 수급, 억원`}>
+      <span className="pr-0.5 text-caption1 font-semibold leading-tight text-fg-2">{when}<br />수급</span>
       {cells.map(([n, v]) => (
         <div key={n} className="relative min-w-0 overflow-hidden rounded-sm bg-card px-1.5 py-1 ring-1 ring-line-2">
           {v != null && v !== 0 && <span aria-hidden className={`absolute inset-y-0 left-0 ${v > 0 ? 'bg-up/15' : 'bg-down/15'}`} style={{ width: `${(Math.abs(v) / max) * 100}%` }} />}
