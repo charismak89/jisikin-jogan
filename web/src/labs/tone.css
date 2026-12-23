@@ -1,0 +1,63 @@
+/* 실험실 배경과 색(2026-12-23 KK "기본스킨배치에 백그라운드는 글래스스킨에서 쓰는 그라데이션"). labs.html 만 부른다. 메인과 미니앱은 그대로다.
+   이전 디자인을 고르면(data-design='old', Design.tsx) 아무것도 바꾸지 않는다.
+   모양(모서리, 탭바, 단추)은 건드리지 않는다. 배경 그라데이션, 그 위에 바로 놓이는 칸의 색, 등락 글자색만 둔다. 흐림 효과는 쓰지 않는다.
+   layer 밖에 있어 Tailwind 유틸리티보다 세다 */
+html:root[data-design='new'] {
+  --bg-top: #e6deff;
+  --bg-mid: #fbe9e4;
+  --bg-base: #f3f4f8;
+  --bg-tile: rgb(255 255 255 / 0.62);
+  --bg-halo: rgb(255 255 255 / 0.55);
+  --bg-page: linear-gradient(180deg, var(--bg-top) 0, var(--bg-mid) 330px, var(--bg-base) 620px) no-repeat var(--bg-base);
+  --mt-background-neutral-secondary: var(--bg-base);
+  /* 배경 위에 바로 놓이는 등락 글자(16px)가 4.5:1 을 넘게 조금 진하게 */
+  --mt-fin-up: #c41616;
+}
+html:root[data-design='new'][data-theme='dark'] {
+  --bg-top: #2a2350;
+  --bg-mid: #33222c;
+  --bg-base: #121216;
+  --bg-tile: rgb(24 24 32 / 0.6);
+  --bg-halo: rgb(18 18 22 / 0.55);
+  --mt-fin-up: #ff7070;
+  --mt-fin-down: #5c9dff;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-design='new']:not([data-theme='light']) {
+    --bg-top: #2a2350;
+    --bg-mid: #33222c;
+    --bg-base: #121216;
+    --bg-tile: rgb(24 24 32 / 0.6);
+    --bg-halo: rgb(18 18 22 / 0.55);
+    --mt-fin-up: #ff7070;
+    --mt-fin-down: #5c9dff;
+  }
+}
+
+/* 네 탭과 덮는 화면(3분 읽기, 채점 기록, 간밤 시장)이 같은 배경 */
+[data-design='new'] body,
+[data-design='new'] [data-part='page'] {
+  background: var(--bg-page);
+}
+
+/* 배경 위에 바로 놓이는 칸(종목, 수급, 관심 그룹): 반투명한 면 */
+[data-design='new'] [data-part='answer'] [role='group'] > .bg-card:not(:hover),
+[data-design='new'] [data-part='lead'] [role='group'] > .bg-fill:not(:hover) {
+  background-color: var(--bg-tile);
+}
+/* 차트 글자 둘레의 흰 테두리를 배경에 맞춘다 */
+[data-design='new'] [data-part='answer'] svg.viz {
+  --mt-surface-elevated-primary: var(--bg-halo);
+}
+
+/* 1024px 부터 위에 붙는 탭 줄: 회색 띠 대신 탭 칸만 불투명하게 둔다 */
+@media (width >= 64rem) {
+  [data-design='new'] [data-part='nav'] {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-design='new'] [data-part='nav'] [role='tablist'] {
+    background: color-mix(in srgb, var(--mt-foreground-neutral-primary) 8%, var(--bg-base));
+  }
+}

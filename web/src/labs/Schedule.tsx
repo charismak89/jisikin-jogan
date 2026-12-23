@@ -15,6 +15,8 @@ import { Card, Cap } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
 import { isKr, loadStore } from './Watch'
+import { Lead } from './components/ui/lead'
+import { LAB } from './lab'
 
 type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO' | 'EVT'
 interface Ev { date: string; kind: Kind; title: string; name?: string; code?: string; rcept_no?: string; approx?: boolean; time?: string; note?: string; src?: string; srcL?: string }
@@ -22,11 +24,12 @@ type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div' | 'evt'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
 // 미니앱 빌드는 종목 일정 중 실적과 IR 만 켠다(2026-12-11, 벤치마킹 후보 3). 배당은 보이지 않아 칩도 뺀다
-const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', '실적·IR'], ...(TOSS ? [] : [['div', '배당'] as [Filter, string]]), ['evt', '행사']]
+const IR_L = LAB ? '실적, IR' : '실적·IR'
+const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', IR_L], ...(TOSS ? [] : [['div', '배당'] as [Filter, string]]), ['evt', '행사']]
 const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : f === 'evt' ? k === 'EVT' : k === 'DIV')
 // 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색, 행사는 더 흐린 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
 const DOT: Record<Kind, string> = { MKT: 'bg-brand', IR: 'bg-cautionary', EARN: 'bg-cautionary', DIV: 'bg-positive', ECO: 'bg-fg-2', EVT: 'bg-fg-3' }
-const KIND_L: Record<Kind, string> = { MKT: '시장', IR: '실적·IR', EARN: '실적·IR', DIV: '배당', ECO: '경제', EVT: '행사' }
+const KIND_L: Record<Kind, string> = { MKT: '시장', IR: IR_L, EARN: IR_L, DIV: '배당', ECO: '경제', EVT: '행사' }
 
 interface Macro { kind: string; title: string; et?: string; kst?: string; date?: string; note?: string; src?: string }
 /** macro_events.json → 일정. 미국 일정은 kst(한국시간, macrocheck.py 가 채움), 국내는 date */
@@ -89,6 +92,24 @@ function marketEvents(hol: Record<string, string>, hrs: Record<string, { open: s
   return out
 }
 
+/** 실험실은 첫 탭과 같은 '~요' 와 쉼표로 쓴다(2026-12-23). 메인 전환 때 앞 글만 남긴다 */
+const say = (lab: string, main: string) => (LAB ? lab : main)
+const SEP = LAB ? ', ' : ' · '
+/** 종목 일정은 종목 이름을 앞에 붙인다 */
+const full = (e: Ev) => (e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : '') + e.title
+
+/** 실험실 첫머리의 답: 지금부터 가장 가까운 일정. 오늘 이미 지난 시각의 일정은 뺀다. 분류 고르기와 보는 주에 따라 바뀌지 않는다 */
+function NextUp({ all, today, loading }: { all: Ev[]; today: string; loading: boolean }) {
+  const hm = new Date(Date.now() + 9 * 3600e3).toISOString().slice(11, 16)
+  const ahead = all.filter((e) => e.date > today || (e.date === today && (!e.time || e.time > hm)))
+  const d = ahead.reduce<string | null>((m, e) => (m == null || e.date < m ? e.date : m), null)
+  if (d == null) return <Lead label="다음 일정" big={loading ? '일정을 받고 있어요' : '예정된 일정이 없어요'} muted />
+  const evs = ahead.filter((e) => e.date === d), e = evs[0], n = (+toD(d) - +toD(today)) / 864e5
+  const when = n === 0 ? '오늘' : n === 1 ? '내일' : n === 2 ? '모레' : `${n}일 뒤`
+  return <Lead label="다음 일정" big={full(e)}
+    sub={<>{when}, {+d.slice(5, 7)}월 {+d.slice(8)}일 {DOW[dow(d)]}요일{e.time && <span className="num"> {e.time}</span>}{evs.length > 1 && `, 같은 날 ${evs.length - 1}건 더`}</>} />
+}
+
 export function Schedule({ data }: { data: DayData }) {
   const relay = data.day.relay
   const today = kstDay(Date.now())
@@ -122,11 +143,11 @@ export function Schedule({ data }: { data: DayData }) {
     // 2026-12-11(스펙 docs/specs/2026-12-11-score-share-dart.md): 미니앱 빌드도 삼성전자, SK하이닉스의 실적과 IR 일정을 켠다(전에는 꺼 둠).
     // 중계기를 끄는 빌드(VITE_TOSS_LIVE=perp)에서는 부르지 않는다. 미니앱에서는 DART 원문 링크를 글자로만 남긴다(policy.md P4)
     if (RELAY_OFF) { setDart([]); return }
-    if (!relay) { setDart([]); setDartErr('중계기 주소가 없어 종목 일정을 받지 못했습니다.'); return }
+    if (!relay) { setDart([]); setDartErr(say('종목 일정을 못 받았어요. 시세 주소가 없어요.', '중계기 주소가 없어 종목 일정을 받지 못했습니다.')); return }
     let dead = false
     fetch(relay + '/v1/events?symbols=' + codes.join(','), { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error(r.status === 503 ? 'DART 키가 중계기에 없습니다.' : 'HTTP ' + r.status); return r.json() })
-      .then((j: { items: Ev[] }) => { if (!dead) setDart(TOSS ? j.items.filter((e) => e.kind === 'IR' || e.kind === 'EARN') : j.items) }, (e: Error) => { if (!dead) { setDart([]); setDartErr('종목 일정을 받지 못했습니다' + (e.message.startsWith('DART') ? `(${e.message})` : '') + '.') } })
+      .then((j: { items: Ev[] }) => { if (!dead) setDart(TOSS ? j.items.filter((e) => e.kind === 'IR' || e.kind === 'EARN') : j.items) }, (e: Error) => { if (!dead) { setDart([]); setDartErr(say('종목 일정을 못 받았어요', '종목 일정을 받지 못했습니다') + (e.message.startsWith('DART') ? `(${e.message})` : '') + '.') } })
     return () => { dead = true }
   }, [relay, codes])
 
@@ -152,15 +173,15 @@ export function Schedule({ data }: { data: DayData }) {
     else setMon(monday(sel))
   }
 
-  return (
+  const card = (
     <Card aria-label={isMonth ? '월간 일정' : '이번 주 일정'} className="px-0 sm:px-0">
       <div className="mb-3 flex items-center justify-between gap-2 px-4 sm:px-6">
         <h2 className="min-w-0 text-headline1 font-bold text-fg">{isMonth ? `${+ym.slice(5, 7)}월 일정` : `${weekLabel(mon)} 일정`}</h2>
         <span className="flex shrink-0 items-center gap-1.5">
-          <span role="group" aria-label="보기" className="flex rounded-full bg-fill p-0.5">
+          <span role="group" aria-label="보기" className={cn('flex bg-fill p-0.5', LAB ? 'rounded-10' : 'rounded-full')}>
             {(['week', 'month'] as const).map((m) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => setView(m)}
-                className={cn('min-h-8 rounded-full px-3 text-label2 font-semibold', mode === m ? 'bg-card text-fg shadow-xs' : 'text-fg-2')}>{m === 'week' ? '주' : '월'}</button>
+                className={cn('min-h-8 px-3 text-label2 font-semibold', LAB ? 'rounded-sm' : 'rounded-full', mode === m ? 'bg-card text-fg shadow-xs' : 'text-fg-2')}>{m === 'week' ? '주' : '월'}</button>
             ))}
           </span>
           {isMonth ? <>
@@ -231,8 +252,8 @@ export function Schedule({ data }: { data: DayData }) {
                   <li key={i} className="flex gap-2.5">
                     <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', DOT[e.kind])} aria-hidden />
                     <div className="min-w-0">
-                      <p className="text-body2 font-semibold text-fg">{e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : ''}{e.title}{e.approx && <span className="font-normal text-fg-2"> (공시일)</span>}{e.note && <span className="font-normal text-fg-2"> ({e.note})</span>}</p>
-                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <> · 한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <> · {TOSS ? 'DART 공시' : <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a>}</>}{e.src && <> · <a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.srcL || e.name || '공식 일정'}</a></>}</p>
+                      <p className="text-body2 font-semibold text-fg">{full(e)}{e.approx && <span className="font-normal text-fg-2"> (공시일)</span>}{e.note && <span className="font-normal text-fg-2"> ({e.note})</span>}</p>
+                      <p className="text-caption1 text-fg-2">{KIND_L[e.kind]}{e.time && <>{SEP}한국시간 <span className="num">{e.time}</span></>}{e.rcept_no && <>{SEP}{TOSS ? 'DART 공시' : <a className="underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${e.rcept_no}`} target="_blank" rel="noopener noreferrer">DART 공시</a>}</>}{e.src && <>{SEP}<a className="underline" href={e.src} target="_blank" rel="noopener noreferrer">{e.srcL || e.name || '공식 일정'}</a></>}</p>
                     </div>
                   </li>
                 ))}
@@ -240,12 +261,13 @@ export function Schedule({ data }: { data: DayData }) {
             )}
           </section>
         ))}
-        {!isMonth && !shown.length && !byDay.some((x) => x.d === today) && <p className="border-t border-line py-4 text-body2 text-fg-2">이번 주 일정이 없습니다</p>}
-        {dart == null && <p className="py-2 text-caption1 text-fg-2">종목 일정 받는 중…</p>}
+        {!isMonth && !shown.length && !byDay.some((x) => x.d === today) && <p className="border-t border-line py-4 text-body2 text-fg-2">{say('이번 주 일정이 없어요', '이번 주 일정이 없습니다')}</p>}
+        {dart == null && <p className="py-2 text-caption1 text-fg-2">{say('종목 일정을 받고 있어요', '종목 일정 받는 중…')}</p>}
         {/* 12px 빨강 글자는 AA 미달(3.44:1)이라 글자는 text-fg, 빨강은 점으로만 */}
         {dartErr && <p className="flex items-center gap-1.5 py-2 text-caption1 text-fg"><span aria-hidden className="size-1.5 shrink-0 rounded-full bg-negative" />{dartErr}</p>}
-        <Cap>{TOSS ? '삼성전자, SK하이닉스의 실적과 IR 일정은 DART 공시에서 자동으로 읽어요. 날짜는 금융감독원 DART 공시 원문과 다를 수 있어요.' : '종목 일정 날짜는 DART 공시에서 자동으로 읽어 원문 확인이 필요합니다'}</Cap>
+        <Cap>{TOSS ? '삼성전자, SK하이닉스의 실적과 IR 일정은 DART 공시에서 자동으로 읽어요. 날짜는 금융감독원 DART 공시 원문과 다를 수 있어요.' : say('종목 일정 날짜는 DART 공시에서 자동으로 읽어요. 원문을 같이 확인하세요.', '종목 일정 날짜는 DART 공시에서 자동으로 읽어 원문 확인이 필요합니다')}</Cap>
       </div>
     </Card>
   )
+  return LAB ? <div><NextUp all={all} today={today} loading={!mkt.length && dart == null} />{card}</div> : card
 }

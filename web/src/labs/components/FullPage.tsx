@@ -42,7 +42,7 @@ export function FullPage({ title, onClose, children, head, footer }: { title: st
 
   return createPortal(
     <div className="fixed inset-0 z-40 flex items-stretch justify-center bg-scrim lg:items-center lg:p-8" onClick={() => history.back()}>
-      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
+      <div ref={panel} data-part="page" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
         className={cn('flex h-full w-full flex-col lg:max-h-[88vh] lg:max-w-[640px] lg:rounded-lg lg:shadow-md', head ? 'bg-card lg:h-[720px]' : 'bg-bg-2 lg:h-auto')}>
         <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
           {head ?? <h2 className="min-w-0 text-headline1 font-bold text-fg">{title}</h2>}
