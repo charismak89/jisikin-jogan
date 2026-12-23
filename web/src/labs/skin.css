@@ -55,9 +55,6 @@ html:root[data-skin='glass'][data-theme='dark'] {
   background: none;
   box-shadow: none;
 }
-[data-skin='glass'] [data-part='note'] {
-  background: var(--sk-tile);
-}
 /* 반투명한 칸: 종목, 수급. 흐림은 쓰지 않는다 */
 [data-skin='glass'] [data-part='answer'] [role='group'] > .bg-card:not(:hover) {
   background-color: var(--sk-tile);

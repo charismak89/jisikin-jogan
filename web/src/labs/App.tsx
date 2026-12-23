@@ -155,7 +155,7 @@ export default function App() {
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         {/* 실험실 토스형 첫 화면(2026-12-22): 머리말과 면책 줄도 답과 같은 흰 면에 둔다(1024px 부터는 지금처럼 회색 바탕). 메인은 묶는 상자만 있고 모양은 같다 */}
         <div data-part="head" className={LAB && data && tab === 'dash' ? 'flow-root max-lg:-mx-4 max-lg:-mt-3 max-lg:bg-card max-lg:px-4 max-lg:pt-3 sm:max-lg:-mx-6 sm:max-lg:px-6' : 'flow-root'}>
-        <header className="mb-3 flex items-center justify-between gap-2">
+        <header className={`${LAB && data && tab === 'dash' ? 'mb-1' : 'mb-3'} flex items-center justify-between gap-2`}>
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
             {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {LAB ? data.date_label.replace(/^\d{4}년 /, '') : data.date_label}</h1>}
@@ -169,7 +169,8 @@ export default function App() {
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
-        <p role="note" data-part="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
+        {/* 실험실 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위 자리 그대로다. 메인 전환 때 LAB 을 지워도 TOSS 조건은 남긴다 */}
+        {(TOSS || !LAB) && <p role="note" data-part="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
         </div>
         {TOSS && <AiNotice />}
         {!data ? (
@@ -225,7 +226,7 @@ export default function App() {
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
             <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 채점 기록을 같이 보세요.</p>
             {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
-            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유 아님 · <a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
+            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">{LAB ? <span role="note">참고용 정보예요. 투자 권유가 아니에요.<br /></span> : '투자 권유 아님 · '}<a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
           </Tabs>
         )}
       </div>
