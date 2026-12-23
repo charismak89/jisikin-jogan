@@ -20,7 +20,7 @@ import { StatusDot } from './components/ui/status-dot'
 import { Tick } from './components/ui/tick'
 import { Lead } from './components/ui/lead'
 import { Cta } from './components/ui/cta'
-import { LAB } from './lab'
+import { NEW } from './lab'
 
 export const WATCH_MAX = 20
 export const GROUP_MAX = 10
@@ -70,9 +70,9 @@ const money = (v: number, kr: boolean) => {
   if (kr) return a >= 1e12 ? `${nf(a / 1e12, a >= 1e13 ? 0 : 1)}조` : a >= 1e8 ? `${nf(Math.round(a / 1e8))}억` : `${nf(Math.round(a / 1e4))}만`
   return a >= 1e9 ? `$${nf(a / 1e9, 1)}B` : a >= 1e6 ? `$${nf(Math.round(a / 1e6))}M` : `$${nf(Math.round(a / 1e3))}K`
 }
-/** 실험실은 첫 탭과 같은 '~요' 로 쓴다(2026-12-23). 메인 전환 때 앞 글만 남긴다 */
-const SEP = LAB ? ', ' : ' · '
-const say = (lab: string, main: string) => (LAB ? lab : main)
+/** 새 디자인은 첫 탭과 같은 '~요' 로 쓴다(2026-12-23). 이전 디자인은 뒤 글 */
+const SEP = NEW ? ', ' : ' · '
+const say = (lab: string, main: string) => (NEW ? lab : main)
 const sgn = (v: number, s: string) => (v > 0 ? '+' : v < 0 ? '−' : '') + s
 
 /** 32px 단추의 누르는 영역을 44px 로 */
@@ -88,9 +88,9 @@ export function Watch({ data }: { data: DayData }) {
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState(false)
   const [adding, setAdding] = useState(false)
-  // 빈 목록의 큰 단추로 추가하면 그 단추가 사라진다. 시트가 닫힌 뒤 포커스가 갈 곳이 없으면 '+ 추가'로 옮긴다(실험실)
+  // 빈 목록의 큰 단추로 추가하면 그 단추가 사라진다. 시트가 닫힌 뒤 포커스가 갈 곳이 없으면 '+ 추가'로 옮긴다(새 디자인)
   const addBtn = useRef<HTMLButtonElement>(null)
-  const closeAdd = useCallback(() => { setAdding(false); setQ(''); if (LAB) window.setTimeout(() => { if (document.activeElement === document.body) addBtn.current?.focus({ preventScroll: true }) }, 300) }, [])
+  const closeAdd = useCallback(() => { setAdding(false); setQ(''); if (NEW) window.setTimeout(() => { if (document.activeElement === document.body) addBtn.current?.focus({ preventScroll: true }) }, 300) }, [])
   const [quotes, setQuotes] = useState<Record<string, Quote>>({})
   const [okAt, setOkAt] = useState<number | null>(null)
   const [fail, setFail] = useState(false)
@@ -184,7 +184,7 @@ export function Watch({ data }: { data: DayData }) {
   const delGroup = () => {
     if (store.g.length < 2) { setMsg(say('그룹이 하나뿐이라 지울 수 없어요.', '그룹이 하나뿐이라 지울 수 없습니다.')); return }
     if (!window.confirm(say(`'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지울까요?`, `'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지웁니다.`))) return
-    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false); if (LAB) setMsg('')
+    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false); if (NEW) setMsg('')
   }
   const copy = () => {
     const url = location.origin + location.pathname + '#w=' + codes
@@ -196,9 +196,9 @@ export function Watch({ data }: { data: DayData }) {
   if (!relay) return <Card className="text-center text-body2 text-fg-2">{say('이 회차는 시세 주소가 없어 관심종목 시세를 받을 수 없어요.', '이 회차는 KRX 중계기 주소가 없어 관심종목 시세를 받을 수 없습니다.')}</Card>
 
   const anyApprox = items.some(([c]) => amtOf(quotes[c])?.approx)
-  const status = LAB ? (fail ? `시세를 못 받았어요${okAt ? `, 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준, 10초마다 갱신` : '시세를 받고 있어요')
+  const status = NEW ? (fail ? `시세를 못 받았어요${okAt ? `, 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준, 10초마다 갱신` : '시세를 받고 있어요')
     : fail ? `시세를 못 받음${okAt ? ` · 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준 · 10초마다 갱신` : '시세 받는 중…'
-  // 실험실 첫머리의 답: 받은 종목 중 오른 수와 내린 수
+  // 새 디자인 첫머리의 답: 받은 종목 중 오른 수와 내린 수
   const ps = items.flatMap(([c]) => { const p = quotes[c]?.pct; return p == null ? [] : [p] })
   const up = ps.filter((p) => p > 0).length, dn = ps.filter((p) => p < 0).length
   const lead = !items.length ? '아직 담은 종목이 없어요' : !ps.length ? (fail ? '시세를 못 받았어요' : okAt ? '받은 시세가 없어요' : '시세를 받고 있어요')
@@ -215,7 +215,7 @@ export function Watch({ data }: { data: DayData }) {
   const table = (
           <table className="w-full table-fixed text-right">
             <thead>
-              <tr className={cn('border-line text-caption1 text-fg-2', LAB ? 'border-b' : 'border-y')}>
+              <tr className={cn('border-line text-caption1 text-fg-2', NEW ? 'border-b' : 'border-y')}>
                 <th scope="col" className={'w-[37%] py-2 pl-4 text-left font-semibold sm:pl-6'}>종목명</th>
                 {edit ? <th scope="col" className="py-2 pr-4 font-semibold sm:pr-6">순서, 삭제</th> : <>
                   <th scope="col" className={'w-[20%] py-2 font-semibold'}>현재가</th>
@@ -229,13 +229,13 @@ export function Watch({ data }: { data: DayData }) {
                 return (
                   <tr key={c}>
                     <th scope="row" className="py-2.5 pl-4 text-left font-normal sm:pl-6">
-                      <div className={'line-clamp-2 break-all text-label2 font-semibold leading-tight text-fg sm:text-body2' + (LAB ? ' min-[25rem]:text-body2' : '')}>{n}</div>
+                      <div className={'line-clamp-2 break-all text-label2 font-semibold leading-tight text-fg sm:text-body2' + (NEW ? ' min-[25rem]:text-body2' : '')}>{n}</div>
                       <div className="num text-caption1 text-fg-2">{c}{!kr && `${SEP}${MK_L[mk || ''] || '미국'}`}</div>
                     </th>
                     {!edit && <>
-                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', LAB && 'min-[25rem]:text-label1', tone(p))}><Tick value={k?.last}>{k?.last != null ? nf(k.last, dp) : '—'}</Tick></td>
+                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', NEW && 'min-[25rem]:text-label1', tone(p))}><Tick value={k?.last}>{k?.last != null ? nf(k.last, dp) : '—'}</Tick></td>
                       <td className={cn('num py-2.5', tone(p))}>
-                        <div className={cn('text-caption1 font-semibold sm:text-body2', LAB && 'min-[25rem]:text-label1')}>{p != null ? sgn(p, Math.abs(p).toFixed(2) + '%') : '—'}</div>
+                        <div className={cn('text-caption1 font-semibold sm:text-body2', NEW && 'min-[25rem]:text-label1')}>{p != null ? sgn(p, Math.abs(p).toFixed(2) + '%') : '—'}</div>
                         <div className="text-caption1">{k?.chg != null ? sgn(k.chg, nf(Math.abs(k.chg), dp)) : ''}</div>
                       </td></>}
                     <td className={cn('num py-2.5 pr-4 sm:pr-6 sm:text-body2', !edit ? 'pl-2 text-caption1 text-fg-2' : 'text-label2 text-fg')}>
@@ -279,7 +279,7 @@ export function Watch({ data }: { data: DayData }) {
         {q && stocks && !hits.length && <p className="mt-2 text-caption1 text-fg-2">{say('맞는 종목이 없어요.', '맞는 종목이 없습니다.')}</p>}
       </AddSheet>
   )
-  if (LAB) return (
+  if (NEW) return (
     <div>
       {/* 실험실(2026-12-23): 배경 위의 큰 답과 그룹, 그 아래 흰 카드에는 시세 표만. 갱신 시각은 전처럼 맨 아래 */}
       <Lead label="관심종목" big={lead} muted={!items.length || !ps.length} sub={!items.length ? '추가하면 시세가 10초마다 바뀌어요' : fail && okAt && ps.length ? `${hms(okAt)}에 받은 시세예요` : null}

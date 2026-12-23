@@ -2,13 +2,13 @@ import type { DayData } from '../../types'
 import { nf, sg } from '../../lib/fmt'
 import { Card, CardHeader } from './ui/card'
 import { tone } from '../lib/tone'
-import { LAB } from '../lab'
+import { NEW } from '../lab'
 
 // 간밤 시장(2026-11-27 압축): 큰 숫자 타일 6개 → 3×3 작은 칸. 이름, 등락률(굵게), 종가 순.
 // 순서는 render.py MARKET_ORDER(야간선물, SOX, 원달러 / 엔비디아, 마이크론, TSMC / DRAM, 앤트로픽, EWY).
 // 등락률이 비고 asof 가 있으면(미국 휴장 뒤 참고 시세) '11/25 종가'처럼 그 날짜를 쓴다
 /** 실험실 이름(2026-12-23 KK "코스피 야간선물, 반도체지수(SOX) 가 더 좋지 않을까"). 칸이 좁아(360px 에서 잘림) 짧게 쓴다 */
-const NAME: Record<string, string> = LAB ? { K200N: '코스피 야간', SOX: '반도체(SOX)' } : {}
+const NAME: Record<string, string> = NEW ? { K200N: '코스피 야간', SOX: '반도체(SOX)' } : {}
 
 export function Market({ data }: { data: DayData }) {
   return (

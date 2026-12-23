@@ -1,4 +1,4 @@
-// 3분 읽기(실험실만, 스펙 docs/specs/2026-12-22-toss-style-today.md 2장 4). 오늘 결론(concl)을 한 장에 하나씩 보인다.
+// 3분 읽기(새 디자인, 스펙 docs/specs/2026-12-22-toss-style-today.md 2장 4). 오늘 결론(concl)을 한 장에 하나씩 보인다.
 import { useEffect, useRef, useState } from 'react'
 import type { DayData } from '../types'
 import { sg } from '../lib/fmt'

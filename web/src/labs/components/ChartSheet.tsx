@@ -10,7 +10,7 @@ import type { IChartApi, IPanePrimitive, IPriceLine, Logical, ISeriesApi, ISerie
 import type { DayOhlc, K20Row, Ohlc, Pt } from '../../types'
 import { md, nf, sg } from '../../lib/fmt'
 import { Button } from './ui/button'
-import { LAB } from '../lab'
+import { NEW } from '../lab'
 import { cn } from '../lib/cn'
 
 export type BigSpec =
@@ -278,7 +278,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
             upColor: col.up, downColor: col.down, borderUpColor: col.up, borderDownColor: col.down, wickUpColor: col.up, wickDownColor: col.down,
             priceLineVisible: false, lastValueVisible: true, priceFormat: fmt, autoscaleInfoProvider: auto, visible: false,
           }) : undefined
-          if (LAB) chart.panes()[0].attachPrimitive(usBand(chart, col, getComputedStyle(document.body).fontFamily, () => { const s = specRef.current; return s.kind === 'line' ? s.us ?? [] : [] }))
+          if (NEW) chart.panes()[0].attachPrimitive(usBand(chart, col, getComputedStyle(document.body).fontFamily, () => { const s = specRef.current; return s.kind === 'line' ? s.us ?? [] : [] }))
           L = { lc, chart, main, cand, markers: lc.createSeriesMarkers(main, []), cmarkers: cand ? lc.createSeriesMarkers(cand, []) : undefined, lines: [], col, framed: '' }
           chart.subscribeCrosshairMove((pr) => {
             if (typeof pr.time === 'number') {

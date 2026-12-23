@@ -1,4 +1,4 @@
-// 토스형 첫 화면(실험실만, 스펙 docs/specs/2026-12-22-toss-style-today.md). 첫 줄이 답이고 파란 단추는 하나다.
+// 토스형 첫 화면(새 디자인, 스펙 docs/specs/2026-12-22-toss-style-today.md). 첫 줄이 답이고 파란 단추는 하나다.
 // 시세 계산과 차트는 NowCard 의 build(), Chart, FlowRow 를 그대로 쓰고, 여기서는 문구와 배치만 정한다.
 import { useCallback, useEffect, useState } from 'react'
 import type { DayData, Ent } from '../types'

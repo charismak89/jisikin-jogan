@@ -1,4 +1,4 @@
-// 덮는 화면(실험실, 스펙 docs/specs/2026-12-22-toss-style-today.md 2장 6). 휴대폰은 화면을 다 덮고, 1024px 부터 가운데 창이다.
+// 덮는 화면(새 디자인, 스펙 docs/specs/2026-12-22-toss-style-today.md 2장 6). 휴대폰은 화면을 다 덮고, 1024px 부터 가운데 창이다.
 // 닫기는 뒤로 가기, Esc, 닫기 단추. 여는 방식은 ChartSheet 와 같다(기록을 하나 쌓고 되돌린다).
 // 이 위에 차트 크게 보기를 겹쳐 열 수 있다. 그때 기록 맨 위는 jjChart 라 이 화면은 Esc 와 Tab 을 받지 않고, 차트를 닫아 기록이 jjPage 로 돌아온 것으로는 닫히지 않는다.
 import { useEffect, useRef } from 'react'

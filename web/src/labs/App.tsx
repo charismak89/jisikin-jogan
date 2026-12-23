@@ -26,7 +26,7 @@ import { Badge } from './components/ui/badge'
 import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { Today } from './Today'
-import { LAB, IS_LABS } from './lab'
+import { NEW, LAB } from './lab'
 import { DesignButton } from './Design'
 import { NightFeed } from './night'
 import { frame } from './clock'
@@ -37,7 +37,7 @@ import { TossAlarm } from './TossAlarm'
 
 // 탭 이름과 아래 탭바 아이콘(7.10, 2026-12-07 메인 전환). 아이콘은 1024px 미만에서만 보인다
 const NAV: [string, string, React.ReactNode][] = [
-  ['dash', LAB ? '오늘' : '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
+  ['dash', NEW ? '오늘' : '대시보드', <><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></>],
   ...(TOSS ? [] : [['watch', '관심', <path d="m10 2.8 2.2 4.5 4.9.7-3.6 3.5.9 4.9L10 14.1l-4.4 2.3.9-4.9L2.9 8l4.9-.7z" />] as [string, string, React.ReactNode]]),
   ['schedule', '일정', <><rect x="3" y="4" width="14" height="13" rx="2" /><path d="M3 8h14M7 2.5v3M13 2.5v3" /></>],
   ['brief', '브리핑', <><path d="M5 2.5h7l3 3v12H5z" /><path d="M8 9h5M8 12h5M8 15h3" /></>],
@@ -146,30 +146,30 @@ export default function App() {
   const page = (
     <>
       {/* 실험실 띠: 버전과 메인과의 관계. 두 버전이 같으면 메인과 같은 화면이다(web/versions.json) */}
-      {IS_LABS && <div role="note" className="bg-inverse px-4 py-1 text-center text-caption1 font-semibold text-fg-inverse">
+      {LAB && <div role="note" className="bg-inverse px-4 py-1 text-center text-caption1 font-semibold text-fg-inverse">
         실험실 {vlabel(versions.labs)} · {versions.labs === versions.main ? '메인과 같은 화면입니다' : `메인(${vlabel(versions.main)})과 다른 개발 중 화면`}
         {/* 실험실 시범: '메인으로'를 탭 줄에서 이 띠로 옮겨 탭 줄에는 탭만 둔다 */}
         <a href={site('')} className="ml-2 inline-flex min-h-6 items-center underline underline-offset-2">메인으로</a>
       </div>}
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         <div className="flow-root">
-        {/* 실험실은 네 탭이 모두 배경 위의 큰 답으로 시작해 머리말 아래 간격이 같다(2026-12-23) */}
-        <header className={`${LAB && data ? 'mb-1' : 'mb-3'} flex items-center justify-between gap-2`}>
+        {/* 새 디자인은 네 탭이 모두 배경 위의 큰 답으로 시작해 머리말 아래 간격이 같다(2026-12-23) */}
+        <header className={`${NEW && data ? 'mb-1' : 'mb-3'} flex items-center justify-between gap-2`}>
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
-            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">{IS_LABS ? <span className="max-[410px]:sr-only">제 {data.issue_no} 호 · </span> : <>제 {data.issue_no} 호 · </>}{IS_LABS ? data.date_label.replace(/^\d{4}년 /, '') : data.date_label}</h1>}
+            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">{TOSS ? <>제 {data.issue_no} 호 · {data.date_label}</> : <><span className="max-[410px]:sr-only">제 {data.issue_no} 호 · </span>{data.date_label.replace(/^\d{4}년 /, '')}</>}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
             {!TOSS && live && live.KRX && <Feedback live={live} tab={tab} />}
-            {IS_LABS && <DesignButton />}
+            {!TOSS && <DesignButton />}
             {!TOSS && <ThemeButton />}
             {TOSS && <TossShare />}
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
-        {/* 실험실 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위 자리 그대로다. 메인 전환 때 LAB 을 지워도 TOSS 조건은 남긴다 */}
-        {(TOSS || !LAB) && <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
+        {/* 새 디자인의 웹은 맨 아래로 옮겼다(2026-12-23 KK, 412×689 에서 첫 화면이 잘림). 미니앱은 위 자리 그대로다 */}
+        {(TOSS || !NEW) && <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>}
         </div>
         {TOSS && <AiNotice />}
         {!data ? (
@@ -193,8 +193,8 @@ export default function App() {
               </TabsList>
             </div>
             <TabsContent value="dash">
-              {/* 실험실 토스형 첫 화면(스펙 docs/specs/2026-12-22-toss-style-today.md). 메인 전환 때 아래 옛 배치를 미니앱에 남길지 정한다 */}
-              {LAB ? live && <Today data={data} live={live} feed={feed} onBrief={() => { go('brief'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=tab][data-state=active]')?.focus({ preventScroll: true })) }} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+              {/* 새 디자인 첫 화면(스펙 docs/specs/2026-12-22-toss-style-today.md). 아니면 이전 디자인(7.34 까지의 배치) */}
+              {NEW ? live && <Today data={data} live={live} feed={feed} onBrief={() => { go('brief'); requestAnimationFrame(() => document.querySelector<HTMLElement>('[role=tab][data-state=active]')?.focus({ preventScroll: true })) }} /> : <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="space-y-4">
                   {/* 시초가 범위 채점(2026-12-11 벤치마킹, 2026-12-12 KK 위치 조정): 맨 위엔 한 줄, 카드는 20거래일 기록 바로 위.
                       2026-12-12 메인 전환 7.28(KK "지식인 조간 실험실도 메인 머지해도될듯"): LAB 조건을 지워 메인 웹에도 나온다 */}
@@ -225,7 +225,7 @@ export default function App() {
             {/* R2(7.10, 2026-12-07 메인 전환): AI 가 쓴 글이라는 것과 확인할 곳을 맨 아래 면책 줄 위에 둔다(네이버 뉴스 AI 요약, NN/g 2025-12) */}
             <p className="mt-6 px-2 text-center text-caption1 leading-relaxed text-fg-2">범위와 브리핑은 AI가 공개 자료로 평일 07:45에 계산하고 씁니다. 틀릴 수 있으니 출처와 채점 기록을 같이 보세요.</p>
             {TOSS ? <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">투자 권유가 아니고, 실제 거래소 가격과 다를 수 있어요.</p>
-            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">{LAB ? <span role="note">참고용 정보예요. 투자 권유가 아니에요.<br /></span> : '투자 권유 아님 · '}<a className="underline" href={site('archive/')}>지난 회차</a> · {IS_LABS ? '실험실' : '화면'} {vlabel(IS_LABS ? versions.labs : versions.main)}{!IS_LABS && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
+            : <p className="mt-1 px-2 text-center text-caption1 leading-relaxed text-fg-2">{NEW ? <span role="note">참고용 정보예요. 투자 권유가 아니에요.<br /></span> : '투자 권유 아님 · '}<a className="underline" href={site('archive/')}>지난 회차</a> · {LAB ? '실험실' : '화면'} {vlabel(LAB ? versions.labs : versions.main)}{!LAB && <> · <a className="underline" href={site('labs/')}>실험실</a></>}</p>}
           </Tabs>
         )}
       </div>

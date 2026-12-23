@@ -147,7 +147,7 @@
 @theme inline {
   --color-inverse: var(--mt-surface-neutral-inverse);
   --color-scrim: color-mix(in srgb, var(--mt-static-black) 40%, transparent);
-  /* 첫 화면의 답 숫자(실험실 토스형, 2026-12-22). 몽타주 display3 36px */
+  /* 첫 화면의 답 숫자(새 디자인, 2026-12-22). 몽타주 display3 36px */
   --text-display3: var(--mt-type-display3-size);
   --text-display3--line-height: var(--mt-type-display3-line);
   --text-display3--letter-spacing: var(--mt-type-display3-track);
