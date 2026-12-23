@@ -274,6 +274,7 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
 }
 
 /** 두 줄 눈금 글자(시각, 이름) 자리. 양 끝, 미국장, 나머지 순서로 놓고 겹치면 18px(하나로 묶은 미국장은 40px)까지 옆으로 민다. 그래도 겹치면 뺀다.
+ *  미국장 글자가 빠지면 미국장을 먼저 놓고 다시 한다(서머타임 05:00 마감과 06:00 끝 눈금, 새벽 07:30 의 '지금'. 이때는 끝 눈금 글자가 빠진다).
  *  주말처럼 축이 길어 미국장 시작과 마감이 붙으면 '23:30~06:00 미국장' 하나로 묶는다 */
 interface Spot { t: number; label: string; name: string; left: number; w: number }
 function placeTicks(ticks: (Mark & { x: number })[], us: UsSess[], X: (t: number) => number, W: number): Spot[] {
@@ -282,13 +283,15 @@ function placeTicks(ticks: (Mark & { x: number })[], us: UsSess[], X: (t: number
   const list = ticks.filter((m) => !tight.some((s) => (m.name ?? '').startsWith('미국장') && (m.t === s.open || Math.abs(m.t - s.close) < 6e5)))
     .map((m, i, a) => ({ t: m.t, x: m.x, label: m.label, name: m.name ?? '', rank: i === 0 || i === a.length - 1 ? 0 : m.name?.startsWith('미국장') ? 1 : 2 }))
   tight.forEach((s) => list.push({ t: s.open, x: (X(s.open) + X(s.close)) / 2, label: `${hm(s.open)}~${hm(s.close)}`, name: '미국장', rank: 1 }))
-  const out: Spot[] = []
-  list.sort((a, b) => a.rank - b.rank || a.t - b.t).forEach((m) => {
+  const place = (rank: (m: (typeof list)[number]) => number) => list.sort((a, b) => rank(a) - rank(b) || a.t - b.t).reduce<Spot[]>((out, m) => {
     const w = Math.ceil(Math.max(wide(m.label), wide(m.name))) + 2, home = Math.min(Math.max(m.x - w / 2, 0), W - w)
     const free = (l: number) => l >= 0 && l + w <= W && out.every((o) => l >= o.left + o.w + 3 || l + w + 3 <= o.left)
-    for (let d = 0; d <= (m.name === '미국장' ? 40 : 18); d++) for (const l of [home - d, home + d]) if (free(l)) { out.push({ t: m.t, label: m.label, name: m.name, left: l, w }); return }
-  })
-  return out
+    for (let d = 0; d <= (m.name === '미국장' ? 40 : 18); d++) for (const l of [home - d, home + d]) if (free(l)) { out.push({ t: m.t, label: m.label, name: m.name, left: l, w }); return out }
+    return out
+  }, [])
+  const isUs = (m: { name: string }) => m.name.startsWith('미국장'), n = list.filter(isUs).length
+  const first = place((m) => m.rank), again = first.filter(isUs).length < n ? place((m) => (isUs(m) ? -1 : m.rank)) : first
+  return again.filter(isUs).length > first.filter(isUs).length ? again : first
 }
 
 export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; now: number; empty?: string }) {

@@ -153,7 +153,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           <Tick key={view + A.small} value={A.num && typeof A.dir === 'number' ? A.dir : null}>{A.big}</Tick>
         </p>
         {A.sub && <p className="mt-0.5 text-body1 font-semibold text-fg-2">{A.sub}</p>}
-        {isK && view === 'overnight' && data.post_note && <p className="mt-2 rounded-md bg-cautionary-subtle px-3 py-2 text-label2 leading-snug text-fg">{data.post_note.text}</p>}
+        {view === 'overnight' && data.post_note && <p className="mt-2 rounded-md bg-cautionary-subtle px-3 py-2 text-label2 leading-snug text-fg">{data.post_note.text}</p>}
 
         <div className="mt-3 flex items-center justify-between gap-2">
           <h3 className="min-w-0 text-caption1 font-semibold text-fg-2">{A.chart}</h3>
@@ -169,7 +169,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
               className={cn('min-h-touch min-w-0 rounded-md bg-card px-2.5 py-2 text-left transition-colors duration-(--motion-fast) ease-standard hover:bg-fill', t.key === E.key ? 'ring-2 ring-brand' : 'ring-1 ring-line-2')}>
               <span className="block truncate text-caption1 font-semibold text-fg-2">{t.name}</span>
               <b className={cn('num block text-body1', tone(t.p))}>{t.p == null ? noVal : sg(t.p)}</b>
-              {tiles.some((x) => x.proxy) && <span className="block text-caption1 text-fg-2">{t.proxy ? '추종가' : t.p != null && view === 'proxy' ? '야간선물' : '\u00a0'}</span>}
+              {view === 'overnight' ? <span className="block text-caption1 text-fg-2">{t.p != null ? '범위 가운데' : '\u00a0'}</span> : tiles.some((x) => x.proxy) && <span className="block text-caption1 text-fg-2">{t.proxy ? '추종가' : t.p != null && view === 'proxy' ? '야간선물' : '\u00a0'}</span>}
             </button>
           ))}
         </div>

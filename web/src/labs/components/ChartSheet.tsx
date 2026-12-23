@@ -10,6 +10,7 @@ import type { IChartApi, IPanePrimitive, IPriceLine, Logical, ISeriesApi, ISerie
 import type { DayOhlc, K20Row, Ohlc, Pt } from '../../types'
 import { md, nf, sg } from '../../lib/fmt'
 import { Button } from './ui/button'
+import { LAB } from '../lab'
 import { cn } from '../lib/cn'
 
 export type BigSpec =
@@ -100,9 +101,12 @@ function usBand(chart: IChartApi, col: Record<string, string>, font: string, get
       c.fillStyle = col.us; spans().forEach((u) => c.fillRect(u.a, 0, u.b - u.a, mediaSize.height)) }) }) },
     { zOrder: () => 'top', renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace(({ context: c, mediaSize }) => {
       c.font = `12px ${font}`; c.textBaseline = 'top'; c.lineWidth = 3; c.strokeStyle = col.card; c.fillStyle = col.txt
+      const end: Record<number, number> = {}   // 여러 날이면 앞 글자와 겹치는 것은 뺀다
       spans().forEach((u) => ([[u.a, `미국장 시작 ${hhmm(ts(u.open))}`, 4], [u.b, `미국장 마감 ${hhmm(ts(u.close))}`, 20]] as const).forEach(([x, text, y]) => {
         if (x < 0 || x > mediaSize.width + 1) return
         const w = c.measureText(text).width, left = Math.min(Math.max(y === 4 ? x + 4 : x - w - 4, 2), mediaSize.width - w - 2)
+        if (left < (end[y] ?? 0) + 4) return
+        end[y] = left + w
         c.strokeText(text, left, y); c.fillText(text, left, y)
       })) }) }) },
   ] }
@@ -274,7 +278,7 @@ export function ChartSheet({ spec, onClose }: { spec: BigSpec; onClose: () => vo
             upColor: col.up, downColor: col.down, borderUpColor: col.up, borderDownColor: col.down, wickUpColor: col.up, wickDownColor: col.down,
             priceLineVisible: false, lastValueVisible: true, priceFormat: fmt, autoscaleInfoProvider: auto, visible: false,
           }) : undefined
-          chart.panes()[0].attachPrimitive(usBand(chart, col, getComputedStyle(document.body).fontFamily, () => { const s = specRef.current; return s.kind === 'line' ? s.us ?? [] : [] }))
+          if (LAB) chart.panes()[0].attachPrimitive(usBand(chart, col, getComputedStyle(document.body).fontFamily, () => { const s = specRef.current; return s.kind === 'line' ? s.us ?? [] : [] }))
           L = { lc, chart, main, cand, markers: lc.createSeriesMarkers(main, []), cmarkers: cand ? lc.createSeriesMarkers(cand, []) : undefined, lines: [], col, framed: '' }
           chart.subscribeCrosshairMove((pr) => {
             if (typeof pr.time === 'number') {
