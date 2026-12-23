@@ -21,6 +21,7 @@ import { List, ListRow } from './components/ui/list-row'
 import { Tick } from './components/ui/tick'
 import { tone } from './lib/tone'
 import { cn } from './lib/cn'
+import { Cta } from './components/ui/cta'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
 /** 2026-12-22 → 12월 22일 */
@@ -148,7 +149,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
-      <section aria-label="지금 시장" data-part="answer" className="-mx-4 rounded-b-2xl bg-card px-4 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-lg lg:p-6 lg:shadow-xs lg:ring-1 lg:ring-line-2">
+      <section aria-label="지금 시장" data-part="answer" className="pb-1 lg:pr-2">
         <div className="flex min-h-touch items-center justify-between gap-2">
           <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}</h2>
           {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
@@ -180,13 +181,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         </div>
         {/* 수급은 어느 시간대, 어느 차트를 보든 나온다(2026-12-23 KK). 60초마다 다시 받아 개장 전 값이 '오늘'로 남지 않게 한다(회차 없는 날, 숨긴 탭 포함) */}
         <FlowRow relay={data.day.relay} issue={data.issue} live show anyDay={{ tOpen: data.day.t_open }} />
-        <button type="button" data-part="cta" onClick={openRead}
-          className="mt-3 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
-        {/* 글래스 스킨(휴대폰)에서만 보이는 떠 있는 단추. 그때 위 단추는 숨는다(skin.css) */}
-        <button type="button" data-part="cta-float" onClick={openRead}>
-          <b className="font-bold">{data.concl.length ? '3분 읽기' : '브리핑'}</b>
-          <span className="font-semibold">{old ? `${kd(data.issue)} 결론` : data.concl.length ? '오늘 결론' : '읽기'}</span>
-        </button>
+        <Cta data-part="cta" className="mt-3" onClick={openRead}>{cta}</Cta>
       </section>
 
       <div className="space-y-4">

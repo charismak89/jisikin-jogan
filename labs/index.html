@@ -11,11 +11,13 @@
 <script>
 // 표준 A: 라이트, 다크를 골랐을 때만 data-theme 을 적는다. 시스템이면 비워 두고 montage.css 의 prefers-color-scheme 이 정한다.
 // 저장 키는 메인과 같은 jj-theme. 글꼴(Pretendard)은 빌드에 들어 있어 외부 요청이 없다
-try { var t = localStorage.getItem('jj-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-  if (localStorage.getItem('jj-skin') === 'glass') document.documentElement.dataset.skin = 'glass'; } catch (e) {}  // 스킨(2026-12-23, skin.css)
+try { var t = localStorage.getItem('jj-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+// 디자인(2026-12-23, Design.tsx): 이전 디자인을 고른 기기만 old. lab.ts 와 tone.css 가 이 값을 읽는다
+var dz = 'new'; try { if (localStorage.getItem('jj-design') === 'old') dz = 'old'; } catch (e) {}
+document.documentElement.dataset.design = dz;
 </script>
-  <script type="module" crossorigin src="./assets/labs-BMSGwRSp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/labs-DQNuu8-9.css">
+  <script type="module" crossorigin src="./assets/labs-Dzvsl6mL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/labs-dFLEq5tX.css">
 </head>
 <body>
 <div id="root"></div>

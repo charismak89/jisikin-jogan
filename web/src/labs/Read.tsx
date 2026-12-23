@@ -8,6 +8,7 @@ import { Disclosure } from './components/ui/disclosure'
 import { IconButton } from './components/ui/icon-button'
 import { tone } from './lib/tone'
 import { cn } from './lib/cn'
+import { Cta } from './components/ui/cta'
 
 /** 첫 장의 막대. 가운데가 0%, 가장 크게 움직인 값이 반쪽을 채운다 */
 function Moves({ data }: { data: DayData }) {
@@ -55,8 +56,7 @@ export function Read({ data, dateLabel, onClose, onBrief }: { data: DayData; dat
         </div>
       </div>}
       footer={<>
-        <button type="button" onClick={() => (last ? history.back() : setI(i + 1))}
-          className="flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{last ? '다 읽었어요' : '다음'}</button>
+        <Cta onClick={() => (last ? history.back() : setI(i + 1))}>{last ? '다 읽었어요' : '다음'}</Cta>
         <button type="button" onClick={() => { toBrief.current = true; history.back() }}
           className="mt-1 flex min-h-touch w-full items-center justify-center rounded-10 text-label1 font-semibold text-fg-2 hover:bg-fill hover:text-fg">전체 글 보기</button>
       </>}>

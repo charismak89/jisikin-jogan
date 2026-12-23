@@ -18,6 +18,9 @@ import { Input } from './components/ui/input'
 import { EmptyState } from './components/ui/empty-state'
 import { StatusDot } from './components/ui/status-dot'
 import { Tick } from './components/ui/tick'
+import { Lead } from './components/ui/lead'
+import { Cta } from './components/ui/cta'
+import { LAB } from './lab'
 
 export const WATCH_MAX = 20
 export const GROUP_MAX = 10
@@ -67,7 +70,13 @@ const money = (v: number, kr: boolean) => {
   if (kr) return a >= 1e12 ? `${nf(a / 1e12, a >= 1e13 ? 0 : 1)}조` : a >= 1e8 ? `${nf(Math.round(a / 1e8))}억` : `${nf(Math.round(a / 1e4))}만`
   return a >= 1e9 ? `$${nf(a / 1e9, 1)}B` : a >= 1e6 ? `$${nf(Math.round(a / 1e6))}M` : `$${nf(Math.round(a / 1e3))}K`
 }
+/** 실험실은 첫 탭과 같은 '~요' 로 쓴다(2026-12-23). 메인 전환 때 앞 글만 남긴다 */
+const SEP = LAB ? ', ' : ' · '
+const say = (lab: string, main: string) => (LAB ? lab : main)
 const sgn = (v: number, s: string) => (v > 0 ? '+' : v < 0 ? '−' : '') + s
+
+/** 32px 단추의 누르는 영역을 44px 로 */
+const HIT = 'relative after:absolute after:-inset-1.5'
 
 export function Watch({ data }: { data: DayData }) {
   const relay = data.day.relay
@@ -79,7 +88,9 @@ export function Watch({ data }: { data: DayData }) {
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState(false)
   const [adding, setAdding] = useState(false)
-  const closeAdd = useCallback(() => { setAdding(false); setQ('') }, [])
+  // 빈 목록의 큰 단추로 추가하면 그 단추가 사라진다. 시트가 닫힌 뒤 포커스가 갈 곳이 없으면 '+ 추가'로 옮긴다(실험실)
+  const addBtn = useRef<HTMLButtonElement>(null)
+  const closeAdd = useCallback(() => { setAdding(false); setQ(''); if (LAB) window.setTimeout(() => { if (document.activeElement === document.body) addBtn.current?.focus({ preventScroll: true }) }, 300) }, [])
   const [quotes, setQuotes] = useState<Record<string, Quote>>({})
   const [okAt, setOkAt] = useState<number | null>(null)
   const [fail, setFail] = useState(false)
@@ -115,7 +126,7 @@ export function Watch({ data }: { data: DayData }) {
     pending.current = []
     if (add.length) {
       update((v) => [...v, ...add.filter((a) => !v.some((x) => x[0] === a[0]))])
-      setMsg(`링크의 종목 ${add.length}개를 목록에 넣었습니다.`)
+      setMsg(say(`링크의 종목 ${add.length}개를 목록에 넣었어요.`, `링크의 종목 ${add.length}개를 목록에 넣었습니다.`))
     }
     try { history.replaceState(null, '', location.pathname + location.search + '#watch') } catch { /* 무시 */ }
   }, [all, us, update])
@@ -153,64 +164,58 @@ export function Watch({ data }: { data: DayData }) {
   }, [q, all])
 
   const add = (s: Stock) => {
-    if (items.some((i) => i[0] === s[0])) { setMsg(`${s[1]}은(는) 이미 목록에 있습니다.`); return }
-    if (items.length >= WATCH_MAX) { setMsg(`최대 ${WATCH_MAX}종목까지 넣을 수 있습니다.`); return }
-    update((v) => [...v, [s[0], s[1], s[2]]]); setQ(''); setMsg(`${s[1]}을(를) 넣었습니다.`)
+    if (items.some((i) => i[0] === s[0])) { setMsg(say(`이미 목록에 있어요: ${s[1]}`, `${s[1]}은(는) 이미 목록에 있습니다.`)); return }
+    if (items.length >= WATCH_MAX) { setMsg(say(`${WATCH_MAX}종목까지 넣을 수 있어요.`, `최대 ${WATCH_MAX}종목까지 넣을 수 있습니다.`)); return }
+    update((v) => [...v, [s[0], s[1], s[2]]]); setQ(''); setMsg(say(`목록에 넣었어요: ${s[1]}`, `${s[1]}을(를) 넣었습니다.`))
   }
   const del = (c: string) => update((v) => v.filter((i) => i[0] !== c))
   const move = (i: number, d: -1 | 1) => update((v) => { const n = [...v], j = i + d; if (j < 0 || j >= n.length) return v; [n[i], n[j]] = [n[j], n[i]]; return n })
   const pick = (i: number) => { setS((v) => ({ ...v, cur: i })); setQuotes({}); setOkAt(null); setMsg('') }
   const addGroup = () => {
-    if (store.g.length >= GROUP_MAX) { setMsg(`그룹은 ${GROUP_MAX}개까지 만들 수 있습니다.`); return }
+    if (store.g.length >= GROUP_MAX) { setMsg(say(`그룹은 ${GROUP_MAX}개까지 만들 수 있어요.`, `그룹은 ${GROUP_MAX}개까지 만들 수 있습니다.`)); return }
     const n = (window.prompt('새 그룹 이름(12자까지)', `관심 ${store.g.length + 1}`) || '').trim().slice(0, 12)
     if (!n) return
-    setS((v) => ({ g: [...v.g, { n, items: [] }], cur: v.g.length })); setQuotes({}); setOkAt(null); setMsg(`'${n}' 그룹을 만들었습니다.`)
+    setS((v) => ({ g: [...v.g, { n, items: [] }], cur: v.g.length })); setQuotes({}); setOkAt(null); setMsg(say(`'${n}' 그룹을 만들었어요.`, `'${n}' 그룹을 만들었습니다.`))
   }
   const renameGroup = () => {
     const n = (window.prompt('그룹 이름(12자까지)', store.g[store.cur].n) || '').trim().slice(0, 12)
     if (n) setS((v) => ({ ...v, g: v.g.map((x, i) => (i === v.cur ? { ...x, n } : x)) }))
   }
   const delGroup = () => {
-    if (store.g.length < 2) { setMsg('그룹이 하나뿐이라 지울 수 없습니다.'); return }
-    if (!window.confirm(`'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지웁니다.`)) return
-    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false)
+    if (store.g.length < 2) { setMsg(say('그룹이 하나뿐이라 지울 수 없어요.', '그룹이 하나뿐이라 지울 수 없습니다.')); return }
+    if (!window.confirm(say(`'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지울까요?`, `'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지웁니다.`))) return
+    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false); if (LAB) setMsg('')
   }
   const copy = () => {
     const url = location.origin + location.pathname + '#w=' + codes
-    const done = () => setMsg('목록 링크를 복사했습니다. 다른 브라우저 주소창에 붙여 넣으세요.')
+    const done = () => setMsg(say('목록 링크를 복사했어요. 다른 브라우저 주소창에 붙여 넣으세요.', '목록 링크를 복사했습니다. 다른 브라우저 주소창에 붙여 넣으세요.'))
     navigator.clipboard?.writeText(url).then(done, () => window.prompt('이 주소를 복사하세요', url))
       ?? window.prompt('이 주소를 복사하세요', url)
   }
 
-  if (!relay) return <Card className="text-center text-body2 text-fg-2">이 회차는 KRX 중계기 주소가 없어 관심종목 시세를 받을 수 없습니다.</Card>
+  if (!relay) return <Card className="text-center text-body2 text-fg-2">{say('이 회차는 시세 주소가 없어 관심종목 시세를 받을 수 없어요.', '이 회차는 KRX 중계기 주소가 없어 관심종목 시세를 받을 수 없습니다.')}</Card>
 
   const anyApprox = items.some(([c]) => amtOf(quotes[c])?.approx)
-  const status = fail ? `시세를 못 받음${okAt ? ` · 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준 · 10초마다 갱신` : '시세 받는 중…'
-  return (
-    <div className="space-y-4">
-      {/* 목록이 맨 위(2026-11-27 사용자 피드백). 기능 단추는 카드 머리에, 갱신 시각은 맨 아래 */}
-      <Card aria-label="관심종목" className="px-0 sm:px-0">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <h2 className="text-headline1 font-bold text-fg">관심종목</h2>
-          <span className="flex shrink-0 gap-1.5">
-            <Button variant="primary" size="small" onClick={() => { setAdding(true); setEdit(false); setMsg('') }}>+ 추가</Button>
-            <Button variant="assistive" size="small" onClick={() => setEdit((e) => !e)} aria-pressed={edit}>{edit ? '완료' : '편집'}</Button>
-            {items.length > 0 && <Button variant="assistive" size="small" onClick={copy}>링크 복사</Button>}
-          </span>
-        </div>
-        <ChipGroup label="관심 그룹" className="mb-2 px-4 sm:px-6">
+  const status = LAB ? (fail ? `시세를 못 받았어요${okAt ? `, 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준, 10초마다 갱신` : '시세를 받고 있어요')
+    : fail ? `시세를 못 받음${okAt ? ` · 마지막 ${hms(okAt)}` : ''}` : okAt ? `${hms(okAt)} 기준 · 10초마다 갱신` : '시세 받는 중…'
+  // 실험실 첫머리의 답: 받은 종목 중 오른 수와 내린 수
+  const ps = items.flatMap(([c]) => { const p = quotes[c]?.pct; return p == null ? [] : [p] })
+  const up = ps.filter((p) => p > 0).length, dn = ps.filter((p) => p < 0).length
+  const lead = !items.length ? '아직 담은 종목이 없어요' : !ps.length ? (fail ? '시세를 못 받았어요' : okAt ? '받은 시세가 없어요' : '시세를 받고 있어요')
+    : !up && !dn ? '모두 그대로예요' : <>{up > 0 && <span className="text-up"><span className="num">{up}</span>종목</span>}{up > 0 && (dn > 0 ? ' 오르고 ' : ' 올랐어요')}{dn > 0 && <span className="text-down"><span className="num">{dn}</span>종목</span>}{dn > 0 && ' 내렸어요'}</>
+  const openAdd = () => { setAdding(true); setEdit(false); setMsg('') }
+  const groups = <>
           {store.g.map((g, i) => <Chip key={i} selected={i === store.cur} count={g.items.length} onClick={() => pick(i)}>{g.n}</Chip>)}
           {store.g.length < GROUP_MAX && <Chip onClick={addGroup} aria-label="그룹 추가">+ 그룹</Chip>}
-        </ChipGroup>
-        {edit && <div className="mb-3 flex gap-1.5 px-4 sm:px-6">
+  </>
+  const editRow = <>
           <Button variant="assistive" size="small" onClick={renameGroup}>그룹 이름 바꾸기</Button>
           <Button variant="assistive" size="small" onClick={delGroup}>그룹 삭제</Button>
-        </div>}
-        {msg && !adding && <p role="status" className="mb-2 px-4 text-caption1 text-fg-2 sm:px-6">{msg}</p>}
-        {items.length > 0 ? (
+  </>
+  const table = (
           <table className="w-full table-fixed text-right">
             <thead>
-              <tr className="border-y border-line text-caption1 text-fg-2">
+              <tr className={cn('border-line text-caption1 text-fg-2', LAB ? 'border-b' : 'border-y')}>
                 <th scope="col" className={'w-[37%] py-2 pl-4 text-left font-semibold sm:pl-6'}>종목명</th>
                 {edit ? <th scope="col" className="py-2 pr-4 font-semibold sm:pr-6">순서, 삭제</th> : <>
                   <th scope="col" className={'w-[20%] py-2 font-semibold'}>현재가</th>
@@ -224,13 +229,13 @@ export function Watch({ data }: { data: DayData }) {
                 return (
                   <tr key={c}>
                     <th scope="row" className="py-2.5 pl-4 text-left font-normal sm:pl-6">
-                      <div className={'line-clamp-2 break-all text-label2 font-semibold leading-tight text-fg sm:text-body2'}>{n}</div>
-                      <div className="num text-caption1 text-fg-2">{c}{!kr && ` · ${MK_L[mk || ''] || '미국'}`}</div>
+                      <div className={'line-clamp-2 break-all text-label2 font-semibold leading-tight text-fg sm:text-body2' + (LAB ? ' min-[25rem]:text-body2' : '')}>{n}</div>
+                      <div className="num text-caption1 text-fg-2">{c}{!kr && `${SEP}${MK_L[mk || ''] || '미국'}`}</div>
                     </th>
                     {!edit && <>
-                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', tone(p))}><Tick value={k?.last}>{k?.last != null ? nf(k.last, dp) : '—'}</Tick></td>
+                      <td className={cn('num py-2.5 text-caption1 font-semibold sm:text-body2', LAB && 'min-[25rem]:text-label1', tone(p))}><Tick value={k?.last}>{k?.last != null ? nf(k.last, dp) : '—'}</Tick></td>
                       <td className={cn('num py-2.5', tone(p))}>
-                        <div className={'text-caption1 font-semibold sm:text-body2'}>{p != null ? sgn(p, Math.abs(p).toFixed(2) + '%') : '—'}</div>
+                        <div className={cn('text-caption1 font-semibold sm:text-body2', LAB && 'min-[25rem]:text-label1')}>{p != null ? sgn(p, Math.abs(p).toFixed(2) + '%') : '—'}</div>
                         <div className="text-caption1">{k?.chg != null ? sgn(k.chg, nf(Math.abs(k.chg), dp)) : ''}</div>
                       </td></>}
                     <td className={cn('num py-2.5 pr-4 sm:pr-6 sm:text-body2', !edit ? 'pl-2 text-caption1 text-fg-2' : 'text-label2 text-fg')}>
@@ -247,20 +252,12 @@ export function Watch({ data }: { data: DayData }) {
               })}
             </tbody>
           </table>
-        ) : (
-          <EmptyState className="border-t border-line" title="이 그룹에 종목이 없습니다" description="'+ 추가'로 넣으면 시세가 10초마다 바뀝니다." />
-        )}
-        <div className="border-t border-line px-4 sm:px-6">
-          {/* 12px 빨강 글자(text-negative 3.44:1)는 AA 미달이라 글자는 text-fg, 빨강은 점으로만(DESIGN.md 1절) */}
-          {items.length > 0 && <p className="mt-3"><StatusDot tone={fail ? 'negative' : okAt ? 'positive' : 'neutral'} live={!fail && !!okAt} className="text-caption1">{status}</StatusDot></p>}
-          <Cap>KRX+NXT 통합 · 등락은 전일 KRX 종가 대비{Object.values(quotes).some((x) => x.base_src === 'nxt-1d') ? '(일부 통합 종가)' : ''}{anyApprox ? ' · * 거래량×현재가 어림' : ''}</Cap>
-        </div>
-      </Card>
-
+  )
+  const addSheet = (
       <AddSheet open={adding} onClose={closeAdd}>
         <label className="sr-only" htmlFor="watch-q">종목 이름이나 코드</label>
         <Input id="watch-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" inputMode="search"
-          placeholder={stocksErr ? '종목 목록을 받지 못했습니다' : stocks ? '종목 이름, 6자리 코드, 미국 티커' : '종목 목록 받는 중…'} disabled={!stocks}
+          placeholder={stocksErr ? say('종목 목록을 못 받았어요', '종목 목록을 받지 못했습니다') : stocks ? '종목 이름, 6자리 코드, 미국 티커' : say('종목 목록을 받고 있어요', '종목 목록 받는 중…')} disabled={!stocks}
           className="placeholder:text-fg-2" />
         {msg && <p role="status" className="mt-2 text-caption1 text-fg-2">{msg}</p>}
         {hits.length > 0 && (
@@ -271,16 +268,71 @@ export function Watch({ data }: { data: DayData }) {
                 <li key={s[0]}>
                   <button type="button" onClick={() => add(s)} disabled={has} className="flex min-h-11 w-full items-center justify-between gap-2 px-1 text-left disabled:opacity-50">
                     <span className="min-w-0 truncate text-body2 font-semibold text-fg">{s[1]}</span>
-                    <span className="num shrink-0 text-caption1 text-fg-2">{has ? '목록에 있음' : `${s[0]} · ${MK_L[s[2]] || s[2]}`}</span>
+                    <span className="num shrink-0 text-caption1 text-fg-2">{has ? '목록에 있음' : `${s[0]}${SEP}${MK_L[s[2]] || s[2]}`}</span>
                   </button>
                 </li>
               )
             })}
           </ul>
         )}
-        {q && stocks && !us && <p className="mt-2 text-caption1 text-fg-2">미국 종목 목록 받는 중…</p>}
-        {q && stocks && !hits.length && <p className="mt-2 text-caption1 text-fg-2">맞는 종목이 없습니다.</p>}
+        {q && stocks && !us && <p className="mt-2 text-caption1 text-fg-2">{say('미국 종목 목록을 받고 있어요', '미국 종목 목록 받는 중…')}</p>}
+        {q && stocks && !hits.length && <p className="mt-2 text-caption1 text-fg-2">{say('맞는 종목이 없어요.', '맞는 종목이 없습니다.')}</p>}
       </AddSheet>
+  )
+  if (LAB) return (
+    <div>
+      {/* 실험실(2026-12-23): 배경 위의 큰 답과 그룹, 그 아래 흰 카드에는 시세 표만. 갱신 시각은 전처럼 맨 아래 */}
+      <Lead label="관심종목" big={lead} muted={!items.length || !ps.length} sub={!items.length ? '추가하면 시세가 10초마다 바뀌어요' : fail && okAt && ps.length ? `${hms(okAt)}에 받은 시세예요` : null}
+        aside={<>
+          {items.length > 0 && <Button ref={addBtn} variant="primary" size="small" className={HIT} onClick={openAdd}>+ 추가</Button>}
+          <Button variant="assistive" size="small" className={HIT} onClick={() => setEdit((e) => !e)} aria-pressed={edit}>{edit ? '완료' : '편집'}</Button>
+          {items.length > 0 && <Button variant="assistive" size="small" className={HIT} onClick={copy}>링크 복사</Button>}
+        </>}>
+        <ChipGroup label="관심 그룹" className="mt-2">{groups}</ChipGroup>
+        {edit && <div className="mt-2 flex gap-1.5">{editRow}</div>}
+        {msg && !adding && <p role="status" className="mt-2 text-caption1 text-fg-2">{msg}</p>}
+        {!items.length && <Cta data-part="cta" className="mt-4" onClick={openAdd}>종목 추가하기</Cta>}
+      </Lead>
+      {items.length > 0 && <Card aria-label="관심종목 시세" className="px-0 py-2 sm:px-0 sm:py-3">
+        {table}
+        <div className="border-t border-line px-4 pb-2 sm:px-6">
+          <p className="mt-3"><StatusDot tone={fail ? 'negative' : okAt ? 'positive' : 'neutral'} live={!fail && !!okAt} className="text-caption1">{status}</StatusDot></p>
+          <Cap>KRX와 NXT 통합 시세예요. 등락은 전일 KRX 종가 대비{Object.values(quotes).some((x) => x.base_src === 'nxt-1d') ? '(일부 통합 종가)' : ''}{anyApprox ? ', *는 거래량×현재가 어림' : ''}</Cap>
+        </div>
+      </Card>}
+      {addSheet}
+    </div>
+  )
+  return (
+    <div className="space-y-4">
+      {/* 목록이 맨 위(2026-11-27 사용자 피드백). 기능 단추는 카드 머리에, 갱신 시각은 맨 아래 */}
+      <Card aria-label="관심종목" className="px-0 sm:px-0">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
+          <h2 className="text-headline1 font-bold text-fg">관심종목</h2>
+          <span className="flex shrink-0 gap-1.5">
+            <Button variant="primary" size="small" onClick={openAdd}>+ 추가</Button>
+            <Button variant="assistive" size="small" onClick={() => setEdit((e) => !e)} aria-pressed={edit}>{edit ? '완료' : '편집'}</Button>
+            {items.length > 0 && <Button variant="assistive" size="small" onClick={copy}>링크 복사</Button>}
+          </span>
+        </div>
+        <ChipGroup label="관심 그룹" className="mb-2 px-4 sm:px-6">
+          {groups}
+        </ChipGroup>
+        {edit && <div className="mb-3 flex gap-1.5 px-4 sm:px-6">
+          {editRow}
+        </div>}
+        {msg && !adding && <p role="status" className="mb-2 px-4 text-caption1 text-fg-2 sm:px-6">{msg}</p>}
+        {items.length > 0 ? table : (
+          <EmptyState className="border-t border-line" title="이 그룹에 종목이 없습니다" description="'+ 추가'로 넣으면 시세가 10초마다 바뀝니다." />
+        )}
+        <div className="border-t border-line px-4 sm:px-6">
+          {/* 12px 빨강 글자(text-negative 3.44:1)는 AA 미달이라 글자는 text-fg, 빨강은 점으로만(DESIGN.md 1절) */}
+          {items.length > 0 && <p className="mt-3"><StatusDot tone={fail ? 'negative' : okAt ? 'positive' : 'neutral'} live={!fail && !!okAt} className="text-caption1">{status}</StatusDot></p>}
+          <Cap>KRX+NXT 통합 · 등락은 전일 KRX 종가 대비{Object.values(quotes).some((x) => x.base_src === 'nxt-1d') ? '(일부 통합 종가)' : ''}{anyApprox ? ' · * 거래량×현재가 어림' : ''}</Cap>
+        </div>
+      </Card>
+
+      {addSheet}
     </div>
   )
 }

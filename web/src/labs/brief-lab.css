@@ -1,0 +1,14 @@
+/* 실험실 브리핑 탭에서만 brief.css 뒤에 붙는다(BriefTab.tsx). 첫 묶음 '오늘 한눈에'를 카드에서 꺼내 배경 위에 두고 첫 줄을 다른 탭의 큰 답과 같은 크기로 쓴다.
+   안쪽 칸 모서리는 다른 탭과 같은 12px. 본문 HTML 은 render.py 가 만든 그대로다 */
+.tldr { background: none; box-shadow: none; border-radius: 0; padding: 0 0 4px; }
+.tt { display: none; }   /* 탭 첫머리(Lead)가 같은 제목을 쓴다 */
+.tt + .tl { border-top: 0; padding-top: 0; }
+/* 옅은 바탕 위 작은 색 글자는 4.5:1 이 안 나온다(기본 흐름 4.39, 구간 안 2.15). 글자는 본문색으로 */
+.sc.base .st, .verdict.hit { color: var(--tx); }
+.fgrid > div, .col, .sc { border-radius: 12px; }
+@media (max-width: 1023.98px) {
+  .tl { display: block; }
+  .tn { display: none; }   /* 크기로 차례가 보여 번호를 뺀다 */
+  .tt + .tl .th { font-size: 24px; line-height: 32px; letter-spacing: -0.023em; }
+  .tt + .tl .tb { font-size: 16px; line-height: 24px; font-weight: 600; margin-top: 2px; }
+}
