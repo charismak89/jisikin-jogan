@@ -20,7 +20,7 @@ model: sonnet
 2. API 키, 토큰, 비밀번호가 코드나 커밋 대상에 들어갔는지
 3. 실행하면 깨질 부분(오타, 빠진 import, 잘못된 경로)
 4. .env가 .gitignore에 있는지. .env 파일을 쓰지 않는 프로젝트면 "해당 없음"으로 적는다
-5. 화면(`template-v5.html`, `web/`, `style*.css`)이 바뀌었으면 `python3 uicheck.py` 를 돌려 결과를 적는다(사진은 임시 폴더에 저장된다). uicheck.py 는 playwright 패키지가 없으면 스스로 깐다. 화면 파일이 바뀌었는데 uicheck 결과(PASS 줄)가 위임 메시지에도 이 검수에도 없으면 [반드시 수정]이다. "브라우저 없음"은 사유가 아니다(클라우드에 `/opt/pw-browsers/chromium` 이 있다, #200, #201). 그 경로가 정말 없는 세션(#204)이면 [반드시 수정] 대신 "CI `check / ui` 통과 뒤 머지"를 [권장]에 적는다
+5. 화면(`template-v5.html`, `web/`, `style*.css`)이 바뀌었으면 `python3 uicheck.py` 를 돌려 결과를 적는다(사진은 임시 폴더에 저장된다). uicheck.py 는 playwright 패키지가 없으면 스스로 깐다. 화면 파일이 바뀌었는데 uicheck 결과(PASS 줄)가 위임 메시지에도 이 검수에도 없으면 [반드시 수정]이다. "브라우저 없음"은 사유가 아니다(클라우드에 `/opt/pw-browsers/chromium` 이 있다, #200, #201). 그 경로가 정말 없는 세션(#204)이면 [반드시 수정] 대신 "CI `check / ui` 통과 뒤 머지"를 [권장]에 적는다(방법은 CLAUDE.md 작업 규칙 uicheck 줄)
 6. `web/src/` 가 바뀌었으면 `LAB`(`web/src/labs/lab.ts`) 밖에서 메인 화면이 달라지는지 본다. 메인 전환 PR(main 버전을 labs 와 같게 올린 PR)이 아닌데 달라지면 [반드시 수정]이다(사용자 승인 전 메인 반영, 2026-11-27 결정). 버그 수정처럼 사용자가 메인에 바로 내라고 한 것은 위임 메시지에 적힌 대로 본다
 7. 회차 경로(`fetch_*.py`, `score.py`, `render.py`, `datacheck.py`, `analyze.py`, `sources.json`, `calibration.json`, `RUNBOOK.md`, `WEEKLY.md`)가 바뀌었으면 [반드시 수정]에 "routine-reviewer 검토 필요"를 적는다
 8. `web/src/labs/`, `web/toss.html`, `docs/appintoss/` 의 사용자에게 보이는 문구가 바뀌었으면 [반드시 수정]에 "policy-reviewer 검토 필요"를 적는다(미니앱 심사 문구)

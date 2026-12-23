@@ -62,7 +62,7 @@
 ## 작업 규칙
 - main 에 머지 = 발행. GitHub Pages 가 1~2분 뒤 사이트에 반영한다. PR 검사는 `check / render`, `check / web`, `check / ui`(화면을 바꾼 PR 의 uicheck)이고, 통과하면 위 "PR 머지"대로 바로 머지한다.
 - 화면 개발은 실험실에 먼저 낸다(사용자 결정 2026-11-27). 새 기능은 `web/src/labs/lab.ts` 의 `LAB` 뒤에 두고 versions.json 의 labs 만 올린다. 사용자가 `/labs/` 를 보고 승인하면 '메인 전환 PR'에서 `LAB` 조건을 지우고 main 을 labs 와 같게 올린다. 브리핑 본문(render.py, template-v5.html)과 day.json 공용 필드는 메인과 같이 바뀌니 구현 전에 사용자에게 묻는다.
-- 화면(`template-v5.html`, `web/`, `style*.css`)을 바꾼 PR 은 머지 전에 `python3 uicheck.py` 를 돌린다. 경로 규칙(web.md)은 Bash 로 고칠 때 늦게 읽힐 수 있다.
+- 화면(`template-v5.html`, `web/`, `style*.css`)을 바꾼 PR 은 머지 전에 `python3 uicheck.py` 를 돌린다. `/opt/pw-browsers/chromium` 이 정말 없는 세션만 `PR_TEST_CMD='python3 -m py_compile *.py relay/*.py && python3 pathcheck.py && python3 regress.py && python3 versioncheck.py'` 를 앞에 붙여 `scripts/pr_merge.sh` 를 돌리고 화면 검사는 CI `check / ui` 에 맡긴다. 경로 규칙(web.md)은 Bash 로 고칠 때 늦게 읽힐 수 있다.
 - 세션 브랜치 PR 이 머지된 뒤 `origin/main` 에서 다시 시작한 브랜치는 일반 push 로 올라간다(머지 커밋이 이전 head 를 포함). `-f` 를 쓰지 않는다. `git push -f`, `--force` 는 `.claude/settings.json` 의 `ask` 규칙이 확인 창을 띄운다.
 - 머지 예외: `branch:claude/hold-*` 회차 브랜치(claude/hold-<날짜>). 게이트가 막은 회차라 HOLD 사유와 diff 요약을 한 줄로 알리고 내 판단을 받는다. claude/publish-<날짜>(게이트 통과, main push 만 거부된 회차)는 바로 머지한다. 파일 경로 예외는 없다. 이 줄의 백틱 항목은 scripts/pr_merge.sh 가 읽으니 백틱에는 예외 항목만 넣는다(branch: 로 시작하면 브랜치 glob, 그 밖은 파일 경로).
 - `relay/` 를 바꾼 PR 은 머지해도 VM 에 반영되지 않는다. 머지 뒤 VM 에서 돌릴 명령과 정상 응답을 준다(`.claude/rules/relay.md`). 확인 `curl` 은 `-w '\n%{http_code}\n'` 로 상태 코드가 보이게 한다.
