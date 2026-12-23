@@ -157,7 +157,7 @@ export default function App() {
         <header className={`${LAB && data ? 'mb-1' : 'mb-3'} flex items-center justify-between gap-2`}>
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
-            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">{IS_LABS ? <span className="max-[409px]:sr-only">제 {data.issue_no} 호 · </span> : <>제 {data.issue_no} 호 · </>}{IS_LABS ? data.date_label.replace(/^\d{4}년 /, '') : data.date_label}</h1>}
+            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">{IS_LABS ? <span className="max-[410px]:sr-only">제 {data.issue_no} 호 · </span> : <>제 {data.issue_no} 호 · </>}{IS_LABS ? data.date_label.replace(/^\d{4}년 /, '') : data.date_label}</h1>}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
