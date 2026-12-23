@@ -88,7 +88,9 @@ export function Watch({ data }: { data: DayData }) {
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState(false)
   const [adding, setAdding] = useState(false)
-  const closeAdd = useCallback(() => { setAdding(false); setQ('') }, [])
+  // 빈 목록의 큰 단추로 추가하면 그 단추가 사라진다. 시트가 닫힌 뒤 포커스가 갈 곳이 없으면 '+ 추가'로 옮긴다(실험실)
+  const addBtn = useRef<HTMLButtonElement>(null)
+  const closeAdd = useCallback(() => { setAdding(false); setQ(''); if (LAB) window.setTimeout(() => { if (document.activeElement === document.body) addBtn.current?.focus({ preventScroll: true }) }, 300) }, [])
   const [quotes, setQuotes] = useState<Record<string, Quote>>({})
   const [okAt, setOkAt] = useState<number | null>(null)
   const [fail, setFail] = useState(false)
@@ -181,8 +183,8 @@ export function Watch({ data }: { data: DayData }) {
   }
   const delGroup = () => {
     if (store.g.length < 2) { setMsg(say('그룹이 하나뿐이라 지울 수 없어요.', '그룹이 하나뿐이라 지울 수 없습니다.')); return }
-    if (!window.confirm(`'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지웁니다.`)) return
-    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false)
+    if (!window.confirm(say(`'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지울까요?`, `'${store.g[store.cur].n}' 그룹과 그 안의 종목 ${items.length}개를 지웁니다.`))) return
+    setS((v) => ({ g: v.g.filter((_, i) => i !== v.cur), cur: 0 })); setEdit(false); if (LAB) setMsg('')
   }
   const copy = () => {
     const url = location.origin + location.pathname + '#w=' + codes
@@ -280,9 +282,9 @@ export function Watch({ data }: { data: DayData }) {
   if (LAB) return (
     <div>
       {/* 실험실(2026-12-23): 배경 위의 큰 답과 그룹, 그 아래 흰 카드에는 시세 표만. 갱신 시각은 전처럼 맨 아래 */}
-      <Lead label="관심종목" big={lead} muted={!items.length || !ps.length} sub={items.length ? null : '추가하면 시세가 10초마다 바뀌어요'}
+      <Lead label="관심종목" big={lead} muted={!items.length || !ps.length} sub={!items.length ? '추가하면 시세가 10초마다 바뀌어요' : fail && okAt && ps.length ? `${hms(okAt)}에 받은 시세예요` : null}
         aside={<>
-          {items.length > 0 && <Button variant="primary" size="small" className={HIT} onClick={openAdd}>+ 추가</Button>}
+          {items.length > 0 && <Button ref={addBtn} variant="primary" size="small" className={HIT} onClick={openAdd}>+ 추가</Button>}
           <Button variant="assistive" size="small" className={HIT} onClick={() => setEdit((e) => !e)} aria-pressed={edit}>{edit ? '완료' : '편집'}</Button>
           {items.length > 0 && <Button variant="assistive" size="small" className={HIT} onClick={copy}>링크 복사</Button>}
         </>}>

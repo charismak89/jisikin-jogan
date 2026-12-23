@@ -9,7 +9,7 @@ import { cn } from '../lib/cn'
 const FOCUS = 'button:not([disabled]), a[href], summary, [tabindex="0"]'
 const top = () => (history.state as { jjPage?: number } | null)?.jjPage
 
-/** head 를 주면 제목 글자 대신 그 내용을 머리에 둔다(3분 읽기의 진행 막대). 이때 바탕은 흰 면이고 1024px 부터 창 높이를 고정한다(장마다 창이 커졌다 줄지 않게) */
+/** head 를 주면 제목 글자 대신 그 내용을 머리에 둔다(3분 읽기의 진행 막대). 이때 바탕은 흰 면이고(새 디자인에서는 tone.css 가 두 경우 모두 그라데이션으로 덮는다) 1024px 부터 창 높이를 고정한다(장마다 창이 커졌다 줄지 않게) */
 export function FullPage({ title, onClose, children, head, footer }: { title: string; onClose: () => void; children: React.ReactNode; head?: React.ReactNode; footer?: React.ReactNode }) {
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)

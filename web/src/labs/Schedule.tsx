@@ -15,6 +15,7 @@ import { Card, Cap } from './components/ui/card'
 import { Button } from './components/ui/button'
 import { cn } from './lib/cn'
 import { isKr, loadStore } from './Watch'
+import { useNow } from './NowCard'
 import { Lead } from './components/ui/lead'
 import { LAB } from './lab'
 
@@ -99,15 +100,22 @@ const SEP = LAB ? ', ' : ' · '
 const full = (e: Ev) => (e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : '') + e.title
 
 /** 실험실 첫머리의 답: 지금부터 가장 가까운 일정. 오늘 이미 지난 시각의 일정은 뺀다. 분류 고르기와 보는 주에 따라 바뀌지 않는다 */
-function NextUp({ all, today, loading }: { all: Ev[]; today: string; loading: boolean }) {
+function NextUp({ all, today, ready }: { all: Ev[]; today: string; ready: boolean }) {
+  useNow(60e3)   // 켜 둔 채로 시각이 지나면 다음 것으로 넘긴다
+  // 두 쪽 일정이 다 온 뒤에 고른다(먼저 온 것만 보고 틀린 답을 띄웠다 바꾸지 않게). 중계기가 늦으면 5초 뒤 받은 것으로 고른다
+  const [late, setLate] = useState(false)
+  useEffect(() => { const t = window.setTimeout(() => setLate(true), 5000); return () => window.clearTimeout(t) }, [])
+  if (!ready && !(late && all.length)) return <Lead label="다음 일정" big="일정을 받고 있어요" muted />
   const hm = new Date(Date.now() + 9 * 3600e3).toISOString().slice(11, 16)
-  const ahead = all.filter((e) => e.date > today || (e.date === today && (!e.time || e.time > hm)))
+  // DART 실적과 공시일 일정은 날짜가 공시한 날이라 오늘 것이면 이미 나온 것이다
+  const out = (e: Ev) => !!e.rcept_no && (e.kind === 'EARN' || !!e.approx)
+  const ahead = all.filter((e) => e.date > today || (e.date === today && !out(e) && (!e.time || e.time > hm)))
   const d = ahead.reduce<string | null>((m, e) => (m == null || e.date < m ? e.date : m), null)
-  if (d == null) return <Lead label="다음 일정" big={loading ? '일정을 받고 있어요' : '예정된 일정이 없어요'} muted />
+  if (d == null) return <Lead label="다음 일정" big="예정된 일정이 없어요" muted />
   const evs = ahead.filter((e) => e.date === d), e = evs[0], n = (+toD(d) - +toD(today)) / 864e5
   const when = n === 0 ? '오늘' : n === 1 ? '내일' : n === 2 ? '모레' : `${n}일 뒤`
   return <Lead label="다음 일정" big={full(e)}
-    sub={<>{when}, {+d.slice(5, 7)}월 {+d.slice(8)}일 {DOW[dow(d)]}요일{e.time && <span className="num"> {e.time}</span>}{evs.length > 1 && `, 같은 날 ${evs.length - 1}건 더`}</>} />
+    sub={<>{when}, {+d.slice(5, 7)}월 {+d.slice(8)}일 {DOW[dow(d)]}요일{e.time && <span className="num"> {e.time}</span>}{e.note?.includes('날짜 미확인') && ', 날짜 미확인'}{evs.length > 1 && `, 같은 날 ${evs.length - 1}건 더`}</>} />
 }
 
 export function Schedule({ data }: { data: DayData }) {
@@ -120,6 +128,7 @@ export function Schedule({ data }: { data: DayData }) {
   const [sel, setSel] = useState(today)
   const [f, setF] = useState<Filter>('all')
   const [mkt, setMkt] = useState<Ev[]>([])
+  const [mktIn, setMktIn] = useState(false)   // 저장소 일정을 받았는지(실험실 첫머리가 쓴다)
   const [dart, setDart] = useState<Ev[] | null>(null)
   const [dartErr, setDartErr] = useState('')
 
@@ -134,7 +143,7 @@ export function Schedule({ data }: { data: DayData }) {
     let dead = false
     const j = (p: string) => fetch(site(p), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     Promise.all([j('holidays.json'), j('market_hours.json'), j('macro_events.json'), j('event_calendar.json')]).then(([h, m, x, y]) => {
-      if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x), ...extraEvents(y)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')))
+      if (!dead) setMkt([...marketEvents(h, m, addDays(today, -400), addDays(today, 400)), ...macroEvents(x), ...extraEvents(y)].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''))); if (!dead) setMktIn(true)
     })
     return () => { dead = true }
   }, [today])
@@ -143,10 +152,10 @@ export function Schedule({ data }: { data: DayData }) {
     // 2026-12-11(스펙 docs/specs/2026-12-11-score-share-dart.md): 미니앱 빌드도 삼성전자, SK하이닉스의 실적과 IR 일정을 켠다(전에는 꺼 둠).
     // 중계기를 끄는 빌드(VITE_TOSS_LIVE=perp)에서는 부르지 않는다. 미니앱에서는 DART 원문 링크를 글자로만 남긴다(policy.md P4)
     if (RELAY_OFF) { setDart([]); return }
-    if (!relay) { setDart([]); setDartErr(say('종목 일정을 못 받았어요. 시세 주소가 없어요.', '중계기 주소가 없어 종목 일정을 받지 못했습니다.')); return }
+    if (!relay) { setDart([]); setDartErr(say('종목 일정을 못 받았어요. 연결할 주소가 없어요.', '중계기 주소가 없어 종목 일정을 받지 못했습니다.')); return }
     let dead = false
     fetch(relay + '/v1/events?symbols=' + codes.join(','), { cache: 'no-store' })
-      .then((r) => { if (!r.ok) throw new Error(r.status === 503 ? 'DART 키가 중계기에 없습니다.' : 'HTTP ' + r.status); return r.json() })
+      .then((r) => { if (!r.ok) throw new Error(r.status === 503 ? say('DART 연결 준비 안 됨', 'DART 키가 중계기에 없습니다.') : 'HTTP ' + r.status); return r.json() })
       .then((j: { items: Ev[] }) => { if (!dead) setDart(TOSS ? j.items.filter((e) => e.kind === 'IR' || e.kind === 'EARN') : j.items) }, (e: Error) => { if (!dead) { setDart([]); setDartErr(say('종목 일정을 못 받았어요', '종목 일정을 받지 못했습니다') + (e.message.startsWith('DART') ? `(${e.message})` : '') + '.') } })
     return () => { dead = true }
   }, [relay, codes])
@@ -269,5 +278,5 @@ export function Schedule({ data }: { data: DayData }) {
       </div>
     </Card>
   )
-  return LAB ? <div><NextUp all={all} today={today} loading={!mkt.length && dart == null} />{card}</div> : card
+  return LAB ? <div><NextUp all={all} today={today} ready={mktIn && dart != null} />{card}</div> : card
 }

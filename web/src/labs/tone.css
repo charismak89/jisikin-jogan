@@ -50,10 +50,12 @@ html:root[data-design='new'][data-theme='dark'] {
   --mt-surface-elevated-primary: var(--bg-halo);
 }
 
-/* 1024px 부터 위에 붙는 탭 줄: 회색 띠 대신 탭 칸만 불투명하게 둔다 */
+/* 1024px 부터 위에 붙는 탭 줄: 회색 띠 대신 탭 칸만 불투명하게 둔다. 내려 볼 때 글이 위아래 틈으로 비치지 않게 안쪽 여백을 바깥 여백으로 바꾼다 */
 @media (width >= 64rem) {
   [data-design='new'] [data-part='nav'] {
     background: none;
+    padding-block: 0;
+    margin-block: 8px 20px;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
