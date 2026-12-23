@@ -28,6 +28,7 @@ import { kstDay, md, sg } from '../lib/fmt'
 import { NowCard } from './NowCard'
 import { Today } from './Today'
 import { LAB } from './lab'
+import { SkinButton } from './Skin'
 import { NightFeed } from './night'
 import { frame } from './clock'
 import { TOSS, tlog, ALARM_CODE } from './toss'
@@ -153,21 +154,22 @@ export default function App() {
       </div>}
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-3 sm:px-6 lg:pb-16">
         {/* 실험실 토스형 첫 화면(2026-12-22): 머리말과 면책 줄도 답과 같은 흰 면에 둔다(1024px 부터는 지금처럼 회색 바탕). 메인은 묶는 상자만 있고 모양은 같다 */}
-        <div className={LAB && data && tab === 'dash' ? 'flow-root max-lg:-mx-4 max-lg:-mt-3 max-lg:bg-card max-lg:px-4 max-lg:pt-3 sm:max-lg:-mx-6 sm:max-lg:px-6' : 'flow-root'}>
+        <div data-part="head" className={LAB && data && tab === 'dash' ? 'flow-root max-lg:-mx-4 max-lg:-mt-3 max-lg:bg-card max-lg:px-4 max-lg:pt-3 sm:max-lg:-mx-6 sm:max-lg:px-6' : 'flow-root'}>
         <header className="mb-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="text-headline1 font-bold tracking-tight text-fg">개장 전 3분</div>
-            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {data.date_label}</h1>}
+            {data && <h1 className="truncate text-caption1 font-semibold text-fg-2">제 {data.issue_no} 호 · {LAB ? data.date_label.replace(/^\d{4}년 /, '') : data.date_label}</h1>}
           </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div data-part="tools" className="flex shrink-0 items-center gap-1.5">
             {/* 앱인토스: 의견은 더보기의 신고 기능이, 테마는 라이트 고정이 맡는다 */}
             {!TOSS && live && live.KRX && <Feedback live={live} tab={tab} />}
+            {LAB && <SkinButton />}
             {!TOSS && <ThemeButton />}
             {TOSS && <TossShare />}
           </div>
         </header>
         {/* 7.12(2026-12-08 사용자 결정 "면책은 위, AI 고지는 맨 아래"): 첫 화면 위 한 줄 면책(앱인토스 선례 '내일 주가 미리보기'와 같은 자리). AI 고지는 맨 아래 줄과 AI 작성 배지가 맡는다 */}
-        <p role="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
+        <p role="note" data-part="note" className="mb-3 rounded-md bg-fill px-3 py-2 text-caption1 leading-relaxed text-fg-2">참고용 정보예요. 투자 권유가 아니에요.</p>
         </div>
         {TOSS && <AiNotice />}
         {!data ? (
@@ -179,7 +181,7 @@ export default function App() {
             {/* 실험실 시범: 탭 줄을 화면 위에 붙이고(sticky) 네 칸을 같은 폭으로 나눠 엄지 영역을 넓혔다(44px)
                 7.10(2026-12-07 사용자 결정 "아래 탭바로 옮기기 진행"): 1024px 미만은 화면 아래에 붙이고 아이콘을 단다.
                 1024px 부터는 지금처럼 위에 붙는다. 포커스가 탭줄에 가리지 않게 labs.css 의 [data-nav] 가 scroll-padding 을 준다(WCAG 2.4.11) */}
-            <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-2/95 px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:sticky lg:top-0 lg:bottom-auto lg:-mx-6 lg:mb-3 lg:border-0 lg:bg-bg-2/90 lg:px-6 lg:py-2">
+            <div data-part="nav" data-cta={LAB && tab === 'dash' ? '' : undefined} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-2/95 px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:sticky lg:top-0 lg:bottom-auto lg:-mx-6 lg:mb-3 lg:border-0 lg:bg-bg-2/90 lg:px-6 lg:py-2">
               <TabsList aria-label="보기 전환" className={`mx-auto grid w-full max-w-[560px] ${TOSS ? 'grid-cols-3' : 'grid-cols-4'} lg:max-w-none`}>
                 {/* 탭이 넷이라 360px 에 맞게 '브리핑 전문'을 '브리핑'으로 줄였다(2026-11-27) */}
                 {NAV.map(([v, l, icon]) => (

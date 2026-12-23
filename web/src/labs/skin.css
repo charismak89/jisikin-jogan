@@ -1,0 +1,176 @@
+/* 글래스 스킨(실험실, 2026-12-23). labs.html 만 부른다. 고르지 않으면(data-skin 없음) 아무것도 바뀌지 않는다.
+   유리(흐림)는 떠 있는 탭바와 머리말 단추에만 쓴다. 내용 면에는 쓰지 않는다(애플 지침, 스크롤 성능).
+   layer 밖에 있어 Tailwind 유틸리티보다 세다. 색은 몽타주 토큰을 덮어 쓴다. */
+html:root[data-skin='glass'] {
+  --sk-top: #e6deff;
+  --sk-mid: #fbe9e4;
+  --sk-base: #f3f4f8;
+  --sk-glass: linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.66));
+  --sk-solid: #ffffff;
+  --sk-edge: inset 0 1.5px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 10px 30px rgb(24 34 66 / 0.2), 0 1px 3px rgb(24 34 66 / 0.1);
+  --sk-tile: rgb(255 255 255 / 0.62);
+  --sk-on: rgb(25 31 40 / 0.1);
+  --sk-cta: linear-gradient(180deg, #226ce6, #1452c4);
+  --sk-halo: rgb(255 255 255 / 0.55);
+  --mt-background-neutral-secondary: var(--sk-base);
+  --mt-radius-16: 22px;
+  /* 배경 위에 바로 놓이는 등락 글자(16px)가 4.5:1 을 넘게 조금 진하게 */
+  --mt-fin-up: #c41616;
+}
+html:root[data-skin='glass'][data-theme='dark'] {
+  --sk-top: #2a2350;
+  --sk-mid: #33222c;
+  --sk-base: #121216;
+  --sk-glass: linear-gradient(180deg, rgb(64 64 78 / 0.78), rgb(44 44 54 / 0.72));
+  --sk-solid: #2c2c36;
+  --sk-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 10px 30px rgb(0 0 0 / 0.5);
+  --sk-tile: rgb(24 24 32 / 0.6);
+  --sk-on: rgb(255 255 255 / 0.16);
+  --sk-halo: rgb(18 18 22 / 0.55);
+  --mt-fin-up: #ff6363;
+  --mt-fin-down: #5c9dff;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-skin='glass']:not([data-theme='light']) {
+    --sk-top: #2a2350;
+    --sk-mid: #33222c;
+    --sk-base: #121216;
+    --sk-glass: linear-gradient(180deg, rgb(64 64 78 / 0.78), rgb(44 44 54 / 0.72));
+    --sk-solid: #2c2c36;
+    --sk-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 10px 30px rgb(0 0 0 / 0.5);
+    --sk-tile: rgb(24 24 32 / 0.6);
+    --sk-on: rgb(255 255 255 / 0.16);
+    --sk-halo: rgb(18 18 22 / 0.55);
+    --mt-fin-up: #ff6363;
+    --mt-fin-down: #5c9dff;
+  }
+}
+
+/* 배경: 위 640px 에서 회색으로 이어진다 */
+[data-skin='glass'] body {
+  background: linear-gradient(180deg, var(--sk-top) 0, var(--sk-mid) 330px, var(--sk-base) 620px) no-repeat var(--sk-base);
+}
+[data-skin='glass'] [data-part='head'],
+[data-skin='glass'] [data-part='answer'] {
+  background: none;
+  box-shadow: none;
+}
+[data-skin='glass'] [data-part='note'] {
+  background: var(--sk-tile);
+}
+/* 반투명한 칸: 종목, 수급. 흐림은 쓰지 않는다 */
+[data-skin='glass'] [data-part='answer'] [role='group'] > .bg-card:not(:hover) {
+  background-color: var(--sk-tile);
+}
+/* 차트 글자 둘레의 흰 테두리를 배경에 맞춘다 */
+[data-skin='glass'] [data-part='answer'] svg.viz {
+  --mt-surface-elevated-primary: var(--sk-halo);
+}
+
+/* 유리 */
+[data-skin='glass'] [data-part='tools'] > button,
+[data-skin='glass'] [data-part='nav'] {
+  background: var(--sk-glass);
+  border-color: transparent;
+  box-shadow: var(--sk-edge);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+}
+[data-skin='glass'] [data-part='tools'] > button {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 8px rgb(24 34 66 / 0.12);
+}
+[data-skin='glass'] [data-part='nav'] [role='tablist'] {
+  background: none;
+}
+[data-skin='glass'] [data-part='nav'] [role='tab'] {
+  border-radius: 999px;
+}
+[data-skin='glass'] [data-part='nav'] [role='tab'][data-state='active'] {
+  background: var(--sk-on);
+  box-shadow: none;
+}
+
+/* 떠 있는 '3분 읽기'. 기본 스킨과 1024px 이상(Tailwind lg 와 같은 64rem)에서는 카드 안 단추만 쓴다.
+   글자를 키운 기기에서도 파란 면을 넘지 않게 글자 크기에 위 한계를 둔다 */
+[data-part='cta-float'] {
+  display: none;
+}
+@media (width < 64rem) {
+  html:root[data-skin='glass'] {
+    --nav-h: calc(50px + 2.25rem);
+  }
+  [data-skin='glass'] [data-part='nav'] {
+    inset-inline: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 32px;
+    padding: 2px;
+  }
+  [data-skin='glass'] [data-part='nav'][data-cta] {
+    right: 124px;
+  }
+  [data-skin='glass'] [data-part='nav'] [role='tablist'] {
+    max-width: none;
+    gap: 0;
+  }
+  [data-skin='glass'] [data-part='cta'] {
+    display: none;
+  }
+  [data-skin='glass'] [data-part='cta-float'] {
+    position: fixed;
+    z-index: 30;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex;
+    width: 100px;
+    height: 64px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 32px;
+    background: var(--sk-cta);
+    color: #fff;
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.18), 0 10px 26px rgb(24 94 214 / 0.34);
+  }
+  [data-skin='glass'] [data-part='cta-float'] b {
+    font-size: min(1rem, 20px);
+    line-height: 1.4;
+  }
+  [data-skin='glass'] [data-part='cta-float'] span {
+    font-size: min(0.75rem, 13px);
+    line-height: 1.4;
+  }
+  /* 내려 볼 때 글이 탭바 뒤에서 옅어진다 */
+  [data-skin='glass'] body::after {
+    content: '';
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    height: 96px;
+    background: linear-gradient(180deg, transparent, var(--sk-base) 78%);
+    pointer-events: none;
+  }
+}
+@media (width >= 64rem) {
+  [data-skin='glass'] [data-part='nav'] {
+    border-radius: 999px;
+    top: 8px;
+  }
+}
+
+/* 투명도 줄이기, 대비 높이기, 흐림을 못 쓰는 브라우저: 유리 대신 불투명한 면 */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-skin='glass'] [data-part='tools'] > button,
+  [data-skin='glass'] [data-part='nav'] {
+    background: var(--sk-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-skin='glass'] [data-part='tools'] > button,
+  [data-skin='glass'] [data-part='nav'] {
+    background: var(--sk-solid);
+  }
+}
