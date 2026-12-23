@@ -42,7 +42,8 @@ WIDE = '''() => { const W = document.documentElement.clientWidth, out = [];
     if (out.length >= 5) break; }
   return out }'''
 
-def check(page, url, w, h, out, origin):
+def check(page, url, w, h, out, origin, old=False):
+    if old: page.add_init_script("localStorage.setItem('jj-design','old')")  # 이전 디자인(기한 없이 유지, 2026-12-23)
     con, bad, fail, blocked = [], [], [], [0]
     page.on('console', lambda m: m.type == 'error' and con.append(m))
     page.on('pageerror', lambda e: con.append(e))
@@ -67,12 +68,13 @@ def check(page, url, w, h, out, origin):
         if src and not src.startswith(origin) and 'Failed to load resource' in m.text: continue
         errs.append(m.text[:200])
     name = (url[len(origin) + len(BASE):] or 'root').strip('/#').replace('/', '_').replace('#', '_').replace('=', '-') or 'root'
+    if old: name += '-old'
     shot = os.path.join(out, '%s-%d.png' % (name, w))
     page.screenshot(path=shot, full_page=True)
     problems = (['가로 넘침 %dpx' % over] if over > 0 else []) + errs + ['응답 ' + b for b in bad] + ['실패 ' + f for f in fail]
     if over > 0:  # 넘친 요소 중 가장 안쪽 것(자식이 안 넘치는 것) 몇 개를 적는다. 어디를 고칠지 바로 보이게
         for e in page.evaluate(WIDE): problems.append('넘친 요소 ' + e)
-    print('%s %-14s %5dpx  h1=%r' % ('ok  ' if not problems else 'FAIL', url[len(origin):] or '/', w, h1[:40]))
+    print('%s %-14s %5dpx  h1=%r' % ('ok  ' if not problems else 'FAIL', (url[len(origin):] or '/') + (' 이전 디자인' if old else ''), w, h1[:40]))
     for p in problems: print('       - ' + p)
     if blocked[0]: print('       (외부 요청 %d건 막음)' % blocked[0])
     return not problems
@@ -101,10 +103,10 @@ def main():
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(**({'executable_path': CHROMIUM} if os.path.exists(CHROMIUM) else {}))
-            for p in PAGES + args('--path'):
+            for p, old in [(p, False) for p in PAGES + args('--path')] + [('', True)]:
                 for w, h in WIDTHS + [(int(x), 800) for x in args('--width')]:
                     page = b.new_page()
-                    try: ok = check(page, origin + BASE + p, w, h, out, origin) and ok
+                    try: ok = check(page, origin + BASE + p, w, h, out, origin, old) and ok
                     finally: page.close()
             b.close()
     finally:
