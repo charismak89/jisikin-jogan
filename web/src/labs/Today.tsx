@@ -1,7 +1,6 @@
 // 토스형 첫 화면(실험실만, 스펙 docs/specs/2026-12-22-toss-style-today.md). 첫 줄이 답이고 파란 단추는 하나다.
 // 시세 계산과 차트는 NowCard 의 build(), Chart, FlowRow 를 그대로 쓰고, 여기서는 문구와 배치만 정한다.
 import { useCallback, useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
 import type { DayData, Ent } from '../types'
 import { band, type Live } from '../lib/live'
 import { hm, nf, sg } from '../lib/fmt'
@@ -179,6 +178,11 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         <FlowRow relay={data.day.relay} issue={data.issue} live show anyDay={{ tOpen: data.day.t_open }} />
         <button type="button" data-part="cta" onClick={openRead}
           className="mt-4 flex h-14 w-full items-center justify-center rounded-lg bg-brand-btn px-4 text-body1 font-bold text-on-brand transition-[filter,scale] duration-(--motion-fast) ease-standard hover:brightness-95 active:scale-[0.98]">{cta}</button>
+        {/* 글래스 스킨(휴대폰)에서만 보이는 떠 있는 단추. 그때 위 단추는 숨는다(skin.css) */}
+        <button type="button" data-part="cta-float" onClick={openRead}>
+          <b className="font-bold">{data.concl.length ? '3분 읽기' : '브리핑'}</b>
+          <span className="font-semibold">{old ? `${kd(data.issue)} 결론` : data.concl.length ? '오늘 결론' : '읽기'}</span>
+        </button>
       </section>
 
       <div className="space-y-4">
@@ -216,11 +220,6 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
         </Disclosure>
       </div>
 
-      {/* 글래스 스킨(휴대폰)에서만 보이는 떠 있는 단추. 그때 카드 안 단추는 숨는다(skin.css) */}
-      {createPortal(<button type="button" data-part="cta-float" onClick={openRead}>
-        <b className="text-body1 font-bold leading-snug">{data.concl.length ? '3분 읽기' : '브리핑'}</b>
-        <span className="text-caption1 font-semibold">{old ? kd(data.issue) : data.concl.length ? '오늘 결론' : '읽기'}</span>
-      </button>, document.body)}
       {page === 'read' && <Read data={data} dateLabel={kd(data.issue)} onClose={closePage} onBrief={onBrief} />}
       {page === 'score' && <FullPage title={scored ? '채점 기록' : '코스피 20거래일 기록'} onClose={closePage}><ScoreCard data={data} /><K20Chart data={data} /></FullPage>}
       {page === 'market' && <FullPage title="간밤 시장" onClose={closePage}><Market data={data} /></FullPage>}

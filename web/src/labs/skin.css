@@ -59,7 +59,7 @@ html:root[data-skin='glass'][data-theme='dark'] {
   background: var(--sk-tile);
 }
 /* 반투명한 칸: 종목, 수급. 흐림은 쓰지 않는다 */
-[data-skin='glass'] [data-part='answer'] [role='group'] > .bg-card {
+[data-skin='glass'] [data-part='answer'] [role='group'] > .bg-card:not(:hover) {
   background-color: var(--sk-tile);
 }
 /* 차트 글자 둘레의 흰 테두리를 배경에 맞춘다 */
@@ -91,13 +91,14 @@ html:root[data-skin='glass'][data-theme='dark'] {
   box-shadow: none;
 }
 
-/* 떠 있는 '3분 읽기'. 기본 스킨과 1024px 이상에서는 카드 안 단추만 쓴다 */
+/* 떠 있는 '3분 읽기'. 기본 스킨과 1024px 이상(Tailwind lg 와 같은 64rem)에서는 카드 안 단추만 쓴다.
+   글자를 키운 기기에서도 파란 면을 넘지 않게 글자 크기에 위 한계를 둔다 */
 [data-part='cta-float'] {
   display: none;
 }
-@media (max-width: 1023.98px) {
+@media (width < 64rem) {
   html:root[data-skin='glass'] {
-    --nav-h: 86px;
+    --nav-h: calc(50px + 2.25rem);
   }
   [data-skin='glass'] [data-part='nav'] {
     inset-inline: 14px;
@@ -132,6 +133,14 @@ html:root[data-skin='glass'][data-theme='dark'] {
     color: #fff;
     box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.18), 0 10px 26px rgb(24 94 214 / 0.34);
   }
+  [data-skin='glass'] [data-part='cta-float'] b {
+    font-size: min(1rem, 20px);
+    line-height: 1.4;
+  }
+  [data-skin='glass'] [data-part='cta-float'] span {
+    font-size: min(0.75rem, 13px);
+    line-height: 1.4;
+  }
   /* 내려 볼 때 글이 탭바 뒤에서 옅어진다 */
   [data-skin='glass'] body::after {
     content: '';
@@ -143,7 +152,7 @@ html:root[data-skin='glass'][data-theme='dark'] {
     pointer-events: none;
   }
 }
-@media (min-width: 1024px) {
+@media (width >= 64rem) {
   [data-skin='glass'] [data-part='nav'] {
     border-radius: 999px;
     top: 8px;
