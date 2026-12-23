@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" data-app="toss">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <title>개장 전 3분</title>
 <!-- 앱인토스 미니앱 진입점. 라이트 모드 고정, 핀치 확대 끔(비게임 체크리스트) -->
+<script>
+// 디자인(2026-12-23, Design.tsx): 이전 디자인을 고른 기기만 old. lab.ts 와 tone.css 가 이 값을 읽는다
+var dz = 'new'; try { if (localStorage.getItem('jj-design') === 'old') dz = 'old'; } catch (e) {}
+document.documentElement.dataset.design = dz;
+</script>
+<link rel="stylesheet" href="/src/labs/tone.css">
 </head>
 <body>
 <div id="root"></div>

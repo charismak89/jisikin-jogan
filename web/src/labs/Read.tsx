@@ -7,6 +7,7 @@ import { Badge } from './components/ui/badge'
 import { Disclosure } from './components/ui/disclosure'
 import { IconButton } from './components/ui/icon-button'
 import { tone } from './lib/tone'
+import { TOSS } from './toss'
 import { cn } from './lib/cn'
 import { Cta } from './components/ui/cta'
 
@@ -37,6 +38,8 @@ function Moves({ data }: { data: DayData }) {
   )
 }
 
+const LINK = 'flex min-h-touch flex-1 items-center justify-center rounded-10 text-label1 font-semibold text-fg-2 hover:bg-fill hover:text-fg'
+
 export function Read({ data, dateLabel, onClose, onBrief }: { data: DayData; dateLabel: string; onClose: () => void; onBrief: () => void }) {
   const [i, setI] = useState(0)
   const h = useRef<HTMLHeadingElement>(null), first = useRef(true)
@@ -50,15 +53,18 @@ export function Read({ data, dateLabel, onClose, onBrief }: { data: DayData; dat
   return (
     <FullPage title={`${dateLabel} 브리핑 3분 읽기`} onClose={onDone}
       head={<div className="flex min-w-0 flex-1 items-center gap-2">
-        {i > 0 ? <IconButton aria-label="앞 장" onClick={() => setI(i - 1)} className="-ml-3"><svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg></IconButton> : null}
+        {/* 토스 내비게이션 바의 뒤로 단추와 앱의 뒤로 단추가 같이 보이면 안 된다(비게임 체크리스트). 미니앱은 화살표 대신 아래에 '앞 장'을 글자로 둔다 */}
+        {i > 0 && !TOSS ? <IconButton aria-label="앞 장" onClick={() => setI(i - 1)} className="-ml-3"><svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg></IconButton> : null}
         <div role="img" aria-label={`${n}장 중 ${i + 1}장`} className="flex flex-1 gap-1.5">
           {data.concl.map((_, k) => <span key={k} className={cn('h-1 flex-1 rounded-full', k <= i ? 'bg-fg' : 'bg-fill-strong')} />)}
         </div>
       </div>}
       footer={<>
         <Cta onClick={() => (last ? history.back() : setI(i + 1))}>{last ? '다 읽었어요' : '다음'}</Cta>
-        <button type="button" onClick={() => { toBrief.current = true; history.back() }}
-          className="mt-1 flex min-h-touch w-full items-center justify-center rounded-10 text-label1 font-semibold text-fg-2 hover:bg-fill hover:text-fg">전체 글 보기</button>
+        <div className="mt-1 flex">
+          {TOSS && i > 0 && <button type="button" onClick={() => setI(i - 1)} className={LINK}>앞 장</button>}
+          <button type="button" onClick={() => { toBrief.current = true; history.back() }} className={LINK}>전체 글 보기</button>
+        </div>
       </>}>
       <article className="pt-4">
         <Badge tone="brand">AI 작성</Badge>

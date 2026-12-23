@@ -8,6 +8,7 @@ import { frame, inMin, minsTo, type Frame, type Phase } from './clock'
 import type { NightFeed } from './night'
 import { KEY, Chart, FlowRow, build, lvl, useNow, useVer, type Model, type View } from './NowCard'
 import { Read } from './Read'
+import { TOSS, tlog } from './toss'
 import { recent, ScoreCard } from './ScoreCard'
 import { K20Chart } from './components/K20Chart'
 import { Market } from './components/Market'
@@ -15,6 +16,7 @@ import { ChartSheet } from './components/ChartSheet'
 import { FullPage } from './components/FullPage'
 import { ZoomButton } from './components/ui/zoom-button'
 import { Button } from './components/ui/button'
+import { Badge } from './components/ui/badge'
 import { Card } from './components/ui/card'
 import { Disclosure } from './components/ui/disclosure'
 import { List, ListRow } from './components/ui/list-row'
@@ -102,7 +104,8 @@ const Chevron = () => (
   <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-fg-2"><path d="m9 6 6 6-6 6" /></svg>
 )
 
-export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live; feed: NightFeed | null; onBrief: () => void }) {
+/** alarm, share: 미니앱에만 있는 카드(App.tsx 가 넘긴다) */
+export function Today({ data, live, feed, onBrief, alarm, share }: { data: DayData; live: Live; feed: NightFeed | null; onBrief: () => void; alarm?: React.ReactNode; share?: React.ReactNode }) {
   const now = useNow(15e3)
   useVer(live); useVer(feed)
   const F = frame(data.day, now), ph = F.phase, K = data.day.ent.find((e) => e.key === KEY) ?? data.day.ent[0]
@@ -139,7 +142,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
   const mkt = ([['K200N', '코스피 야간선물'], ['SOX', '반도체지수(SOX)'], ['USDKRW', '원달러']] as const).flatMap(([k, l]) => { const m = data.market.find((x) => x.key === k); return m ? [{ m, l }] : [] })
   const hasRange = data.forecast.low != null && data.forecast.high != null
   const cta = !data.concl.length ? '브리핑 읽기' : !hasRange && !old ? '오늘 결론 3분에 읽기' : old ? `${kd(data.issue)} 브리핑 읽기` : '왜 이 범위인지 3분에 읽기'
-  const openRead = data.concl.length ? () => setPage('read') : onBrief
+  const openRead = data.concl.length ? () => { tlog('read_open', { issue: data.issue }); setPage('read') } : onBrief
   // 칸이 한 줄이라 어떤 값인지는 칸 위의 작은 글에 한 번만 쓴다(2026-12-23 KK)
   const px = tiles.filter((t) => t.proxy)
   const tileNote = view === 'overnight' ? '아래 %는 시초가 범위의 가운데' : !px.length ? null : futNow ? '코스피는 야간선물, 종목은 해외 추종가'
@@ -151,7 +154,9 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
       <section aria-label="지금 시장" data-part="answer" className="pb-1 lg:pr-2">
         <div className="flex min-h-touch items-center justify-between gap-2">
-          <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}</h2>
+          <h2 className="min-w-0 text-label1 font-semibold text-fg-2">{A.small}
+            {/* 미니앱: 범위는 AI 가 계산한 값이다. AI 안내 카드를 닫은 뒤에도 숫자 옆에 표시가 남게 한다(policy.md P2) */}
+            {TOSS && view === 'overnight' && A.num && <> <Badge tone="brand" className="ml-1 align-middle">AI 계산</Badge></>}</h2>
           {alt && <Button variant="assistive" size="small" onClick={() => setFlip((v) => !v)}
             className="relative shrink-0 after:absolute after:-inset-1.5">⇆ {flip ? '돌아가기' : primary === 'session' ? '아침 범위' : isK ? '낮 코스피' : '낮 시세'}</Button>}
         </div>
@@ -195,6 +200,8 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
           </button>
         )}
 
+        {alarm}
+
         {data.market.length > 0 && (
           <Card aria-label="간밤 시장" className="pb-2 sm:pb-3">
             <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
@@ -212,6 +219,7 @@ export function Today({ data, live, feed, onBrief }: { data: DayData; live: Live
             <button type="button" onClick={() => setPage('market')} className="mt-1 flex min-h-touch w-full items-center justify-center gap-1 rounded-10 text-label1 font-semibold text-fg-2 hover:bg-fill hover:text-fg">모두 보기<Chevron /></button>
           </Card>
         )}
+        {share}
         <Disclosure summary="시초가 범위 계산 방법" className="px-2">
           <p>{data.signals.k200n_pct != null ? '코스피 범위는 야간선물 등락률에 마감 뒤 추종가 변화의 절반을 더해 가운데를 잡고, 야간선물이 크게 움직인 날일수록 넓혀요. 월요일에는 주말에 추종가가 움직인 만큼 더 넓혀요.'
             : '코스피 범위는 야간선물이 없는 날이라 미국 시장 신호를 보고 평소보다 넓게 잡았어요.'}</p>
