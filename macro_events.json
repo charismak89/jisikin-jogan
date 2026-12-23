@@ -1,6 +1,6 @@
 {
- "_note": "경제 일정(FOMC 금리 결정, 금통위 기준금리 결정, 미국 CPI, 고용지표). 일정탭이 읽는다. 미국 일정은 공식 페이지의 미국 동부시간을 et 에 적고, kst 는 macrocheck.py --write 가 채운다(손으로 고치지 않는다). 시각 없는 et 는 그 날짜로 둔다. 국내 일정은 date(한국 날짜). 주간 점검(WEEKLY 2-1)이 앞으로 4주를 공식 페이지와 대조한다. 2026-12-07 처음 채움: FOMC 는 연준 2026-11-12 발표(2027 일정 수정), 금통위 2027 은 2026-10-29 금통위 의결 보도(SBS Biz, 한은 표 대조 전, 첫 주간 점검이 8건 전체를 대조), CPI와 고용은 BLS 일정표.",
- "checked": "2026-12-07",
+ "_note": "경제 일정(FOMC 금리 결정, 금통위 기준금리 결정, 미국 CPI, 고용지표, PCE 물가지수, GDP 속보치). 일정탭이 읽는다. 미국 일정은 공식 페이지의 미국 동부시간을 et 에 적고, kst 는 macrocheck.py --write 가 채운다(손으로 고치지 않는다). 시각 없는 et 는 그 날짜로 둔다. 국내 일정은 date(한국 날짜). 주간 점검(WEEKLY 2-1)이 앞으로 4주를 공식 페이지와 대조한다. 2026-12-07 처음 채움: FOMC 는 연준 2026-11-12 발표(2027 일정 수정), 금통위 2027 은 2026-10-29 금통위 의결 보도(SBS Biz, 한은 표 대조 전, 첫 주간 점검이 8건 전체를 대조), CPI와 고용은 BLS 일정표. 2026-12-23 PCE 13건과 GDP 속보치 4건을 더함(사용자 결정 \"아주 중요한 지표들은 넣으면 좋겠어\"). 날짜는 미국 경제분석국(BEA) 2026, 2027 발표 일정표. 같은 날 1월 고용, CPI 는 BLS 일정표와 맞음, 금통위 1/14 는 한은 표에 2027년이 아직 없어 못 봄.",
+ "checked": "2026-12-23",
  "items": [
   {
    "kind": "JOBS",
@@ -23,6 +23,14 @@
    "title": "미국 11월 CPI",
    "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
    "kst": "2026-12-10 22:30"
+  },
+  {
+   "kind": "PCE",
+   "et": "2026-12-23 08:30",
+   "title": "미국 11월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2026-12-23 22:30"
   },
   {
    "kind": "JOBS",
@@ -52,6 +60,21 @@
    "kst": "2027-01-28 04:00"
   },
   {
+   "kind": "PCE",
+   "et": "2027-01-28 08:30",
+   "title": "미국 12월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-01-28 22:30"
+  },
+  {
+   "kind": "GDP",
+   "et": "2027-01-28 08:30",
+   "title": "미국 4분기 GDP 속보치",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-01-28 22:30"
+  },
+  {
    "kind": "JOBS",
    "et": "2027-02-05 08:30",
    "title": "미국 1월 고용지표",
@@ -70,6 +93,14 @@
    "date": "2027-02-25",
    "title": "금통위 기준금리 결정",
    "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-02-25 08:30",
+   "title": "미국 1월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-02-25 22:30"
   },
   {
    "kind": "JOBS",
@@ -91,6 +122,14 @@
    "title": "FOMC 금리 결정",
    "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
    "kst": "2027-03-18 03:00"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-03-31 08:30",
+   "title": "미국 2월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-03-31 21:30"
   },
   {
    "kind": "JOBS",
@@ -120,6 +159,21 @@
    "kst": "2027-04-29 03:00"
   },
   {
+   "kind": "PCE",
+   "et": "2027-04-29 08:30",
+   "title": "미국 3월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-04-29 21:30"
+  },
+  {
+   "kind": "GDP",
+   "et": "2027-04-29 08:30",
+   "title": "미국 1분기 GDP 속보치",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-04-29 21:30"
+  },
+  {
    "kind": "JOBS",
    "et": "2027-05-07 08:30",
    "title": "미국 4월 고용지표",
@@ -138,6 +192,14 @@
    "date": "2027-05-27",
    "title": "금통위 기준금리 결정",
    "src": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-05-27 08:30",
+   "title": "미국 4월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-05-27 21:30"
   },
   {
    "kind": "JOBS",
@@ -159,6 +221,14 @@
    "title": "미국 5월 CPI",
    "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
    "kst": "2027-06-10 21:30"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-06-25 08:30",
+   "title": "미국 5월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-06-25 21:30"
   },
   {
    "kind": "JOBS",
@@ -188,6 +258,21 @@
    "kst": "2027-07-29 03:00"
   },
   {
+   "kind": "PCE",
+   "et": "2027-07-29 08:30",
+   "title": "미국 6월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-07-29 21:30"
+  },
+  {
+   "kind": "GDP",
+   "et": "2027-07-29 08:30",
+   "title": "미국 2분기 GDP 속보치",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-07-29 21:30"
+  },
+  {
    "kind": "JOBS",
    "et": "2027-08-06 08:30",
    "title": "미국 7월 고용지표",
@@ -200,6 +285,14 @@
    "title": "미국 7월 CPI",
    "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
    "kst": "2027-08-11 21:30"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-08-25 08:30",
+   "title": "미국 7월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-08-25 21:30"
   },
   {
    "kind": "BOK",
@@ -227,6 +320,14 @@
    "title": "FOMC 금리 결정",
    "src": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
    "kst": "2027-09-16 03:00"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-09-30 08:30",
+   "title": "미국 8월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-09-30 21:30"
   },
   {
    "kind": "JOBS",
@@ -257,6 +358,21 @@
    "kst": "2027-10-27"
   },
   {
+   "kind": "PCE",
+   "et": "2027-10-28 08:30",
+   "title": "미국 9월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-10-28 21:30"
+  },
+  {
+   "kind": "GDP",
+   "et": "2027-10-28 08:30",
+   "title": "미국 3분기 GDP 속보치",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-10-28 21:30"
+  },
+  {
    "kind": "JOBS",
    "et": "2027-11-05 08:30",
    "title": "미국 10월 고용지표",
@@ -278,6 +394,14 @@
    "kst": "2027-11-18 04:00"
   },
   {
+   "kind": "PCE",
+   "et": "2027-11-24 08:30",
+   "title": "미국 10월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-11-24 22:30"
+  },
+  {
    "kind": "BOK",
    "date": "2027-11-25",
    "title": "금통위 기준금리 결정",
@@ -296,6 +420,14 @@
    "title": "미국 11월 CPI",
    "src": "https://www.bls.gov/schedule/news_release/cpi.htm",
    "kst": "2027-12-10 22:30"
+  },
+  {
+   "kind": "PCE",
+   "et": "2027-12-22 08:30",
+   "title": "미국 11월 PCE 물가지수",
+   "note": "연준이 물가 목표로 쓰는 지표",
+   "src": "https://www.bea.gov/news/schedule",
+   "kst": "2027-12-22 22:30"
   },
   {
    "kind": "FOMC",

@@ -7,10 +7,12 @@
   python3 macrocheck.py --test    시간대 변환 자체 시험(서머타임 앞뒤)
 
 규칙
-  kind 는 FOMC, BOK, CPI, JOBS 중 하나. 미국 일정(FOMC, CPI, JOBS)은 et("YYYY-MM-DD HH:MM" 또는 "YYYY-MM-DD", 미국 동부시간),
+  kind 는 FOMC, BOK, CPI, JOBS, PCE, GDP 중 하나. 미국 일정(BOK 밖)은 et("YYYY-MM-DD HH:MM" 또는 "YYYY-MM-DD", 미국 동부시간),
   국내 일정(BOK)은 date("YYYY-MM-DD", 한국 날짜). title, src(https) 는 꼭 있다. 항목은 한국 날짜순.
   서머타임은 zoneinfo(America/New_York)가 계산한다. 손으로 시차를 넣지 않는다.
 결과: MACROCHECK PASS / FAIL 한 줄과 이유. 마지막 일정이 60일 안이면 '다음 해 일정 채울 것' 경고(실패 아님).
+  '빠진 주요 일정' 줄(2026-12-23): 꼭 있어야 하는 지표(MONTHLY, QUARTER, GAP)가 이번 달부터 두 달 뒤까지 비었는지 본다. 실패가 아니라
+  주간 점검이 공식 페이지에서 찾을 목록이다. 지표를 늘리면 US 또는 KR 과 이 세 목록 중 하나에 같이 넣는다(자체 시험이 확인).
 
 event_calendar.json(2026-12-08, 일정탭, 일본은행, MSCI 리뷰, 반도체 행사)도 같이 검사한다.
   kind 는 BOJ, MSCI, EVENT. date(현지 날짜), end(있으면 date 이후), title, src(https), unverified(있으면 true/false).
@@ -27,7 +29,9 @@ FN = 'macro_events.json'
 XFN, XK = 'event_calendar.json', ('BOJ', 'MSCI', 'EVENT', 'EARN')
 LATE_DAYS, RECO_DAYS = 3, 90   # 늦은 반영: 발표 3일 전 안에 넣음. 권고는 최근 90일
 ET, KST = ZoneInfo('America/New_York'), ZoneInfo('Asia/Seoul')
-US, KR = ('FOMC', 'CPI', 'JOBS'), ('BOK',)
+US, KR = ('FOMC', 'CPI', 'JOBS', 'PCE', 'GDP'), ('BOK',)
+MONTHLY, QUARTER = ('JOBS', 'CPI', 'PCE'), {'GDP': (1, 4, 7, 10)}   # 매달 한 번, 정해진 달에 한 번(GDP 속보치)
+GAP = {'FOMC': 80, 'BOK': 80}   # 달이 일정하지 않은 회의: 앞으로 이 날수 안에 하나는 있다(회의 간격은 길어야 70일쯤)
 D_RE, DT_RE = re.compile(r'\d{4}-\d{2}-\d{2}'), re.compile(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}')
 
 def to_kst(et):
@@ -45,7 +49,7 @@ def check(doc):
     for i, e in enumerate(items):
         w = '%d번(%s %s)' % (i + 1, e.get('kind'), e.get('et') or e.get('date'))
         k = e.get('kind')
-        if k not in US + KR: bad.append(w + ' kind 가 FOMC, BOK, CPI, JOBS 가 아님'); continue
+        if k not in US + KR: bad.append(w + ' kind 가 FOMC, BOK, CPI, JOBS, PCE, GDP 가 아님'); continue
         if not e.get('title'): bad.append(w + ' title 없음')
         if not str(e.get('src', '')).startswith('https://'): bad.append(w + ' src 가 https 주소가 아님')
         if k in US:
@@ -101,6 +105,19 @@ def _month(d, n):
     y, m = divmod(d.year * 12 + d.month - 1 + n, 12)
     return date(y, m + 1, 1)
 
+def missing_macro(items, today):
+    """꼭 있어야 하는 지표 중 빠진 것 → ['PCE 2027-02', 'FOMC 앞으로 80일']. 발표 달은 한국 날짜 기준"""
+    days, out = {}, []
+    for e in items: days.setdefault(e.get('kind'), []).append(kst_day(e))
+    for k in MONTHLY + tuple(QUARTER):
+        for n in range(3):
+            m = _month(today, n)
+            if k in QUARTER and m.month not in QUARTER[k]: continue
+            if not any(d.startswith(m.strftime('%Y-%m')) for d in days.get(k, [])): out.append('%s %s' % (k, m.strftime('%Y-%m')))
+    for k, n in GAP.items():
+        if not any(today.isoformat() <= d <= (today + timedelta(days=n)).isoformat() for d in days.get(k, [])): out.append('%s 앞으로 %d일' % (k, n))
+    return out
+
 def earn_report(doc, today):
     """실적일 점검 → (확인할 종목, 누락 의심, 늦은 반영, 권고 여부). 날짜는 문자열 비교"""
     ew = doc.get('earn_watch') or {}
@@ -150,6 +167,16 @@ def selftest():
     xcases = [([ok], 0), ([dict(ok, kind='ECB')], 1), ([dict(ok, end='2027-01-20')], 1), ([dict(ok, date=20270122)], 1),
               (['문자열'], 1), ([dict(ok, date='2027-02-01'), ok], 1), ([dict(ok, unverified='y')], 1)]
     bad += ['check_extra %r 오류 %d건(기대 %d)' % (it, len(check_extra({'items': it})), n) for it, n in xcases if (len(check_extra({'items': it})) > 0) != (n > 0)]
+    # 빠진 주요 일정
+    if set(US + KR) != set(MONTHLY) | set(QUARTER) | set(GAP): bad.append('US, KR 의 kind 와 MONTHLY, QUARTER, GAP 이 다름')
+    full = [{'kind': k, 'kst': '2027-%02d-15 22:30' % m} for k in MONTHLY for m in (1, 2, 3)] + [{'kind': 'GDP', 'kst': '2027-01-28 22:30'},
+            {'kind': 'FOMC', 'kst': '2027-01-28 04:00'}, {'kind': 'BOK', 'date': '2027-01-14'}]
+    mcases = [(full, []), ([e for e in full if e['kind'] != 'PCE'], ['PCE 2027-01', 'PCE 2027-02', 'PCE 2027-03']),
+              ([e for e in full if e.get('kst') != '2027-02-15 22:30'], ['JOBS 2027-02', 'CPI 2027-02', 'PCE 2027-02']),
+              ([e for e in full if e['kind'] not in ('GDP', 'BOK')], ['GDP 2027-01', 'BOK 앞으로 80일'])]
+    for it, want in mcases:
+        got = missing_macro(it, date(2027, 1, 5))
+        if got != want: bad.append('missing_macro → %r (기대 %r)' % (got, want))
     # 실적일(EARN)
     W = {'track_from': '2026-12-19', 'items': [{'ticker': 'MU', 'name': '마이크론', 'months': [3, 6, 9, 12], 'ir': 'https://x'},
                                                {'ticker': 'ANT', 'name': '앤트로픽', 'months': None, 'ir': None}]}
@@ -192,8 +219,9 @@ def main():
     t0, t1 = date.today().isoformat(), (date.today() + timedelta(days=28)).isoformat()
     soon = [e for e in doc['items'] if t0 <= kst_day(e) <= t1]
     print('앞으로 28일: ' + ('없음' if not soon else '; '.join('%s %s %s(공식 %s)' % (e.get('kst') or e.get('date'), e['kind'], e['title'], e.get('et') or e.get('date')) for e in soon)))
+    print('빠진 주요 일정: ' + (', '.join(missing_macro(doc['items'], date.today())) or '없음'))
     if date.fromisoformat(last) < date.today() + timedelta(days=60):
-        print('경고 — 마지막 일정이 60일 안이다. 다음 해 FOMC, 금통위, CPI, 고용 일정을 채울 것')
+        print('경고 — 마지막 일정이 60일 안이다. 다음 해 FOMC, 금통위, CPI, 고용, PCE, GDP 일정을 채울 것')
     if xdoc is not None:
         xs = xdoc['items']; xl = max(e.get('end') or e['date'] for e in xs)
         print('%s: %d건(날짜 미확인 %d건), 마지막 %s. 주간 대조 대상 아님(실적 EARN 제외)' % (XFN, len(xs), sum(1 for e in xs if e.get('unverified')), xl))
