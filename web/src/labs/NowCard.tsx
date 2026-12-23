@@ -9,7 +9,7 @@ import { at, dayLabel, frame, inMin, minsTo, type Frame, type Phase } from './cl
 import type { NightFeed } from './night'
 import { tone } from './lib/tone'
 import { RELAY_OFF } from './toss'
-import { LAB } from './lab'
+import { NEW } from './lab'
 import { usSessions, type UsSess } from './usmarket'
 import { Button } from './components/ui/button'
 import { ChartSheet } from './components/ChartSheet'
@@ -18,7 +18,7 @@ import { Tick } from './components/ui/tick'
 
 export type View = 'session' | 'overnight' | 'proxy'
 type Sky = 'dawn' | 'day' | 'dusk' | 'night'
-interface Mark { t: number; label: string; name?: string }   // name 이 있으면 시각 아래에 이름을 한 줄 더 쓴다(실험실)
+interface Mark { t: number; label: string; name?: string }   // name 이 있으면 시각 아래에 이름을 한 줄 더 쓴다(새 디자인)
 export interface Model {
   sky: Sky; status: string; dot: 'live' | 'calm' | 'night'
   label: string; big: string; bigDir: number | null; level?: string; badge?: string
@@ -102,7 +102,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: [...E.path, ...live.tailPts(E).map((b) => [b[0], b[1]] as Pt)], x0: D.t_prev, x1: D.t_open,
       band: E.lo != null && E.hi != null ? { lo: E.lo, hi: E.hi, from: D.t_open - (D.t_open - D.t_prev) * 0.06 } : null,
       marks: [{ t: D.t_prev, label: `${S.prev_close} 마감` }, { t: D.t_night, label: `야간 ${hm(D.t_night)}` }, { t: D.t_open, label: `${S.open} 개장` }],
-      ...(LAB && axis(D.t_prev, D.t_open, [[D.t_prev, '마감'], [D.t_night, '야간 마감'], [D.t_open, '개장']])),
+      ...(NEW && axis(D.t_prev, D.t_open, [[D.t_prev, '마감'], [D.t_night, '야간 마감'], [D.t_open, '개장']])),
       pin: E.night != null ? { t: D.t_night, p: E.night, label: '야간선물' } : null,
       tiles: tiles(center, () => null),
       fresh: `${data.signals.perp_asof ?? '07:45'} 회차`,
@@ -121,7 +121,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: live.sessPts(E).map((b) => [b[0], b[1]] as Pt), x0: D.t_open, x1: D.t_close,
       band: E.lo != null && E.hi != null ? { lo: E.lo, hi: E.hi, from: D.t_open, to: D.t_open + (D.t_close - D.t_open) * 0.1 } : null,
       marks: [{ t: D.t_open, label: `${S.open} 개장` }, { t: D.t_open + 3 * 3600e3, label: '정오' }, { t: D.t_close, label: `${S.close} 마감` }],
-      ...(LAB && axis(D.t_open, D.t_close, [[D.t_open, '개장'], [at(data.issue, 0, '12:00'), '정오'], [D.t_close, '마감']])),
+      ...(NEW && axis(D.t_open, D.t_close, [[D.t_open, '개장'], [at(data.issue, 0, '12:00'), '정오'], [D.t_close, '마감']])),
       pin: o != null ? { t: D.t_open + 6e4, p: o, label: '시가' } : null,
       tiles: tiles((e) => (live.preOpen(e) ? null : live.lastPct(e)), (e) => (live.useKrx(e) ? null : '추종가')),
       fresh: done ? null : krx ? '15초마다' : null,
@@ -143,7 +143,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
       lines: fu.pts, x0: F.nightStart, x1,
       band: null,
       marks: [{ t: F.nightStart, label: '18:00' }, { t: F.usOpen, label: `미국장 ${hm(F.usOpen)}` }, { t: F.nightEnd, label: '06:00' }],
-      ...(LAB && axis(F.nightStart, x1, [[F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감']])),
+      ...(NEW && axis(F.nightStart, x1, [[F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감']])),
       pin: null,
       tiles: tiles((e) => (e.key === KEY ? fu.pct : feed?.S[e.key].last ?? null), () => null),
       fresh: done ? endLabel : fu.asof ? `${hm(fu.asof)} 기준${fu.state === 'live' ? ' · 10초마다' : ''}` : null,
@@ -166,7 +166,7 @@ export function build(view: View, ph: Phase, F: Frame, data: DayData, live: Live
     band: null,
     marks: [{ t: F.base, label: `${S.close} 마감` }, { t: F.nightStart, label: '18:00' }, { t: F.usOpen, label: `미국장 ${hm(F.usOpen)}` }, { t: F.nightEnd, label: '06:00' },
       ...(x1 > F.nightEnd + 3600e3 ? [{ t: x1, label: '지금' }] : [])],
-    ...(LAB && axis(F.base, x1, [[F.base, '마감'], [F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감'], ...(x1 > F.nightEnd + 3600e3 ? [[x1, '지금'] as [number, string]] : [])])),
+    ...(NEW && axis(F.base, x1, [[F.base, '마감'], [F.nightStart, '야간 시작'], [F.nightEnd, '야간 마감'], ...(x1 > F.nightEnd + 3600e3 ? [[x1, '지금'] as [number, string]] : [])])),
     pin: null,
     tiles: tiles((e) => (e.key === KEY && futOK && fu ? fu.pct : feed?.S[e.key].last ?? null), () => null),
     fresh: st?.lastT ? `${hm(st.lastT)} 기준${feed && feed.fails >= 3 ? ' · 지연' : ''}` : null,
@@ -273,7 +273,7 @@ function zeroSpot(W: number, X: (t: number) => number, Y: (p: number) => number,
   return ok.length ? ok.reduce((a, b) => (b.n < a.n ? b : a)).s : home
 }
 
-/** 최고, 최저, 07:45 범위 글자 자리(실험실, 2026-12-23 KK 화면: 장 초반에 셋이 왼쪽 끝에서 겹쳤다). cand 의 왼쪽 끝과 밑줄 가운데
+/** 최고, 최저, 07:45 범위 글자 자리(새 디자인, 2026-12-23 KK 화면: 장 초반에 셋이 왼쪽 끝에서 겹쳤다). cand 의 왼쪽 끝과 밑줄 가운데
  *  이미 놓은 글자(busy)와 겹치지 않고, 상자(범위)와 시세 선을 가장 적게 지나는 곳을 고른다. 앞의 것이 평소 자리라 같으면 앞을 쓴다 */
 function pickSpot(cand: [number, number][], w: number, W: number, H: number, busy: [number, number, number][], line: [number, number][], zero: number, box: [number, number, number, number] | null): [number, number] {
   const cost = ([x, y]: [number, number], i: number) => {
@@ -325,7 +325,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
   const ticks = M.marks.filter((m) => m.t >= M.x0 && m.t <= M.x1).map((m) => ({ ...m, x: X(m.t) })).sort((a, b) => a.x - b.x)
   const shown: typeof ticks = []
   ticks.forEach((t, i) => { const prev = shown[shown.length - 1]; if (!prev || t.x - prev.x >= 64) shown.push(t); else if (i === ticks.length - 1) { shown.pop(); shown.push(t) } })
-  const two = LAB && M.marks.some((m) => m.name) ? placeTicks(ticks, M.us ?? [], X, W - 8) : null
+  const two = NEW && M.marks.some((m) => m.name) ? placeTicks(ticks, M.us ?? [], X, W - 8) : null
   const lbl = (v: number) => sg(v)
   // 글자 자리(12px 기준 [왼쪽, 오른쪽, 밑줄 y]). 최고, 최저, 07:45 범위 자리를 먼저 정하고 '기준 0%'는 겹치지 않는 곳에 둔다(2026-12-22: 개장 전 왼쪽 끝에서 '최고'와 겹쳤다)
   type Box = [number, number, number]
@@ -334,7 +334,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
   let bandX = M.band ? X(M.band.from) : 0
   let bandY = M.band?.to ? (Y(M.band.hi) - 5 >= 11 ? Y(M.band.hi) - 5 : Y(M.band.lo) + 13) : null
   const busy: Box[] = []
-  if (LAB && M.band) {
+  if (NEW && M.band) {
     const b = M.band, x0 = X(b.from), x1 = X(b.to ?? M.x1), box: [number, number, number, number] = [x0, x1, Y(b.hi), Y(b.lo)]
     const line = pts.flatMap((p, i) => (i ? [0.5, 1] : [1]).map((k): [number, number] => { const q = pts[i - 1] ?? p; return [X(q[0] + (p[0] - q[0]) * k), Y(q[1] + (p[1] - q[1]) * k)] }))
     // 선에 붙은 글자는 옆으로 조금씩 밀어 본다. 최고와 최저를 먼저 놓고 범위 글자는 상자 위, 아래, 오른쪽에서 고른다
@@ -348,7 +348,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
   } else if (ext) busy.push(...[ext.hi, ext.lo].map(([x, y]): Box => [x - 36, x + 36, y]))
   if (bandY != null) busy.push([bandX, bandX + 60, bandY])
   const zero = zeroSpot(W, X, Y, pts, M.band, busy), zeroEnd = zero[0] === W - 10 - ZERO_W // 오른쪽 끝이면 끝을 맞춘다
-  // 실험실은 시세 면에 가리지 않게 맨 위에 그린다
+  // 새 디자인은 시세 면에 가리지 않게 맨 위에 그린다
   const bandText = bandY != null && <text x={bandX} y={bandY} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">07:45 범위</text>
   return (
     <div ref={ref} className="mt-2">
@@ -358,7 +358,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
             className="fill-band stroke-band-line" strokeWidth={1} rx={3} />
         )}
         {two && M.us?.map((s) => <rect key={s.open} x={X(s.open)} width={Math.max(0, X(s.close) - X(s.open))} y={T} height={H - B - T} fill="var(--mt-surface-neutral-secondary)" />)}
-        {!LAB && bandText}
+        {!NEW && bandText}
         <line x1={0} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke="var(--mt-foreground-neutral-secondary)" strokeOpacity={0.5} strokeDasharray="3 3" />
         <text x={zeroEnd ? W - 10 : zero[0]} y={zero[1]} textAnchor={zeroEnd ? 'end' : undefined} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">기준 0%</text>
         {ticks.slice(1, -1).map((t, i) => <line key={i} x1={t.x} x2={t.x} y1={T} y2={H - B} stroke="var(--mt-line-neutral-primary)" />)}
@@ -368,7 +368,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
           <text x={ext.hi[0]} y={ext.hi[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최고 {lbl(mx![1])}</text>
           <text x={ext.lo[0]} y={ext.lo[1]} fontSize={12} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle" stroke="var(--mt-surface-elevated-primary)" strokeWidth={3} paintOrder="stroke">최저 {lbl(mn![1])}</text>
         </>)}
-        {LAB && bandText}
+        {NEW && bandText}
         {M.pin && <g><circle cx={X(M.pin.t)} cy={Y(M.pin.p)} r={4} fill="var(--mt-foreground-brand-primary)" stroke="var(--mt-surface-elevated-primary)" strokeWidth={2} /></g>}
         {last && <circle className="sky-pulse" cx={X(last[0])} cy={Y(last[1])} r={4} fill={col} />}
         {!pts.length && <text x={(W - 8) / 2} y={H / 2} fontSize={13} fill="var(--mt-foreground-neutral-secondary)" textAnchor="middle">{empty}</text>}
@@ -391,7 +391,7 @@ export function Chart({ M, now, empty = '시세를 받는 중' }: { M: Model; no
 
 // 코스피 수급 줄(2026-11-27 실험실, 사용자 요청 '토스처럼 차트 밑에 가볍게'). 중계기 /v1/flow(토스 투자자별 매매, 억원).
 // 메인: 발행일 것만 보인다(개장 전에는 숨김). 장중에는 60초마다, 그 밖에는 처음 한 번만 받는다.
-// 실험실 첫 화면(anyDay, 2026-12-23 KK "기존에 있던 수급이 사라진게 아쉽고"): 시간대와 상관없이 중계기의 최신 값을 날짜와 같이 보인다.
+// 새 디자인 첫 화면(anyDay, 2026-12-23 KK "기존에 있던 수급이 사라진게 아쉽고"): 시간대와 상관없이 중계기의 최신 값을 날짜와 같이 보인다.
 // 중계기는 08시대에 벌써 그날 값을 준다(12/23 08:51 실측). 정규장 값으로 읽히지 않게 t_open 전에는 '개장 전'으로 쓴다.
 interface Flow { date?: string; foreign?: number | null; inst?: number | null; retail?: number | null }
 export function FlowRow({ relay, issue, live, show, anyDay }: { relay?: string | null; issue: string; live: boolean; show: boolean; anyDay?: { tOpen: number } }) {

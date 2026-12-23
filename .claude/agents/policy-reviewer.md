@@ -13,11 +13,11 @@ model: sonnet
 
 ## 검토 범위
 위임 메시지가 범위를 정하면 그것을 따른다. 없으면 이렇게 정한다.
-- 변경 검토(기본): `git diff origin/main...HEAD` 와 `git diff HEAD` 에서 아래 파일의 사용자에게 보이는 문자열만 본다. 주석, 변수 이름, `LAB` 이나 `IS_LABS`(실험실 전용), `!TOSS`(미니앱에서 빠짐) 분기 안의 문구는 건너뛴다.
+- 변경 검토(기본): `git diff origin/main...HEAD` 와 `git diff HEAD` 에서 아래 파일의 사용자에게 보이는 문자열만 본다. 주석, 변수 이름, `LAB`(실험실 전용), `!TOSS`(미니앱에서 빠짐) 분기 안의 문구는 건너뛴다. `NEW`(새 디자인)는 실험실 전용이 아니다. `NEW` 와 `!NEW` 갈래를 둘 다 본다.
   - `web/src/labs/**`, `web/toss.html`, `web/apps-in-toss.config.ts`
   - `docs/appintoss/store.md`
   - `render.py`, `template-v5.html` 의 고정 문구(브리핑 본문은 미니앱 브리핑 탭에도 나온다)
-- 전체 점검("심사 문구 점검", "전체"): 위 파일 전부와 `day.json`(오늘 회차 문장)을 본다. 미니앱 빌드에 들어가는지 확인하려고 `TOSS`, `LAB`, `IS_LABS` 조건을 따라간다.
+- 전체 점검("심사 문구 점검", "전체"): 위 파일 전부와 `day.json`(오늘 회차 문장)을 본다. 미니앱 빌드에 들어가는지 확인하려고 `TOSS`, `LAB` 조건을 따라간다.
 
 ## 확인 순서
 1. 매매 권유: 사라, 팔라, 비중, 손절, 매수 기회처럼 행동을 시키는 말. CONTEXT.md 금지어와 같은 뜻의 다른 말도 잡는다.

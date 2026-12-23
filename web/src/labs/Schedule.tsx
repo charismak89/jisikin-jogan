@@ -17,7 +17,7 @@ import { cn } from './lib/cn'
 import { isKr, loadStore } from './Watch'
 import { useNow } from './NowCard'
 import { Lead } from './components/ui/lead'
-import { LAB } from './lab'
+import { NEW } from './lab'
 
 type Kind = 'MKT' | 'IR' | 'EARN' | 'DIV' | 'ECO' | 'EVT'
 interface Ev { date: string; kind: Kind; title: string; name?: string; code?: string; rcept_no?: string; approx?: boolean; time?: string; note?: string; src?: string; srcL?: string }
@@ -25,7 +25,7 @@ type Filter = 'all' | 'mkt' | 'eco' | 'ir' | 'div' | 'evt'
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토']
 // 미니앱 빌드는 종목 일정 중 실적과 IR 만 켠다(2026-12-11, 벤치마킹 후보 3). 배당은 보이지 않아 칩도 뺀다
-const IR_L = LAB ? '실적, IR' : '실적·IR'
+const IR_L = NEW ? '실적, IR' : '실적·IR'
 const FILTERS: [Filter, string][] = [['all', '전체'], ['mkt', '시장'], ['eco', '경제'], ['ir', IR_L], ...(TOSS ? [] : [['div', '배당'] as [Filter, string]]), ['evt', '행사']]
 const match = (f: Filter, k: Kind) => f === 'all' || (f === 'mkt' ? k === 'MKT' : f === 'eco' ? k === 'ECO' : f === 'ir' ? k === 'IR' || k === 'EARN' : f === 'evt' ? k === 'EVT' : k === 'DIV')
 // 분류 색: 시장은 브랜드, 실적·IR 은 주의색, 배당은 긍정색, 경제는 중립 회색, 행사는 더 흐린 회색(DESIGN.md 의 등락색 빨강, 파랑은 쓰지 않는다)
@@ -93,13 +93,13 @@ function marketEvents(hol: Record<string, string>, hrs: Record<string, { open: s
   return out
 }
 
-/** 실험실은 첫 탭과 같은 '~요' 와 쉼표로 쓴다(2026-12-23). 메인 전환 때 앞 글만 남긴다 */
-const say = (lab: string, main: string) => (LAB ? lab : main)
-const SEP = LAB ? ', ' : ' · '
+/** 새 디자인은 첫 탭과 같은 '~요' 와 쉼표로 쓴다(2026-12-23). 이전 디자인은 뒤 글 */
+const say = (lab: string, main: string) => (NEW ? lab : main)
+const SEP = NEW ? ', ' : ' · '
 /** 종목 일정은 종목 이름을 앞에 붙인다 */
 const full = (e: Ev) => (e.kind !== 'ECO' && !e.srcL && e.name ? `${e.name} ` : '') + e.title
 
-/** 실험실 첫머리의 답: 지금부터 가장 가까운 일정. 오늘 이미 지난 시각의 일정은 뺀다. 분류 고르기와 보는 주에 따라 바뀌지 않는다 */
+/** 새 디자인 첫머리의 답: 지금부터 가장 가까운 일정. 오늘 이미 지난 시각의 일정은 뺀다. 분류 고르기와 보는 주에 따라 바뀌지 않는다 */
 function NextUp({ all, today, ready }: { all: Ev[]; today: string; ready: boolean }) {
   useNow(60e3)   // 켜 둔 채로 시각이 지나면 다음 것으로 넘긴다
   // 두 쪽 일정이 다 온 뒤에 고른다(먼저 온 것만 보고 틀린 답을 띄웠다 바꾸지 않게). 중계기가 늦으면 5초 뒤 받은 것으로 고른다
@@ -128,7 +128,7 @@ export function Schedule({ data }: { data: DayData }) {
   const [sel, setSel] = useState(today)
   const [f, setF] = useState<Filter>('all')
   const [mkt, setMkt] = useState<Ev[]>([])
-  const [mktIn, setMktIn] = useState(false)   // 저장소 일정을 받았는지(실험실 첫머리가 쓴다)
+  const [mktIn, setMktIn] = useState(false)   // 저장소 일정을 받았는지(새 디자인 첫머리가 쓴다)
   const [dart, setDart] = useState<Ev[] | null>(null)
   const [dartErr, setDartErr] = useState('')
 
@@ -187,10 +187,10 @@ export function Schedule({ data }: { data: DayData }) {
       <div className="mb-3 flex items-center justify-between gap-2 px-4 sm:px-6">
         <h2 className="min-w-0 text-headline1 font-bold text-fg">{isMonth ? `${+ym.slice(5, 7)}월 일정` : `${weekLabel(mon)} 일정`}</h2>
         <span className="flex shrink-0 items-center gap-1.5">
-          <span role="group" aria-label="보기" className={cn('flex bg-fill p-0.5', LAB ? 'rounded-10' : 'rounded-full')}>
+          <span role="group" aria-label="보기" className={cn('flex bg-fill p-0.5', NEW ? 'rounded-10' : 'rounded-full')}>
             {(['week', 'month'] as const).map((m) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => setView(m)}
-                className={cn('min-h-8 px-3 text-label2 font-semibold', LAB ? 'rounded-sm' : 'rounded-full', mode === m ? 'bg-card text-fg shadow-xs' : 'text-fg-2')}>{m === 'week' ? '주' : '월'}</button>
+                className={cn('min-h-8 px-3 text-label2 font-semibold', NEW ? 'rounded-sm' : 'rounded-full', mode === m ? 'bg-card text-fg shadow-xs' : 'text-fg-2')}>{m === 'week' ? '주' : '월'}</button>
             ))}
           </span>
           {isMonth ? <>
@@ -278,5 +278,5 @@ export function Schedule({ data }: { data: DayData }) {
       </div>
     </Card>
   )
-  return LAB ? <div><NextUp all={all} today={today} ready={mktIn && dart != null} />{card}</div> : card
+  return NEW ? <div><NextUp all={all} today={today} ready={mktIn && dart != null} />{card}</div> : card
 }
