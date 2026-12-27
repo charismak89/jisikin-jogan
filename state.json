@@ -1,93 +1,95 @@
 {
  "schema": 2,
  "note": "회차 간 인수인계 파일. render.py 가 매 회차 통째로 갱신한다. 아카이브 HTML 을 파싱하지 않기 위해 존재한다.",
- "issue_date": "2026-12-24",
+ "issue_date": "2026-12-28",
  "forecast": {
-  "date": "2026-12-24",
-  "low": 5250.0,
-  "high": 5370.0,
-  "prev_close": 5223.44,
-  "made_at": "2026-12-24T07:47+09:00",
+  "date": "2026-12-28",
+  "low": 5165.0,
+  "high": 5330.0,
+  "prev_close": 5246.43,
+  "made_at": "2026-12-28T07:48+09:00",
   "note": "다음 회차가 이 전망을 실제 시초가와 대조해 채점한다"
  },
  "signals": {
-  "k200n_pct": 1.58,
-  "k200n_close": 802.7,
-  "k200n_asof": "12/24 06:00",
-  "k200f_close": 790.2,
-  "ewy_implied_pct": 1.15,
-  "adr_implied_pct": 2.09,
-  "news_flag": null,
-  "night_skipped": [],
+  "k200n_pct": -0.22,
+  "k200n_close": 795.0,
+  "k200n_asof": "12/25 06:00",
+  "k200f_close": 796.75,
+  "ewy_implied_pct": -1.21,
+  "adr_implied_pct": -2.74,
+  "news_flag": "12/24 미국장 막판 대중국 반도체 수출통제 법안 서명 의사, 12/28 05:30~06:30 엔비디아 추종가 +1.35%(원인 미확인)",
+  "night_skipped": [
+   "2026-12-25 성탄절"
+  ],
   "us_holiday": false,
-  "es_pct": 0.94,
-  "nq_pct": 1.38,
-  "us_fut_asof": "12/24 06:59",
+  "es_pct": 0.0,
+  "nq_pct": 0.0,
+  "us_fut_asof": "12/25 휴장",
   "us_fut_basis": "prev_session",
   "base_stale": false,
   "perp": {
    "KOSPI": {
-    "p0500": 0.69,
-    "pnight": 1.53,
-    "snap": 1.67
+    "p0500": -0.14,
+    "pnight": -0.17,
+    "snap": 0.17
    },
    "005930": {
-    "p0500": 1.0,
-    "pnight": 1.6,
-    "snap": 1.98
+    "p0500": -0.62,
+    "pnight": -0.75,
+    "snap": -0.46
    },
    "000660": {
-    "p0500": 1.09,
-    "pnight": 1.82,
-    "snap": 2.02
+    "p0500": -0.77,
+    "pnight": -1.03,
+    "snap": -0.35
    }
   },
-  "perp_night_at": "12/24 06:00",
-  "perp_asof": "12/24 07:45"
+  "perp_night_at": "12/25 06:00",
+  "perp_asof": "12/28 07:45"
  },
  "stock_forecast": {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "items": {
    "005930": {
-    "low": 181500,
-    "high": 186500,
-    "prev_close": 180800.0,
-    "center_pct": 1.78,
-    "half_width_pct": 1.36,
+    "low": 179700,
+    "high": 186000,
+    "prev_close": 183700.0,
+    "center_pct": -0.46,
+    "half_width_pct": 1.7,
     "inputs": {
-     "k200n_pct": 1.58,
-     "perp_pct": 1.98
+     "k200n_pct": null,
+     "perp_pct": -0.46
     }
    },
    "000660": {
-    "low": 1180000,
-    "high": 1216000,
-    "prev_close": 1177000.0,
-    "center_pct": 1.8,
-    "half_width_pct": 1.5,
+    "low": 1151000,
+    "high": 1196000,
+    "prev_close": 1178000.0,
+    "center_pct": -0.35,
+    "half_width_pct": 1.88,
     "inputs": {
-     "k200n_pct": 1.58,
-     "perp_pct": 2.02
+     "k200n_pct": null,
+     "perp_pct": -0.35
     }
    }
   },
   "note": "다음 회차가 삼전·하닉 실제 시초가로 채점한다 (score.py → calibration.json stock_records)"
  },
  "closes": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "note": "다음 회차의 등락률 계산 기준이 되는 직전 영업일 종가",
-  "KOSPI": 5223.44,
-  "KOSDAQ": 740.53,
-  "SOX": 9831.2,
-  "NVDA": 140.81,
-  "MU": 771.03,
-  "EWY": 127.34,
-  "SKHY": 127.49,
-  "K200F": 790.2,
-  "USDKRW": 1338.95,
-  "005930": 180800.0,
-  "000660": 1177000.0,
-  "0167A0": 12060.0,
-  "442580": 68160.0
+  "KOSPI": 5246.43,
+  "KOSDAQ": 737.23,
+  "SOX": 9743.3,
+  "NVDA": 141.83,
+  "MU": 760.19,
+  "EWY": 126.69,
+  "SKHY": 124.43,
+  "K200F": 796.75,
+  "USDKRW": 1335.4,
+  "005930": 183700.0,
+  "000660": 1178000.0,
+  "0167A0": 12240.0,
+  "442580": 68245.0
  }
 }

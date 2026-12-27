@@ -1,84 +1,92 @@
 {
  "schema": 1,
- "issue_date": "2026-12-24",
- "fetched_at": "2026-12-24T07:46:07+09:00",
- "from": "12/23 15:30",
- "to": "12/24 07:45",
+ "issue_date": "2026-12-28",
+ "fetched_at": "2026-12-28T07:45:57+09:00",
+ "from": "12/24 15:30",
+ "to": "12/28 07:45",
  "items": [
   {
-   "at": "12/23 15:37",
-   "ms": 1798007859000,
-   "t": "전영현 삼성전자 반도체 '턴키' 전략 시험대, 브로드컴 AI 칩 패키징 검증 통과가 관건",
-   "src": "비즈니스포스트",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OX2t3UFZzTDJTRmhPSEs1c0pOYUNDRUZLeTZhU0g3eTByRllRUzFBN1Zvb2N4Znp4bkhVOWZ2aHF5SlRma1FfNmFUZ2U3SEJnbjBncDBZRVVOajQ0UHRzOU5WTjh2OEloQnZuOGdjelFDN0U?oc=5"
+   "at": "12/25 07:55",
+   "ms": 1798152900000,
+   "t": "SK하이닉스, AI에 13조 원 투자…‘제2의 엔비디아’ 될까",
+   "src": "KBS 뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzRWVnNG9wUzFNUjR6aW5fbG5TbFBnc3RlOHVJMTRrWUxHekF6dGl3clRDd0NVYkYzektzSW1LMVF5STFQMVdVQUZNT2UwaUxqR1B6aWM0OHpmM0E?oc=5"
   },
   {
-   "at": "12/23 18:00",
-   "ms": 1798016400000,
-   "t": "삼성전자, 글로벌 전략회의 돌입…HBM 증산·비메모리 경쟁력 강화에 방점",
-   "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9FV2JscDA2ZTRBdXlXdzZ6LTRqd2J3NEYyLUg2Smoxa3QtSjF2LWF3QjFkTEFnTWpUbGVSOWRmWXBlaTY2Yk94UHBzSzF6RFhFSFVkamNOa3JIZw?oc=5"
+   "at": "12/25 09:04",
+   "ms": 1798157042000,
+   "t": "삼성전자는 팔고 SK하이닉스는 샀다…반도체 투톱 경영진의 엇갈린 선택",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3ZVBsdno2dXhHVzRGeFFHSDcwaW8zNlBZMFNhekU2eVZZN0R4WU5TSXBwSmZmTUNlRXBQVmtQTUZEcENYc1NsY0Q4TF9MYzVxcDZ2QXBVdlE3UQ?oc=5"
   },
   {
-   "at": "12/23 20:22",
-   "ms": 1798024920000,
-   "t": "삼성전자 ‘AI 스마트빌딩’ 최고 등급 인증",
-   "src": "경향신문",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBhYVBSYkJVVE02aWplM1RJMFQwNzJ5Mm1hNW9pTVdvSjg3ODJYNDJlMzZLSk1OTEliTmJoektPYmRrYWpGRFoxd3hHdWNCY096SGJYdy1lcTRfQdIBX0FVX3lxTE8wQ3ZPVjFGSkdhRlI1ekJ6MkZLdlBsbnpfMmNFdm9mblB1akR6dFNmbFBlMVhjVWFxQlAwaTE5MHpGTGJlUW9pMTg1aEJfRmR1cXB4bk50NnlPV0ZBNmpB?oc=5"
+   "at": "12/25 15:00",
+   "ms": 1798178400000,
+   "t": "AI 반도체로 돈 벌더니…삼성전자, 남는 돈 굴려 이자만 7조 불렸다",
+   "src": "전자신문",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE85cFAwVGdQXzVZTTlWNW9nbzhGV0RHWklTN3JkLXVsdE95ck5URFRBSFU1emk2RkNHY3VIbnB1VXk2cTgxSmdSc2lyM1VaUQ?oc=5"
   },
   {
-   "at": "12/23 21:09",
-   "ms": 1798027776000,
-   "t": "美 대중 반도체 수출 규제에 코스피 하락…외인 13거래일 연속 '팔자'",
-   "src": "머니투데이",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9SRV9aQUNqRWk4SFNMVEpXYS1UVmxZMFA3cEh3OE9vZm5xOGtCVkpmQXBwa19jVmhJcTdmUGpXMGxPeU9sTDBfckxRdThxUVEwRE1WVVFnYVY3SGFuY0R4ZjYxZThwQTRY0gFuQVVfeXFMTUNtVEJmN2JjOFVlclp6RnFhU2dLVHk0LXotRnA0LXBTN25pT2xScTItQ1hsUXp3RmZYLWd5VGlYY2RGT3hoaHBGRWNtQjZrLUpaRmhaWnhnSHRnWGo4RkxQQWMxUTd0VTQzZUpQQ0E?oc=5"
-  },
-  {
-   "at": "12/24 00:00",
-   "ms": 1798038000000,
-   "t": "\"외국인이 가장 많이 판 종목은 삼성전자\"…반도체주 흔드는 불안한 신호",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8xVk9UMnVFQ1p4dDdCakRQNF9VcEhjcmRtXzJOVDhtSzd0NzdjTm9pOFdmVWVUR2E1eGtLVU5sSUxYZ0xxcWI3SFhLQVV2d1FlWXhKWHRqUEs2VmRPY2pUV2p3X0FfVkpvdThBSkJmV1NiVVVhdmpXQdIBeEFVX3lxTE8xVk9UMnVFQ1p4dDdCakRQNF9VcEhjcmRtXzJOVDhtSzd0NzdjTm9pOFdmVWVUR2E1eGtLVU5sSUxYZ0xxcWI3SFhLQVV2d1FlWXhKWHRqUEs2VmRPY2pUV2p3X0FfVkpvdThBSkJmV1NiVVVhdmpXQQ?oc=5"
-  },
-  {
-   "at": "12/24 00:00",
-   "ms": 1798038000000,
-   "t": "외국인 매도세 꺾였나…삼성전자·SK하이닉스 연말 반등할까",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YTFpHc2lBTzVkVkU4T0xaNHFnVEVETlRSWGdRQURyclg0VVV2Vi1FTFZjd0Q1c2dBdGFfbURNTFZVQmhXOHVGeXVoZUVrRmZsb1VFSUdwMnVqeDBFdENMWNIBeEFVX3lxTFAwdEVkUTdtRVNNbERWdjFjZEpIRTdmb3Ffak5UbXJOTXFlT3pPcUdneF9CeUZ6S2twZXZYRG8xUVdsWmRtTlUzdlZtSmd3T29BUkpNY2xZbVBLZjFRZGJoMjJkbHBhS0ZEdTFFRE41VmZ2SWFkUWV6TA?oc=5"
-  },
-  {
-   "at": "12/24 02:57",
-   "ms": 1798048623000,
-   "t": "\"보석·주류업체도 AI칩을?…美반도체 밀거래에 중국군 그림자\"",
-   "src": "연합뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE50SnRRNGdlbkc2bkVjU2RjanBxYVNINDN4VUpKbTk3bGdIRkVsenlRTGxKejFoVGExT3dodEJLcGdTbHRmdXFzU3l0UWNVNVFGMXMxcDBld2UzdW_SAWBBVV95cUxQQmlaWEV1LWRMN2RMM3JYeTdSYzR1VnZWMVkza2VfOW5LMVotbG5vYWdjbHh5RWZmNGt4SkE4Wlg3alRqU0ZyVkl1YWRRTWtJRUE4OWtlYWY1S2Z1S0l0VE0?oc=5"
-  },
-  {
-   "at": "12/24 04:30",
-   "ms": 1798054200000,
-   "t": "구미에 비메모리 반도체 공장 추진",
+   "at": "12/25 15:19",
+   "ms": 1798179540000,
+   "t": "삼성 반도체 기술 빼내 SK하이닉스에 시연…로펌 대표 구속기소",
    "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3bEJObFAtd1c4QWcwYTZaLUNDengzY3ZVRHMySjRLdmVlV0lTTUlEeG9aN1U5ZUFmVnEtdTBzdWFuUVBJaXhBQ0xTaEhpY2RPaGNwcnhjVmZPVVY0Um12UTNFTGlsZ9IBZkFVX3lxTFA3bEJObFAtd1c4QWcwYTZaLUNDengzY3ZVRHMySjRLdmVlV0lTTUlEeG9aN1U5ZUFmVnEtdTBzdWFuUVBJaXhBQ0xTaEhpY2RPaGNwcnhjVmZPVVY0Um12UTNFTGlsZw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55Sk1uQmZyVWxxby1TVkIzbjlPWnYyZGR0a0dUNVFEQy1lQld5YkQ3SUQtelRKSzRxZWZVZk5FR3ZTSW1wRU5HWGgybmN2SG5pWktKUlFPSkdaZFgwMndqNWlDS3lfWXJ4RUxBOThoQVlkd1VZOWfSAWZBVV95cUxQRG9SZjFlTHU5bFJmMTVKMVB1cnJuWklMSHgweXFvWXNsU3l4SWtUcXN2aGdfeFlFUWZnYUtJQ21PTjN1VERTYV9tbWR3V2lEa3gwS292UkpFeXRvb3docTFwUW9Wemc?oc=5"
   },
   {
-   "at": "12/24 06:49",
-   "ms": 1798062545000,
-   "t": "AI 반도체 판도 바뀐다…내년 맞춤형 칩 출하량 GPU 추월, 구글 HBM 수요 3배",
-   "src": "이데일리",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNi1HRG5pNEx1bUFLRUpIdU50cTNtMU53NzdDaklDNFMxSFVXNGNCNVhRQWl6NEJJa1hDNmhtcUR2YmlBUWRmWmExZFdjZC1MeDZtV1VwWG1CSW5Nb2FmZUlhSVpJMHFIV3F4U3VQallMMlo1bnNJMWJRMTd1NXktOQ?oc=5"
+   "at": "12/26 10:00",
+   "ms": 1798246800000,
+   "t": "D램 이어 HBM도 역전…내년 메모리 시장 ‘삼성 천하’ [biz-플러스]",
+   "src": "서울경제",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE45Njc2WXViQ2NYcmIzMnhGZWZISTYzc0k2RFdvbHdGUWFkMXM0M2ZQRHdhTWpSbUxiaEJnM3dFbG8weDZWQXNGN3Q0UlFVNmt3cGfSAVNBVV95cUxQWF9meGFGTk1VYkRuY0h5Sng3R1pRWkc0anc4ZGh5OHItQVZQRF9RZEFqTm1rVWlmcHduM2REQWJDT1B1VzUxd2ZNUVlXUHFQdWpfdw?oc=5"
   },
   {
-   "at": "12/24 07:34",
-   "ms": 1798065260000,
-   "t": "[뉴욕증시 마감] 반도체주 반등에 일제히 상승…나스닥 1.14%↑",
-   "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9lRzgwUjVXY1pGaHl5bEViXzB2eVE2V0YwSVNPM2lZX2ZzZkJqX3JHWmJ3YjMtMkpLOHNEbjMtUVhXQjhZamtZQl9OLTVhcm9pMnJ3TlJDNzdJUQ?oc=5"
+   "at": "12/26 10:59",
+   "ms": 1798250340000,
+   "t": "코스피 외국인 비중 8개월 만에 최저…반도체주 집중 매도",
+   "src": "KBS 뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sRkVQOUplNE8zT2ZRZzdIY2xCM2hpYU1aZkZnMGVCa1RtaVZPWWV3TEZwMTJmcVNlb3JCNG0zSGdiMXpMS3hISnhISWswNjVFVTEwVS0yNjNGRTg?oc=5"
+  },
+  {
+   "at": "12/27 12:54",
+   "ms": 1798343671000,
+   "t": "SK하이닉스 ‘HBM4E 8단’ 양산 시작…반도체 업계 최초",
+   "src": "JTBC",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBzTDc0SERRc1d5YUxIV2VXWC1jbXljN1NSdkRKdkVuX0lydnREejVSbDZwWFZzWDFJY3ljUWlxNnl0NXJIaThfTW5ueE1MbFp2X2c?oc=5"
+  },
+  {
+   "at": "12/27 14:00",
+   "ms": 1798347602000,
+   "t": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83cGwyeDFxaTBqenFMeGFWUjQ2RlpuVUZQWlRCRGhUcmdPMjRCLWJVNjJzY2ZqWncxaXdmdDlXWTctMm9qSkxrTk5CcUctYnNkRmlCN3c4OFV0UQ?oc=5"
+  },
+  {
+   "at": "12/28 06:41",
+   "ms": 1798407705000,
+   "t": "삼성에 1위 뺏길라…SK하이닉스, HBM4E 양산 앞당겼다｜Global Money Club",
+   "src": "중앙일보",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrLU0wUlpYLUtoMWdzZ3psdHMyWjBNUThnMXVqOFNCZUtEZzBxaWlobWJRMzduYlFMUUJ1cDRZY1N4NW1LN1ZYYmNVMHloMkN1bXVpeTVKZ1llZ00?oc=5"
+  },
+  {
+   "at": "12/28 07:00",
+   "ms": 1798408800000,
+   "t": "[전날 애프터마켓] 반도체 투톱 희비⋯삼성전자 오름폭↑·하이닉스 반락",
+   "src": "이투데이",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kZ3BsdjR2SDVRZTAwZHdUU1hPc3VGYlZQdnF2T1ZBaWY1Y2JnUURFRUZHVU5oZHV3NFNkSzJTSm9MbkhYOGxWeFdPN0hVd3JnVEpXYw?oc=5"
   }
  ],
  "errors": [
-  "엔비디아 when:1d HTTP Error 429: Too Many Requests"
+  "삼성전자 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
+  "SK하이닉스 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
+  "SK하이닉스 after:2026-12-24 before:2026-12-26 HTTP Error 429: Too Many Requests",
+  "SK하이닉스 after:2026-12-27 before:2026-12-29 HTTP Error 429: Too Many Requests",
+  "반도체 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
+  "반도체 after:2026-12-24 before:2026-12-26 HTTP Error 429: Too Many Requests",
+  "반도체 after:2026-12-26 before:2026-12-28 HTTP Error 429: Too Many Requests",
+  "엔비디아 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
+  "뉴욕증시 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests"
  ],
- "pool": 328,
+ "pool": 1116,
  "ok": true
 }

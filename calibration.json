@@ -3258,6 +3258,56 @@
     "perp_asof": "12/23 07:45"
    },
    "source": "2026-12-24 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-24",
+   "low": 5250.0,
+   "high": 5370.0,
+   "band_width_pct": 2.3,
+   "prev_close": 5223.44,
+   "actual_open": 5293.32,
+   "gap_pct": 1.34,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": true,
+   "center_pct": 1.66,
+   "center_err_pct": -0.32,
+   "signals": {
+    "k200n_pct": 1.58,
+    "k200n_close": 802.7,
+    "k200n_asof": "12/24 06:00",
+    "k200f_close": 790.2,
+    "ewy_implied_pct": 1.15,
+    "adr_implied_pct": 2.09,
+    "news_flag": null,
+    "night_skipped": [],
+    "us_holiday": false,
+    "es_pct": 0.94,
+    "nq_pct": 1.38,
+    "us_fut_asof": "12/24 06:59",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": 0.69,
+      "pnight": 1.53,
+      "snap": 1.67
+     },
+     "005930": {
+      "p0500": 1.0,
+      "pnight": 1.6,
+      "snap": 1.98
+     },
+     "000660": {
+      "p0500": 1.09,
+      "pnight": 1.82,
+      "snap": 2.02
+     }
+    },
+    "perp_night_at": "12/24 06:00",
+    "perp_asof": "12/24 07:45"
+   },
+   "source": "2026-12-28 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -5156,6 +5206,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-24 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-24",
+   "code": "000660",
+   "low": 1180000.0,
+   "high": 1216000.0,
+   "prev_close": 1177000.0,
+   "actual_open": 1201000.0,
+   "gap_pct": 2.04,
+   "in_range": true,
+   "center_pct": 1.8,
+   "center_err_pct": 0.24,
+   "band_width_pct": 3.06,
+   "inputs": {
+    "k200n_pct": 1.58,
+    "perp_pct": 2.02
+   },
+   "half_width_pct": 1.5,
+   "monday_widen_pct": null,
+   "source": "2026-12-28 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-24",
+   "code": "005930",
+   "low": 181500.0,
+   "high": 186500.0,
+   "prev_close": 180800.0,
+   "actual_open": 184100.0,
+   "gap_pct": 1.83,
+   "in_range": true,
+   "center_pct": 1.78,
+   "center_err_pct": 0.05,
+   "band_width_pct": 2.77,
+   "inputs": {
+    "k200n_pct": 1.58,
+    "perp_pct": 1.98
+   },
+   "half_width_pct": 1.36,
+   "monday_widen_pct": null,
+   "source": "2026-12-28 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }

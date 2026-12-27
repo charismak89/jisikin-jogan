@@ -666,6 +666,13 @@
     "prices.MU.close 회차 771.03 / 중계기 769.705 → 회차 값 유지",
     "prices.SKHY.close 회차 127.49 / 중계기 127.7 → 회차 값 유지"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "relay": "ok",
+   "missing": [],
+   "relay_filled": [],
+   "mismatch": []
   }
  ],
  "note": "render.py 가 회차마다 한 줄 남긴다. 점검은 datacheck.py. 사람이 고치지 않는다."
