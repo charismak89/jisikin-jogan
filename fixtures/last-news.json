@@ -1,92 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-28",
- "fetched_at": "2026-12-28T07:45:57+09:00",
- "from": "12/24 15:30",
- "to": "12/28 07:45",
+ "issue_date": "2026-12-29",
+ "fetched_at": "2026-12-29T07:46:10+09:00",
+ "from": "12/28 15:30",
+ "to": "12/29 07:45",
  "items": [
   {
-   "at": "12/25 07:55",
-   "ms": 1798152900000,
-   "t": "SK하이닉스, AI에 13조 원 투자…‘제2의 엔비디아’ 될까",
-   "src": "KBS 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzRWVnNG9wUzFNUjR6aW5fbG5TbFBnc3RlOHVJMTRrWUxHekF6dGl3clRDd0NVYkYzektzSW1LMVF5STFQMVdVQUZNT2UwaUxqR1B6aWM0OHpmM0E?oc=5"
+   "at": "12/28 17:38",
+   "ms": 1798447135000,
+   "t": "방향성 잃은 반도체주…삼성전자·SK하이닉스 쏠림 줄었다",
+   "src": "파이낸셜뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hV3RxaFRteGxYLXg2VWhxUFFkYnhnY1lvZVA1Q2w4QnZDcVYzMEE3Y2hmVVhMa3hvY1RVeTF1SGx5NWF0MmtPY0RidzZTV0pya1BUc0c2MGdPUQ?oc=5"
   },
   {
-   "at": "12/25 09:04",
-   "ms": 1798157042000,
-   "t": "삼성전자는 팔고 SK하이닉스는 샀다…반도체 투톱 경영진의 엇갈린 선택",
+   "at": "12/28 18:40",
+   "ms": 1798450810000,
+   "t": "반도체 초호황·해킹·커닝·롤러코스피…AI에 울고 웃었다",
    "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3ZVBsdno2dXhHVzRGeFFHSDcwaW8zNlBZMFNhekU2eVZZN0R4WU5TSXBwSmZmTUNlRXBQVmtQTUZEcENYc1NsY0Q4TF9MYzVxcDZ2QXBVdlE3UQ?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5HSTRsS3NZZm5ZTXpyZEF6aUdhVUhnX1lMUTBLRzVQZ1JzeWt1c0VsTWN4WlJqTEdxTGVKZ3NJTGFQaHpGX2dvSUVyeE5OTnFPLU1pT0l2T1RRZw?oc=5"
   },
   {
-   "at": "12/25 15:00",
-   "ms": 1798178400000,
-   "t": "AI 반도체로 돈 벌더니…삼성전자, 남는 돈 굴려 이자만 7조 불렸다",
-   "src": "전자신문",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE85cFAwVGdQXzVZTTlWNW9nbzhGV0RHWklTN3JkLXVsdE95ck5URFRBSFU1emk2RkNHY3VIbnB1VXk2cTgxSmdSc2lyM1VaUQ?oc=5"
+   "at": "12/28 20:11",
+   "ms": 1798456260000,
+   "t": "미·중 ’반도체 수출’ 전운에… 코스피 2% 급락",
+   "src": "연합뉴스TV",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1KZWJXRW4wR2Z0LXVUaW1EV3FwUjlmMmZHQWp1ME1Na0JweFB5NHpEMldSNVlSMmEtb1NKajVVVnNhYmZKd1RYRTMtcFlqTHllSTBoNU9CNk1yeDFfY2hlTWVWa2dIREE?oc=5"
   },
   {
-   "at": "12/25 15:19",
-   "ms": 1798179540000,
-   "t": "삼성 반도체 기술 빼내 SK하이닉스에 시연…로펌 대표 구속기소",
+   "at": "12/28 20:30",
+   "ms": 1798457415000,
+   "t": "[美특징주]SK하이닉스, HBM4E 개발 완료·양산 돌입…개장 전 주가는↓",
+   "src": "이데일리",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWjduQlYyMUZ4blQ0bUtGVndPREhLWExJaEw0THVnS0RKT2FiSWpQN2MwTzI0eFdTYzZCOTZxR3h3akpUaVV6c0VDckxjV1NvdHcxY2NXcHZnbFJtUXljSjc0Wk5ELVMzVW1HTmpJRFRmNjQ5bGVxWjFYdjYtTXBBYQ?oc=5"
+  },
+  {
+   "at": "12/28 23:34",
+   "ms": 1798468440000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...대중 반도체 수출 통제 우려에 '일제 하락'",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ycGRZNllneEl1MXM3SEc3NjlYbEt1czd0WkdnZVEtQnd2X0dFRkFiaDMzd2ZVVlIzb1R3dXZXdkQ4VmhrbWN5NERpT1hTQ2dEX3oydzRHUHk2UXlI?oc=5"
+  },
+  {
+   "at": "12/29 00:00",
+   "ms": 1798470000000,
+   "t": "\"3000만원 있다면 절반은 삼성전자, 나머지는 TSMC·엔비디아\"",
+   "src": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DcElSdGxLbzd2WjN2dHB3ZXl1OEduN3VPaGxjSmI0Sk0xdGFfcWdzR01yMy10cFFiVmRjMUdxZlR0SVV5TV9vXzdLTnhjdWNJT0RGc181N2ViRmlGZTJKR9IBeEFVX3lxTE0zdFFaVHpiMExjWURXY1lQdXlRbnJTVF9CLWNlMUVPOS1ZVTdDektmWE16dTBsYUZXZVZ3RWxFbmhwcDh6cUV3RHQ4b0JaNDFIeTB6c1JIdVVaeDYyZlZoQVRZa19pSDRCOG5IV0RFeWRITWtQNEdrNg?oc=5"
+  },
+  {
+   "at": "12/29 03:00",
+   "ms": 1798480800000,
+   "t": "반도체 전쟁 카운트다운… 삼성·하이닉스의 운명은",
+   "src": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcl9fdnpvVmZjcXQ5b21IekxkOHpIMDE1aHZ4R2hrOHNPa1ZMREJKakk4QXZ6X0V3OGowLUpMRkdwam1vcUZ6SGRQeHNJZHJCWEFKTFlfTEhsaGg0MVJ4NFY1bUtWLV9wMU1LTG8wTlUtUTQ3WllxOVF2RHdDUmhneFFxWkItMldnUVNv?oc=5"
+  },
+  {
+   "at": "12/29 04:30",
+   "ms": 1798486200000,
+   "t": "트럼프 “3차대전 날수도”… 반도체 中수출 통제법 서명 거부",
    "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55Sk1uQmZyVWxxby1TVkIzbjlPWnYyZGR0a0dUNVFEQy1lQld5YkQ3SUQtelRKSzRxZWZVZk5FR3ZTSW1wRU5HWGgybmN2SG5pWktKUlFPSkdaZFgwMndqNWlDS3lfWXJ4RUxBOThoQVlkd1VZOWfSAWZBVV95cUxQRG9SZjFlTHU5bFJmMTVKMVB1cnJuWklMSHgweXFvWXNsU3l4SWtUcXN2aGdfeFlFUWZnYUtJQ21PTjN1VERTYV9tbWR3V2lEa3gwS292UkpFeXRvb3docTFwUW9Wemc?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA2UllpZFhBaDZVQ0Y5NW9OTFg1WTB1WVMxUzI0S3kyUUZVMUlnbzhkVkZVT2RqNmtNM3M4S2gyQ0pWN2tYUXljOFBUeTdBYUY0WURYWVFBMzk0N2w4Qy1mYkhZb09tTk1qbVp2c1pMNHVFX2PSAWZBVV95cUxQQjRWZ2NpcHFVaXJUaGRweTJmWUcwUEhIdWZuMFBybFN3T1ZzOEtGNkdUTEVlWUc2NGc4bWM5b3dXVE4yalJNQlR4ME5PNEszRjg1TVc1YTQtODBzVDZaejNmb0kzamc?oc=5"
   },
   {
-   "at": "12/26 10:00",
-   "ms": 1798246800000,
-   "t": "D램 이어 HBM도 역전…내년 메모리 시장 ‘삼성 천하’ [biz-플러스]",
-   "src": "서울경제",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE45Njc2WXViQ2NYcmIzMnhGZWZISTYzc0k2RFdvbHdGUWFkMXM0M2ZQRHdhTWpSbUxiaEJnM3dFbG8weDZWQXNGN3Q0UlFVNmt3cGfSAVNBVV95cUxQWF9meGFGTk1VYkRuY0h5Sng3R1pRWkc0anc4ZGh5OHItQVZQRF9RZEFqTm1rVWlmcHduM2REQWJDT1B1VzUxd2ZNUVlXUHFQdWpfdw?oc=5"
+   "at": "12/29 07:14",
+   "ms": 1798496069000,
+   "t": "뉴욕증시, 美쿠바 공습·반도체 규제에 하락…나스닥 0.4%↓(종합)",
+   "src": "연합뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00d21pcWNURk11NDVfdVhkSkx5UkRHOVlqSWNfTGd2U0w5XzVmcVNRNVZIS0cxUzY1YUlfdmVvRDZOMlliWmI5N1o3ZEgzMjNEOFdubFhKSlhPTXfSAWBBVV95cUxPUXhfdTRMaXlNckhycDF5bmszSVFqYkMycDRzOFVERldwWmZ2NW9ISmdUODVsV3EyQ0daaTFWZEx0c25ZZlBqNlpxeWdxdEE2TDhDR0dlV0VCSHZpQVV6b2c?oc=5"
   },
   {
-   "at": "12/26 10:59",
-   "ms": 1798250340000,
-   "t": "코스피 외국인 비중 8개월 만에 최저…반도체주 집중 매도",
-   "src": "KBS 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sRkVQOUplNE8zT2ZRZzdIY2xCM2hpYU1aZkZnMGVCa1RtaVZPWWV3TEZwMTJmcVNlb3JCNG0zSGdiMXpMS3hISnhISWswNjVFVTEwVS0yNjNGRTg?oc=5"
-  },
-  {
-   "at": "12/27 12:54",
-   "ms": 1798343671000,
-   "t": "SK하이닉스 ‘HBM4E 8단’ 양산 시작…반도체 업계 최초",
-   "src": "JTBC",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBzTDc0SERRc1d5YUxIV2VXWC1jbXljN1NSdkRKdkVuX0lydnREejVSbDZwWFZzWDFJY3ljUWlxNnl0NXJIaThfTW5ueE1MbFp2X2c?oc=5"
-  },
-  {
-   "at": "12/27 14:00",
-   "ms": 1798347602000,
-   "t": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83cGwyeDFxaTBqenFMeGFWUjQ2RlpuVUZQWlRCRGhUcmdPMjRCLWJVNjJzY2ZqWncxaXdmdDlXWTctMm9qSkxrTk5CcUctYnNkRmlCN3c4OFV0UQ?oc=5"
-  },
-  {
-   "at": "12/28 06:41",
-   "ms": 1798407705000,
-   "t": "삼성에 1위 뺏길라…SK하이닉스, HBM4E 양산 앞당겼다｜Global Money Club",
-   "src": "중앙일보",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBrLU0wUlpYLUtoMWdzZ3psdHMyWjBNUThnMXVqOFNCZUtEZzBxaWlobWJRMzduYlFMUUJ1cDRZY1N4NW1LN1ZYYmNVMHloMkN1bXVpeTVKZ1llZ00?oc=5"
-  },
-  {
-   "at": "12/28 07:00",
-   "ms": 1798408800000,
-   "t": "[전날 애프터마켓] 반도체 투톱 희비⋯삼성전자 오름폭↑·하이닉스 반락",
-   "src": "이투데이",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kZ3BsdjR2SDVRZTAwZHdUU1hPc3VGYlZQdnF2T1ZBaWY1Y2JnUURFRUZHVU5oZHV3NFNkSzJTSm9MbkhYOGxWeFdPN0hVd3JnVEpXYw?oc=5"
+   "at": "12/29 07:24",
+   "ms": 1798496654000,
+   "t": "[뉴욕증시 마감] 美 쿠바 공습·대중 반도체 규제에 하락…나스닥 0.38%↓",
+   "src": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9NbUlqX3hBTWQ5Z29sNzNvN1hOb19Ya1RtU002RUw1N1dOUFZxNXI5dE9KLUt0aDN1X01DUkhHU3Z5TGg4TVNDNy12amRkdzFoY3RKbDh5RUhVUQ?oc=5"
   }
  ],
- "errors": [
-  "삼성전자 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
-  "SK하이닉스 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
-  "SK하이닉스 after:2026-12-24 before:2026-12-26 HTTP Error 429: Too Many Requests",
-  "SK하이닉스 after:2026-12-27 before:2026-12-29 HTTP Error 429: Too Many Requests",
-  "반도체 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
-  "반도체 after:2026-12-24 before:2026-12-26 HTTP Error 429: Too Many Requests",
-  "반도체 after:2026-12-26 before:2026-12-28 HTTP Error 429: Too Many Requests",
-  "엔비디아 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests",
-  "뉴욕증시 after:2026-12-23 before:2026-12-25 HTTP Error 429: Too Many Requests"
- ],
- "pool": 1116,
+ "errors": [],
+ "pool": 373,
  "ok": true
 }

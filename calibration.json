@@ -3308,6 +3308,58 @@
     "perp_asof": "12/24 07:45"
    },
    "source": "2026-12-28 회차 채점 (score.py, prices.KOSPI.open)"
+  },
+  {
+   "date": "2026-12-28",
+   "low": 5165.0,
+   "high": 5330.0,
+   "band_width_pct": 3.14,
+   "prev_close": 5246.43,
+   "actual_open": 5173.2,
+   "gap_pct": -1.4,
+   "in_range": true,
+   "verdict": "hit",
+   "sign_hit": false,
+   "center_pct": 0.02,
+   "center_err_pct": -1.42,
+   "signals": {
+    "k200n_pct": -0.22,
+    "k200n_close": 795.0,
+    "k200n_asof": "12/25 06:00",
+    "k200f_close": 796.75,
+    "ewy_implied_pct": -1.21,
+    "adr_implied_pct": -2.74,
+    "news_flag": "12/24 미국장 막판 대중국 반도체 수출통제 법안 서명 의사, 12/28 05:30~06:30 엔비디아 추종가 +1.35%(원인 미확인)",
+    "night_skipped": [
+     "2026-12-25 성탄절"
+    ],
+    "us_holiday": false,
+    "es_pct": 0.0,
+    "nq_pct": 0.0,
+    "us_fut_asof": "12/25 휴장",
+    "us_fut_basis": "prev_session",
+    "base_stale": false,
+    "perp": {
+     "KOSPI": {
+      "p0500": -0.14,
+      "pnight": -0.17,
+      "snap": 0.17
+     },
+     "005930": {
+      "p0500": -0.62,
+      "pnight": -0.75,
+      "snap": -0.46
+     },
+     "000660": {
+      "p0500": -0.77,
+      "pnight": -1.03,
+      "snap": -0.35
+     }
+    },
+    "perp_night_at": "12/25 06:00",
+    "perp_asof": "12/28 07:45"
+   },
+   "source": "2026-12-29 회차 채점 (score.py, prices.KOSPI.open)"
   }
  ],
  "stock_records": [
@@ -5246,6 +5298,46 @@
    "half_width_pct": 1.36,
    "monday_widen_pct": null,
    "source": "2026-12-28 회차 채점 (score.py, prices.005930.open)"
+  },
+  {
+   "date": "2026-12-28",
+   "code": "000660",
+   "low": 1151000.0,
+   "high": 1196000.0,
+   "prev_close": 1178000.0,
+   "actual_open": 1148000.0,
+   "gap_pct": -2.55,
+   "in_range": false,
+   "center_pct": -0.35,
+   "center_err_pct": -2.2,
+   "band_width_pct": 3.82,
+   "inputs": {
+    "k200n_pct": null,
+    "perp_pct": -0.35
+   },
+   "half_width_pct": 1.88,
+   "monday_widen_pct": null,
+   "source": "2026-12-29 회차 채점 (score.py, prices.000660.open)"
+  },
+  {
+   "date": "2026-12-28",
+   "code": "005930",
+   "low": 179700.0,
+   "high": 186000.0,
+   "prev_close": 183700.0,
+   "actual_open": 180800.0,
+   "gap_pct": -1.58,
+   "in_range": true,
+   "center_pct": -0.46,
+   "center_err_pct": -1.12,
+   "band_width_pct": 3.43,
+   "inputs": {
+    "k200n_pct": null,
+    "perp_pct": -0.46
+   },
+   "half_width_pct": 1.7,
+   "monday_widen_pct": null,
+   "source": "2026-12-29 회차 채점 (score.py, prices.005930.open)"
   }
  ]
 }
