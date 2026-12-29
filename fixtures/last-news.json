@@ -1,82 +1,82 @@
 {
  "schema": 1,
- "issue_date": "2026-12-29",
- "fetched_at": "2026-12-29T07:46:10+09:00",
- "from": "12/28 15:30",
- "to": "12/29 07:45",
+ "issue_date": "2026-12-30",
+ "fetched_at": "2026-12-30T07:46:08+09:00",
+ "from": "12/29 15:30",
+ "to": "12/30 07:45",
  "items": [
   {
-   "at": "12/28 17:38",
-   "ms": 1798447135000,
-   "t": "방향성 잃은 반도체주…삼성전자·SK하이닉스 쏠림 줄었다",
-   "src": "파이낸셜뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hV3RxaFRteGxYLXg2VWhxUFFkYnhnY1lvZVA1Q2w4QnZDcVYzMEE3Y2hmVVhMa3hvY1RVeTF1SGx5NWF0MmtPY0RidzZTV0pya1BUc0c2MGdPUQ?oc=5"
-  },
-  {
-   "at": "12/28 18:40",
-   "ms": 1798450810000,
-   "t": "반도체 초호황·해킹·커닝·롤러코스피…AI에 울고 웃었다",
-   "src": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5HSTRsS3NZZm5ZTXpyZEF6aUdhVUhnX1lMUTBLRzVQZ1JzeWt1c0VsTWN4WlJqTEdxTGVKZ3NJTGFQaHpGX2dvSUVyeE5OTnFPLU1pT0l2T1RRZw?oc=5"
-  },
-  {
-   "at": "12/28 20:11",
-   "ms": 1798456260000,
-   "t": "미·중 ’반도체 수출’ 전운에… 코스피 2% 급락",
-   "src": "연합뉴스TV",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1KZWJXRW4wR2Z0LXVUaW1EV3FwUjlmMmZHQWp1ME1Na0JweFB5NHpEMldSNVlSMmEtb1NKajVVVnNhYmZKd1RYRTMtcFlqTHllSTBoNU9CNk1yeDFfY2hlTWVWa2dIREE?oc=5"
-  },
-  {
-   "at": "12/28 20:30",
-   "ms": 1798457415000,
-   "t": "[美특징주]SK하이닉스, HBM4E 개발 완료·양산 돌입…개장 전 주가는↓",
-   "src": "이데일리",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWjduQlYyMUZ4blQ0bUtGVndPREhLWExJaEw0THVnS0RKT2FiSWpQN2MwTzI0eFdTYzZCOTZxR3h3akpUaVV6c0VDckxjV1NvdHcxY2NXcHZnbFJtUXljSjc0Wk5ELVMzVW1HTmpJRFRmNjQ5bGVxWjFYdjYtTXBBYQ?oc=5"
-  },
-  {
-   "at": "12/28 23:34",
-   "ms": 1798468440000,
-   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...대중 반도체 수출 통제 우려에 '일제 하락'",
-   "src": "뉴스핌",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ycGRZNllneEl1MXM3SEc3NjlYbEt1czd0WkdnZVEtQnd2X0dFRkFiaDMzd2ZVVlIzb1R3dXZXdkQ4VmhrbWN5NERpT1hTQ2dEX3oydzRHUHk2UXlI?oc=5"
-  },
-  {
-   "at": "12/29 00:00",
-   "ms": 1798470000000,
-   "t": "\"3000만원 있다면 절반은 삼성전자, 나머지는 TSMC·엔비디아\"",
+   "at": "12/29 15:41",
+   "ms": 1798526471000,
+   "t": "美 반도체 반등에 삼성전자 1%↑SK하이닉스 2%↑[핫스탁](종합)",
    "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DcElSdGxLbzd2WjN2dHB3ZXl1OEduN3VPaGxjSmI0Sk0xdGFfcWdzR01yMy10cFFiVmRjMUdxZlR0SVV5TV9vXzdLTnhjdWNJT0RGc181N2ViRmlGZTJKR9IBeEFVX3lxTE0zdFFaVHpiMExjWURXY1lQdXlRbnJTVF9CLWNlMUVPOS1ZVTdDektmWE16dTBsYUZXZVZ3RWxFbmhwcDh6cUV3RHQ4b0JaNDFIeTB6c1JIdVVaeDYyZlZoQVRZa19pSDRCOG5IV0RFeWRITWtQNEdrNg?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SS3RjZG5uNW1TM1oxUndaeG0tZWhIZEhoYVYyYUR1N1J1Q3hCaUpQSmlTSlVJOUIxMDZQQ0pWMnI2QS00aU05d0VXQi1Vc19mUFp3X1JrT2Vna2otbGlwNdIBeEFVX3lxTFBEMDRuVTFTYXg2TGRYSVFZaVhqOUFnRXBuZmZZNUpzN3R0cWtHNTQ0QTRQT3hVWXFLWTRWY1R6X1VkbFBjSnZIQzhOeTNXdkJxdW9QMkpjMFJkTEY0Ylc4TVlTNDliRTluWkRIN01wejFBNURZYTlSZA?oc=5"
   },
   {
-   "at": "12/29 03:00",
-   "ms": 1798480800000,
-   "t": "반도체 전쟁 카운트다운… 삼성·하이닉스의 운명은",
-   "src": "조선일보",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcl9fdnpvVmZjcXQ5b21IekxkOHpIMDE1aHZ4R2hrOHNPa1ZMREJKakk4QXZ6X0V3OGowLUpMRkdwam1vcUZ6SGRQeHNJZHJCWEFKTFlfTEhsaGg0MVJ4NFY1bUtWLV9wMU1LTG8wTlUtUTQ3WllxOVF2RHdDUmhneFFxWkItMldnUVNv?oc=5"
+   "at": "12/29 17:00",
+   "ms": 1798531200000,
+   "t": "[2026년 국내 10대뉴스] 반도체 초호황… 삼성전자·SK하이닉스 최대 실적",
+   "src": "전자신문",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1PTXBXdHZCSmJPNVMxLVhpZ3NIdmR5R0Vud3NPTFFKbkxUN05UMUtxZU04cEcyckVpcnVnWnFTdU54ZWRBOVpVa2ktdE5hZw?oc=5"
   },
   {
-   "at": "12/29 04:30",
-   "ms": 1798486200000,
-   "t": "트럼프 “3차대전 날수도”… 반도체 中수출 통제법 서명 거부",
+   "at": "12/29 21:06",
+   "ms": 1798545965000,
+   "t": "AI가 밀고 수주잔고가 받치고…새해에도 웃는 반도체·조선·전력기기",
+   "src": "이데일리",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZ2hWQUZBVnVDeGppVGZvZlZwUFc4SmFEekNjTVZWdGhXRmdZWEtOSHZuN3Y1cnJRLVcwdlQ1R2lPOVRDVmJoQllVYzBNZ2Jtd3NNZGFPeWhzc0Q1TWh2ZG5zVEZiRE8xR3hGWVpvNzBDNE9ET1pEeldVZS1rZGdubw?oc=5"
+  },
+  {
+   "at": "12/29 21:10",
+   "ms": 1798546249000,
+   "t": "\"AI 반도체 병목 없애\"...'DFC' 담은 GPU·NPU 통합 칩 'GPNPU' 첫 시연",
+   "src": "지디넷코리아",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pNTBsbzA2RzBJZXJhUVotRWtJWjBzbG5qZVF5aU5zTklybmUtSlR1T2lsaldqRG10d2FVc1VVS1FQeHJZR1I0NFNTOFNjeXRkeUppVVF3?oc=5"
+  },
+  {
+   "at": "12/29 23:13",
+   "ms": 1798553580000,
+   "t": "뉴욕증시 개장 전 특징주...아이온큐, S&P 중형주 지수 편입에 7%↑ VS 반도체주·코인베이스 약세",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15SmJzMERhTUt6QWx2THZ1bDNhWlJOT0N0b2VRWDIzc2QycnNzTmthMUtzUWNSVXFNeF96Y1ZRdmNIdUpMV0VSUXhqWUZaMEpIWVRwUG5mYVFDRkdL?oc=5"
+  },
+  {
+   "at": "12/29 23:32",
+   "ms": 1798554720000,
+   "t": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...AMD·마이크론 하락·美 국채금리 급등에 투심 위축",
+   "src": "뉴스핌",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5rYUc0WHhFU25nSlhTbUQ0R1pVZkROdnRhMUFzU0xvVjNzVkNiTFJhQzNhOWFKOXdFRV9OcXpCRXpQMTNCeTd3QXk4TmVUZmNZOURkVC1NMW1QY2Y3?oc=5"
+  },
+  {
+   "at": "12/30 01:25",
+   "ms": 1798561500000,
+   "t": "뉴욕증시 혼조 출발…美 10년물 금리 5% 넘고 반도체주 약세",
+   "src": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZFRWc1NwN21LSzFnN2RWblVoSkxPczhWM3BXdnV0QS05RmVZQlFZeVRWVjhDT0NQZFF2YVIwWGhNUE1JTmhQb1hiQUpzUjlRS1lfVnFnZkRzTXlUU1RQN0NGY0docG1uR3U5QWR4RmptRlo4dFlKUDZnTFIxVm8zbEZFX3JDbE5JZlNBSWRXSWtNYjJZS1Vvd0dpdnNCUdIBsgFBVV95cUxQU1lEYk9TRk1TZHhRUU1Kd3NKWng0Y0tZUXhkTl9jc2xSUzhCMDRmMjlDT2taTTNVa0VJTzdVbWJ4amRlMnhyaHphQkVkaXdBR1Z6Nm1QZlJ0MDJUdl9VeFpZN3RoNjhEQUd3b1hNempjYnp1T0RqOFY4OGVCOTV1Q0xTR0N2d1piUGhGRm5lX2VzWHhZN3RuOURfX1NiT2UweElOYjFwSkhLaWNXZXpQc2dR?oc=5"
+  },
+  {
+   "at": "12/30 04:30",
+   "ms": 1798572600000,
+   "t": "KAIST ‘자율주행 AI’ 엔비디아 대회서 혁신상",
    "src": "동아일보",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA2UllpZFhBaDZVQ0Y5NW9OTFg1WTB1WVMxUzI0S3kyUUZVMUlnbzhkVkZVT2RqNmtNM3M4S2gyQ0pWN2tYUXljOFBUeTdBYUY0WURYWVFBMzk0N2w4Qy1mYkhZb09tTk1qbVp2c1pMNHVFX2PSAWZBVV95cUxQQjRWZ2NpcHFVaXJUaGRweTJmWUcwUEhIdWZuMFBybFN3T1ZzOEtGNkdUTEVlWUc2NGc4bWM5b3dXVE4yalJNQlR4ME5PNEszRjg1TVc1YTQtODBzVDZaejNmb0kzamc?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5wdUJGTXE0NkFjNTdzNERxdFNwaGhyNUh0b0pDbmhCSW5Ud0JObzVoRDdEbGpUVmZ4a3JhV0JwSURxN2JhMmc4SVkyN0E3LUU4MXdJQXJTQlNPcnBSaHZJQmc4WHdKQdIBZkFVX3lxTE5wdUJGTXE0NkFjNTdzNERxdFNwaGhyNUh0b0pDbmhCSW5Ud0JObzVoRDdEbGpUVmZ4a3JhV0JwSURxN2JhMmc4SVkyN0E3LUU4MXdJQXJTQlNPcnBSaHZJQmc4WHdKQQ?oc=5"
   },
   {
-   "at": "12/29 07:14",
-   "ms": 1798496069000,
-   "t": "뉴욕증시, 美쿠바 공습·반도체 규제에 하락…나스닥 0.4%↓(종합)",
-   "src": "연합뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00d21pcWNURk11NDVfdVhkSkx5UkRHOVlqSWNfTGd2U0w5XzVmcVNRNVZIS0cxUzY1YUlfdmVvRDZOMlliWmI5N1o3ZEgzMjNEOFdubFhKSlhPTXfSAWBBVV95cUxPUXhfdTRMaXlNckhycDF5bmszSVFqYkMycDRzOFVERldwWmZ2NW9ISmdUODVsV3EyQ0daaTFWZEx0c25ZZlBqNlpxeWdxdEE2TDhDR0dlV0VCSHZpQVV6b2c?oc=5"
+   "at": "12/30 07:23",
+   "ms": 1798582980000,
+   "t": "뉴욕증시 이틀째 하락…AI 매도세에 S&P500 ‘데드크로스’",
+   "src": "동아일보",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KWHV2VHlQdWdNMHZWaHRDbU1uLXd5UHJDTnRrUExFQzdYb0RzYXJCY21ZM1U2RXpmd2FSb19KNnVrdER2dWZvbEtwbjEzYllPdWVCMlB4QnNYY1F1SW8wQzZVWlBaNURSYVRuWDBSeXJVLVnSAWZBVV95cUxPTUtCWlVBb1RMWG1ocUFmWjg5VUFuRi1RQXN1NVp0eFpYaW15VU9XTjFDMW9wWVh6VEVDQ0dHbGRxMHZCdTZrSDF0Sl9nUE5XT215RTNOeWFNelFYejVKVUlENHpvbVE?oc=5"
   },
   {
-   "at": "12/29 07:24",
-   "ms": 1798496654000,
-   "t": "[뉴욕증시 마감] 美 쿠바 공습·대중 반도체 규제에 하락…나스닥 0.38%↓",
+   "at": "12/30 07:28",
+   "ms": 1798583304000,
+   "t": "[뉴욕증시 마감] 美 국채금리 상승·기술주 약세에 하락…나스닥 0.61%↓",
    "src": "아주경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9NbUlqX3hBTWQ5Z29sNzNvN1hOb19Ya1RtU002RUw1N1dOUFZxNXI5dE9KLUt0aDN1X01DUkhHU3Z5TGg4TVNDNy12amRkdzFoY3RKbDh5RUhVUQ?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqeWVRYVJUTmJuMmtpVU43Y0V3LS1qZUNDaEhuT2VDV2xWelhEZEp4Ykd2Q3JWazh5R21yWWxUZUtKOThkdnZQTzUzTUdaRkpseVFhTTh0WVhlUQ?oc=5"
   }
  ],
  "errors": [],
- "pool": 373,
+ "pool": 372,
  "ok": true
 }
