@@ -20,6 +20,7 @@
   {"kind": "EARN", "date": "2026-12-09", "when": "amc", "ticker": "AVGO", "title": "브로드컴 실적", "note": "FY26 4분기", "src": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"},
   {"kind": "EARN", "date": "2026-12-14", "when": "amc", "ticker": "ORCL", "title": "오라클 실적", "note": "FY27 2분기", "src": "https://investor.oracle.com/investor-news/default.aspx", "added": "2026-12-14"},
   {"kind": "EARN", "date": "2026-12-17", "when": "amc", "ticker": "MU", "title": "마이크론 실적", "note": "FY27 1분기", "src": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx", "added": "2026-12-14"},
+  {"kind": "EARN", "date": "2027-01-14", "ticker": "TSM", "title": "TSMC 실적", "note": "2026년 4분기", "src": "https://investor.tsmc.com/english/quarterly-results/2026/q4", "added": "2027-01-02"},
   {"kind": "BOJ", "date": "2027-01-22", "title": "일본은행 금리 결정", "note": "1/21~22 회의, 전망 보고서", "src": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"},
   {"kind": "MSCI", "date": "2027-02-09", "title": "MSCI 분기 리뷰 발표", "note": "3/1 반영", "src": "https://www.msci.com/index-review"},
   {"kind": "EVENT", "date": "2027-02-17", "end": "2027-02-19", "title": "세미콘 코리아 2027", "note": "서울 코엑스", "src": "https://www.semiconkorea.org/"},
